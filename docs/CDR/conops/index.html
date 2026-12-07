@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-themes="engineering-whiteprint">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northern Sea Route · Icebreaker transfer</title>
+  <link rel="stylesheet" href="../vendor/base.css">
+  <link rel="stylesheet" id="theme-link" href="../vendor/themes/engineering-whiteprint.css">
+  <link rel="stylesheet" href="conops.css">
+  <link rel="stylesheet" href="pilot.css">
+<link rel="stylesheet" href="../assets/portable.css">
+</head>
+<body>
+  <div class="deck">
+    <section class="slide is-active pilot-slide" data-title="Emergency medical evacuation">
+      <header class="pilot-header">
+        <span>NORTHERN SEA ROUTE <b>/</b> CONOPS</span>
+        <span class="pilot-section">EMERGENCY MEDICAL EVACUATION</span>
+        <div>
+          <button type="button" class="quiet" data-action="overview">Overview</button>
+          <button type="button" class="quiet" data-action="motion" aria-pressed="false">Reduce motion</button>
+          <button type="button" class="quiet" data-action="fullscreen">Fullscreen</button>
+        </div>
+      </header>
+      <main class="pilot-main">
+        <aside id="overview-index" class="overview-index"><h1>Concept of Operations</h1><p>ES-3 · Icebreaker-assisted evacuation</p><ol id="exchange-index"></ol><ul class="overview-legend" aria-label="Map legend">
+            <li><svg aria-hidden="true" viewBox="0 0 44 18" fill="none" stroke="#1647cf" stroke-width="1.5"><path d="M3 9H41" stroke-dasharray="4 3"/><path d="M35 4L41 9 35 14"/></svg>Information exchange</li>
+            <li><svg aria-hidden="true" viewBox="0 0 44 18" fill="none" stroke="#1647cf" stroke-width="1.5"><path d="M3 9H41" stroke-dasharray="4 3"/><path d="M35 4L41 9 35 14 M9 4L3 9 9 14"/></svg>Information in both directions</li>
+            <li><svg aria-hidden="true" viewBox="0 0 44 18" fill="none" stroke="#252b30" stroke-width="1.5"><path d="M3 9H41" stroke-dasharray="none"/><path d="M35 4L41 9 35 14"/></svg>Patient transfer</li>
+            <li><svg aria-hidden="true" viewBox="0 0 44 18" fill="none" stroke="#b32424" stroke-width="1.5"><path d="M3 9H41" stroke-dasharray="4 3"/><path d="M35 4L41 9 35 14"/></svg>Medical alert</li>
+            <li><svg aria-hidden="true" viewBox="0 0 44 18" fill="none" stroke="#1647cf" stroke-width="1.5"><circle cx="22" cy="9" r="3"/><circle cx="22" cy="9" r="7"/></svg>Transport activity</li>
+            <li><svg aria-hidden="true" viewBox="0 0 44 18" fill="none" stroke="#b32424" stroke-width="1.5"><circle cx="22" cy="9" r="3"/><circle cx="22" cy="9" r="7"/></svg>Medical activity</li>
+          </ul></aside>
+        <aside class="scene-caption" aria-live="polite" hidden>
+          <p class="scene-kicker" id="scene-kicker">MEDICAL EMERGENCY</p>
+          <h1 id="cue-title">Medical emergency at sea</h1>
+          <p id="cue-detail">Aboard a ship on the Northern Sea Route, a patient needs urgent medical help.</p>
+        <details id="exchange-detail" hidden><summary>Exchange and functions</summary><p id="exchange-content"></p></details></aside>
+        <figure class="img-frame operational-scene" aria-label="Conceptual Arctic operating scene">
+          <canvas id="world" width="1325" height="899"></canvas>
+          <div class="overview-assets" aria-label="Illustrative assets">
+            <figure data-home="transport"><img src="preview-asset/cesna_airplane_three_quarter.png" alt=""><figcaption>Fixed-wing</figcaption></figure>
+            <figure data-home="aviation"><img src="preview-asset/A09_ALH_Dhruv_three_quarter.png" alt=""><figcaption>Helicopter</figcaption></figure>
+            <figure data-home="transport"><img src="preview-asset/drone_gltf_three_quarter.png" alt=""><figcaption>UAV</figcaption></figure>
+            <figure data-home="mrcc"><span class="console">MRCC<br>CASE · ASSETS · ETA</span><figcaption>Coordination workspace</figcaption></figure>
+            <figure data-home="hospital"><img src="preview-asset/first_aid_kit_three_quarter.png" alt=""><figcaption>Medical kit</figcaption></figure>
+            <figure data-home="hospital"><img src="preview-asset/gurney_medevac_patient_stretcher_rescue_litter_three_quarter.png" alt=""><figcaption>Stretcher</figcaption></figure>
+          </div>
+          <div id="service-labels"></div>
+          <div class="coastal-headings" aria-hidden="true">
+            <span>Transport resources</span><span>Coordination centre</span><span>Hospital</span>
+          </div>
+          <div class="world-label" id="ship-tag" hidden>Ship</div>
+          <div class="world-label" id="ice-tag" hidden>Nuclear icebreaker</div>
+          <div class="world-label" id="air-tag" hidden>Medical aviation</div>
+          <div class="patient-tag" id="patient-tag" hidden>Patient</div>
+          <figcaption class="scene-note">Conceptual environment · illustrative assets</figcaption>
+        </figure>
+      </main>
+      <footer class="pilot-footer">
+        <div class="playback" aria-label="Playback controls">
+          <button type="button" data-action="begin" class="filled">Start ConOps →</button>
+          <button type="button" data-action="previous" aria-label="Previous event">←</button>
+          <button type="button" data-action="play" class="filled">Play mission</button>
+          <button type="button" data-action="next" aria-label="Next event">→</button>
+          <button type="button" data-action="replay">Replay</button>
+        </div>
+        <nav class="cues" aria-label="Events in this stage">
+          <button type="button" data-cue="0">Report</button>
+          <button type="button" data-cue="4">Assess</button>
+          <button type="button" data-cue="8">Rendezvous</button>
+          <button type="button" data-cue="13">Clear flight</button>
+          <button type="button" data-cue="18">Transfer</button>
+          <button type="button" data-cue="23">Hospital</button>
+        </nav>
+        <button type="button" data-action="evidence">Model evidence ↗</button>
+      </footer>
+      <div class="notes">
+        <p>The Shipmaster alerts MRCC. The medical service assesses the patient, advises the ship, and recommends urgency and destination. MRCC coordinates the rendezvous and tasks aviation.</p>
+        <p>Follow the patient from ship to icebreaker, then aviation. The escort continues care during the flight. Hospital receives the patient and medical record for treatment.</p>
+      </div>
+    </section>
+  </div>
+  <dialog class="nsr-panel evidence-dialog" aria-label="Capella model evidence">
+    <header class="evidence-header">
+      <h2>Capella model evidence</h2>
+      <div>
+        <button data-evidence="original">Original navigation</button>
+        <button data-evidence="zoom">Enlarge diagram</button>
+        <a class="native-window" target="_blank" rel="noopener" hidden>Open in new window</a>
+        <button data-evidence="fullscreen">Fullscreen</button>
+        <button data-evidence="return" class="primary">Return to scene</button>
+      </div>
+    </header>
+    <p class="evidence-status" role="status" hidden></p>
+    <div class="zoom-tools" hidden>
+      <button data-evidence="out" aria-label="Zoom out">−</button>
+      <button data-evidence="in" aria-label="Zoom in">+</button>
+      <button data-evidence="fit">Fit</button>
+      <output class="zoom-percent"></output>
+      <span>Drag or scroll to pan. Select a diagram label to open its model page.</span>
+    </div>
+    <iframe title="Original Capella documentation" sandbox="allow-scripts allow-same-origin" hidden></iframe>
+    <div class="diagram-viewport" tabindex="0" aria-label="Pan and inspect the diagram" hidden>
+      <div class="diagram-sheet img-frame">
+        <img alt="Original Capella diagram">
+        <div class="hotspots"></div>
+      </div>
+    </div>
+  </dialog>
+  <script type="module" src="pilot.js"></script>
+  <script src="../vendor/runtime.js"></script>
+</body>
+</html>

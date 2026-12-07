@@ -1,0 +1,64 @@
+/* Preserve the authored 16:9 canvas on desktop and reflow the controls on phones. */
+@media (max-width: 700px) {
+  body { display: block; overflow: hidden; width: 100%; height: 100dvh; }
+  .deck { width: 100%; height: 100dvh; transform: none; }
+  .cdr-slide.slide {
+    justify-content: flex-start;
+    overflow: auto;
+    padding: calc(var(--chrome) + 22px) 18px calc(var(--chrome) + 22px);
+  }
+  .chapter, .chapter.split, .mbse-slide .chapter.split {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .chapter h1, .chapter.split .chapter-copy h1 { font-size: clamp(29px, 8vw, 46px); margin-bottom: 12px; }
+  .chapter .lead, .chapter.split .lead { font-size: 17px; margin-bottom: 16px; }
+  .chapter dt, .chapter dd, .chapter.split dt, .chapter.split dd, .mbse-level { font-size: 15px; }
+  .chapter dl > div { padding: 10px 0; }
+  .chapter dl { margin-bottom: 13px; }
+  .action { font-size: 14px; min-height: 36px; }
+  .diagram-host { overflow-x: auto; }
+  .engineering-graph { width: 650px; max-width: none; }
+  .risk-grid { min-width: 580px; grid-auto-rows: 54px; }
+  .cdr-header > span, .cdr-nav > label { font-size: 0; }
+  .cdr-header, .cdr-nav { gap: 4px; padding: 0 8px; }
+  .cdr-nav button, .cdr-nav select, .cdr-header button { padding: 7px 5px; font-size: 11px; }
+  .cdr-nav select { max-width: 48vw; }
+  #modal .modalbar { padding: 9px; }
+  #modal .modalfoot { padding: 5px 9px; }
+  #modal .modalbar button { flex-shrink: 0; }
+  #modal .toolrow, .capella-views { padding: 5px; }
+  #modal .toolrow span:last-child { display: none; }
+  .capella-views button { padding: 5px; font-size: 12px; }
+  #modal .explorer { grid-template-rows: minmax(0, 52%) minmax(0, 48%); }
+  .register-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+  .register-detail { border-left: none; border-top: 1px solid var(--line); padding: 8px 12px; }
+
+  .pilot-slide { grid-template-rows: auto minmax(0, 1fr) auto; }
+  .pilot-header, .pilot-footer { padding: 7px 9px; gap: 6px; flex-wrap: wrap; }
+  .pilot-header { font-size: 12px; }
+  .pilot-section { display: none; }
+  .pilot-slide button { font-size: 12px; padding: 6px 7px; }
+  .pilot-slide .filled { min-width: auto; }
+  .pilot-header > div, .pilot-footer > div { gap: 3px; }
+  .pilot-main { display: flex; flex-direction: column; min-height: 0; overflow: auto; }
+  .operational-scene { order: -1; flex: 0 0 auto; width: 100%; height: auto; aspect-ratio: 1325/899; }
+  .operational-scene canvas { position: absolute; inset: 0; }
+  .coastal-headings { font-size: 8px; inset: 9px 3% auto; }
+  .world-label, .service-label, .patient-tag { font-size: 8px; padding: 2px 3px; }
+  .world-label[data-position="below"] { transform: translate(-50%, 4px); }
+  .scene-note { right: 3px; bottom: 3px; font-size: 8px; }
+  .overview-assets { gap: 2px; }
+  .overview-assets figure, .overview-assets .console { font-size: 7px; }
+  .overview-assets img, .overview-assets .console { height: min(8vw, 42px); }
+  .scene-caption, .overview-index { align-self: stretch; padding: 10px 13px; overflow: visible; }
+  .scene-caption h1, .overview-index h1 { font-size: 23px; margin-bottom: 8px; }
+  #cue-detail, #exchange-detail, #exchange-content, .overview-index,
+  #exchange-index li, .overview-index .overview-legend { font-size: 12px; }
+  #exchange-detail { margin-top: 8px; }
+  #exchange-index { column-gap: 12px; }
+  #exchange-index li { margin-bottom: 5px; }
+  .cues { order: 4; flex-basis: 100%; overflow-x: auto; }
+  .pilot-slide .cues button { font-size: 11px; padding: 4px; }
+}
