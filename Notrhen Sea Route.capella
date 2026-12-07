@@ -453,7 +453,7 @@
         <ownedSystemFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
             id="08a25497-a6ca-4be3-bf04-5b1e49b6752f" name="Root System Function">
           <ownedFunctionalChains xsi:type="org.polarsys.capella.core.data.fa:FunctionalChain"
-              id="27901d60-a529-4a8d-bab7-4724859100f0" name="FunctionalChain 1">
+              id="27901d60-a529-4a8d-bab7-4724859100f0" name="Remote medical care">
             <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementLink"
                 id="c270e355-6d64-418e-ab8b-ee493983b9bf" involved="#3196469a-6363-4f7e-82ec-21b66e33474e"
                 source="#85209099-4749-4c13-a3f7-6a74aae62d56" target="#24b2b4a0-3622-4ed3-866b-da5851bf542b"/>
@@ -481,7 +481,7 @@
                 source="#caf8e440-724d-4426-ab91-2b37fa814c90" target="#fc0204b3-8f43-4b50-aae7-af219c675a61"/>
           </ownedFunctionalChains>
           <ownedFunctionalChains xsi:type="org.polarsys.capella.core.data.fa:FunctionalChain"
-              id="c4141c46-f9d7-40cf-9392-df91e1ae9d8b" name="FunctionalChain 2">
+              id="c4141c46-f9d7-40cf-9392-df91e1ae9d8b" name="Supplies delivery by air">
             <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementLink"
                 id="5c5b7ebc-455f-4070-981f-be43b91c1d8c" involved="#3196469a-6363-4f7e-82ec-21b66e33474e"
                 source="#f8af762e-8b30-46e6-a1eb-a917677943e1" target="#7bc253d8-2640-454a-bd4e-c186afa35d6f"/>
@@ -512,9 +512,6 @@
                 source="#54d49a7a-00ab-45e8-b81a-3e45d04eaa00" target="#7bc253d8-2640-454a-bd4e-c186afa35d6f"/>
             <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementFunction"
                 id="54d49a7a-00ab-45e8-b81a-3e45d04eaa00" involved="#3ca8ba34-7888-4a44-94b2-25612792b713"/>
-            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementLink"
-                id="2b4d825d-7fb3-4f58-b407-f2c213558710" involved="#9cfdafeb-4b72-49c6-a599-05d1b36b921f"
-                source="#f8e40fac-758b-4fea-973d-1e88890f627a" target="#54d49a7a-00ab-45e8-b81a-3e45d04eaa00"/>
             <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementFunction"
                 id="f8e40fac-758b-4fea-973d-1e88890f627a" involved="#b5797075-e781-49e1-9c9f-6f8452316d40"/>
             <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementLink"
@@ -527,7 +524,7 @@
                 id="52ebf520-25ba-4bb6-bcb6-e5240b7a8ca6" involved="#bc785bbb-c215-48b3-adc6-090304d1e8b4"/>
           </ownedFunctionalChains>
           <ownedFunctionalChains xsi:type="org.polarsys.capella.core.data.fa:FunctionalChain"
-              id="d1994b62-ae9f-40b8-b9ad-2daad50dfe0a" name="FunctionalChain 3">
+              id="d1994b62-ae9f-40b8-b9ad-2daad50dfe0a" name="Supplies delivery by sea when flight is impossible">
             <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementLink"
                 id="ebc60fb1-0a08-4cd4-8101-23fe246f3163" involved="#7390aa00-9eba-404e-b810-6d893717fda9"
                 source="#7c270232-a1c0-4da9-b84c-856be54cfa4b" target="#96fff268-3412-40e8-949d-d7d5e02874ef"/>
@@ -573,7 +570,7 @@
                 id="0496c6c4-f5b4-4ed1-b17b-043335d4d703" involved="#bc785bbb-c215-48b3-adc6-090304d1e8b4"/>
           </ownedFunctionalChains>
           <ownedFunctionalChains xsi:type="org.polarsys.capella.core.data.fa:FunctionalChain"
-              id="e86d09da-b1b8-49cb-8d2c-b7a20b463d28" name="FunctionalChain 4">
+              id="e86d09da-b1b8-49cb-8d2c-b7a20b463d28" name="Evacuation directly from the ship">
             <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementLink"
                 id="d0ac83bf-c935-425f-bccf-0c2d643f336d" involved="#876bde93-2d62-45f9-9b7d-5f2a11036b77"
                 source="#a71ac0de-0d80-4448-b7b5-b7d6c874fcde" target="#6d945e52-36cc-4ca5-a300-cc63738e1911"/>
@@ -697,8 +694,6 @@
                 id="950d5307-f2e7-4e05-9dff-e5789b09352e" name="outUAV delivery request "/>
             <outputs xsi:type="org.polarsys.capella.core.data.fa:FunctionOutputPort"
                 id="fd05189f-c9e4-4af7-a3d8-805933378063" name="outEvacuation notice"/>
-            <outputs xsi:type="org.polarsys.capella.core.data.fa:FunctionOutputPort"
-                id="cc2f891b-a534-4bf6-a608-43b3dfcb4933" name="outSupplies delivery request "/>
             <outputs xsi:type="org.polarsys.capella.core.data.fa:FunctionOutputPort"
                 id="b925836c-70a0-48d4-a047-c2e8f866bd4c" name="outResponce decision"/>
             <ownedFunctionRealizations xsi:type="org.polarsys.capella.core.data.fa:FunctionRealization"
@@ -1024,13 +1019,6 @@
                 sourceElement="#05113fdc-313c-4ef0-89e3-71ac734b1f4e"/>
           </ownedFunctionalExchanges>
           <ownedFunctionalExchanges xsi:type="org.polarsys.capella.core.data.fa:FunctionalExchange"
-              id="9cfdafeb-4b72-49c6-a599-05d1b36b921f" name="Supplies delivery request"
-              target="#7d92c08c-fd2e-402c-bc61-db26d1db92ab" source="#cc2f891b-a534-4bf6-a608-43b3dfcb4933">
-            <ownedFunctionalExchangeRealizations xsi:type="org.polarsys.capella.core.data.fa:FunctionalExchangeRealization"
-                id="f210773a-a566-40c5-a651-d6d66ab562c2" targetElement="#3ec9c5c3-a3ef-4184-b674-de605a69b2e0"
-                sourceElement="#9cfdafeb-4b72-49c6-a599-05d1b36b921f"/>
-          </ownedFunctionalExchanges>
-          <ownedFunctionalExchanges xsi:type="org.polarsys.capella.core.data.fa:FunctionalExchange"
               id="a8dd9fc5-7a0a-4739-8c47-7dec9062fbc7" name="Responce decision" target="#4dda1f12-cd42-4147-b125-ae0c9e5bfa4b"
               source="#b925836c-70a0-48d4-a047-c2e8f866bd4c">
             <ownedFunctionalExchangeRealizations xsi:type="org.polarsys.capella.core.data.fa:FunctionalExchangeRealization"
@@ -1147,9 +1135,8 @@
                 kind="ASYNCHRONOUS_CALL" sendingEnd="#b16486a7-d114-42d1-94e3-bd34dd6f0f45"
                 receivingEnd="#6546c2bd-d92f-4301-9f74-8e4226e147ee"/>
             <ownedMessages xsi:type="org.polarsys.capella.core.data.interaction:SequenceMessage"
-                id="ae799715-9648-4e38-a511-744ce976e598" name="Supplies delivery request"
-                kind="ASYNCHRONOUS_CALL" sendingEnd="#c0c8580f-c668-4266-a8f5-9d7d6d7e2c81"
-                receivingEnd="#50a0ada2-c82e-418f-915d-ea57a99bdcad"/>
+                id="ae799715-9648-4e38-a511-744ce976e598" name="" kind="ASYNCHRONOUS_CALL"
+                sendingEnd="#c0c8580f-c668-4266-a8f5-9d7d6d7e2c81" receivingEnd="#50a0ada2-c82e-418f-915d-ea57a99bdcad"/>
             <ownedMessages xsi:type="org.polarsys.capella.core.data.interaction:SequenceMessage"
                 id="c9f298b8-503e-4ab4-9744-3eaeac042003" name="Medical cargo" kind="ASYNCHRONOUS_CALL"
                 sendingEnd="#4bd0a944-e60e-4fa7-8e9e-fe483d3944b8" receivingEnd="#43a8fd30-481c-4fa2-bd54-f369fbb46658"/>
@@ -1475,9 +1462,9 @@
             <ownedEvents xsi:type="org.polarsys.capella.core.data.interaction:ExecutionEvent"
                 id="f463c77a-a2ff-43dc-b398-27cdcc872c96"/>
             <ownedEvents xsi:type="org.polarsys.capella.core.data.interaction:EventSentOperation"
-                id="7d9b513e-be0a-4a35-b92e-1f74b9962735" operation="#9cfdafeb-4b72-49c6-a599-05d1b36b921f"/>
+                id="7d9b513e-be0a-4a35-b92e-1f74b9962735"/>
             <ownedEvents xsi:type="org.polarsys.capella.core.data.interaction:EventReceiptOperation"
-                id="44dd1e1c-f99f-41ee-9f26-442df9cb46c6" operation="#9cfdafeb-4b72-49c6-a599-05d1b36b921f"/>
+                id="44dd1e1c-f99f-41ee-9f26-442df9cb46c6"/>
             <ownedEvents xsi:type="org.polarsys.capella.core.data.interaction:ExecutionEvent"
                 id="2357bb7b-119e-41e5-9021-e3540a0730cb"/>
             <ownedEvents xsi:type="org.polarsys.capella.core.data.interaction:EventSentOperation"
@@ -2187,6 +2174,9 @@
                 kind="ASYNCHRONOUS_CALL" sendingEnd="#d8cc2a9c-8ca0-4a2f-88d2-01b8df1c0dd4"
                 receivingEnd="#a9962479-32dd-4a8b-bc38-ea532736f192"/>
             <ownedMessages xsi:type="org.polarsys.capella.core.data.interaction:SequenceMessage"
+                id="2da8911e-2f5b-45c2-b5e6-54734176789f" name="Pre-alert" kind="ASYNCHRONOUS_CALL"
+                sendingEnd="#92ffaae1-23e4-42ec-8d5c-ab53021a6bf3" receivingEnd="#d7ac32a8-4146-45f4-9587-645b4cd87ec0"/>
+            <ownedMessages xsi:type="org.polarsys.capella.core.data.interaction:SequenceMessage"
                 id="5f22ebce-0e4f-45d4-9c56-ebb81a8311cc" name="Patient" kind="ASYNCHRONOUS_CALL"
                 sendingEnd="#88b21c55-3428-4f47-9461-d07c19f3338a" receivingEnd="#5d34399f-e57e-4dd0-a609-f594797d8fd5"/>
             <ownedMessages xsi:type="org.polarsys.capella.core.data.interaction:SequenceMessage"
@@ -2419,9 +2409,18 @@
             <ownedInteractionFragments xsi:type="org.polarsys.capella.core.data.interaction:ExecutionEnd"
                 id="6b2e83b2-f7ee-4b09-9f0f-fe4284d33c10" name="endExec" coveredInstanceRoles="#0355adc2-a642-4fa7-bba8-3a2299598c61"
                 event="#5594bb16-16ee-499d-9ecc-915aa6ac70d7"/>
+            <ownedInteractionFragments xsi:type="org.polarsys.capella.core.data.interaction:MessageEnd"
+                id="92ffaae1-23e4-42ec-8d5c-ab53021a6bf3" name="Send Call Message Call"
+                coveredInstanceRoles="#55c762d1-271a-49b1-82ef-432130e207b8" event="#40b9091d-7c4a-4be9-99da-ffa9b38bb020"/>
+            <ownedInteractionFragments xsi:type="org.polarsys.capella.core.data.interaction:MessageEnd"
+                id="d7ac32a8-4146-45f4-9587-645b4cd87ec0" name="Receive Call Message Call"
+                coveredInstanceRoles="#0d7c011e-3f5d-4c84-9478-f0ab1165658f" event="#b3d4314e-2624-4fc8-8ec1-64977421a6d0"/>
             <ownedInteractionFragments xsi:type="org.polarsys.capella.core.data.interaction:InteractionState"
                 id="b74d8f78-c47c-4b6f-8489-f03853f1d047" name="Prepare patient for transfer"
                 coveredInstanceRoles="#0355adc2-a642-4fa7-bba8-3a2299598c61" relatedAbstractFunction="#81fc3d46-d915-48fc-8ea8-8b166cc7a23b"/>
+            <ownedInteractionFragments xsi:type="org.polarsys.capella.core.data.interaction:ExecutionEnd"
+                id="f86bc0a3-f85f-47c2-bd5d-076babd025c7" name="endExec" coveredInstanceRoles="#0d7c011e-3f5d-4c84-9478-f0ab1165658f"
+                event="#3f45da8d-abb3-413b-abe1-f012586355a6"/>
             <ownedInteractionFragments xsi:type="org.polarsys.capella.core.data.interaction:InteractionState"
                 id="87311e5c-1fe8-4142-93d0-c936febff1bc" name="Prepare patient for transfer"
                 coveredInstanceRoles="#0355adc2-a642-4fa7-bba8-3a2299598c61" relatedAbstractFunction="#81fc3d46-d915-48fc-8ea8-8b166cc7a23b"/>
@@ -2635,6 +2634,9 @@
             <ownedTimeLapses xsi:type="org.polarsys.capella.core.data.interaction:StateFragment"
                 id="e7524721-61ee-4016-87c5-c0bea0e0934e" start="#bb26b121-aeb0-41a0-9dd4-472e196518e8"
                 finish="#821a4e98-6f38-4977-85b6-c8da714632f5" relatedAbstractFunction="#cb3fef64-2f6e-4ff9-ae9a-8069e948153e"/>
+            <ownedTimeLapses xsi:type="org.polarsys.capella.core.data.interaction:Execution"
+                id="688d3f07-9f86-421f-8c3f-b761acab42e5" start="#d7ac32a8-4146-45f4-9587-645b4cd87ec0"
+                finish="#f86bc0a3-f85f-47c2-bd5d-076babd025c7"/>
             <ownedEvents xsi:type="org.polarsys.capella.core.data.interaction:EventSentOperation"
                 id="f8237f8d-9ff9-4303-b5a1-7b132b41599b" operation="#c146fe25-9cf7-4ddb-b3c3-dd19e2d1a742"/>
             <ownedEvents xsi:type="org.polarsys.capella.core.data.interaction:EventReceiptOperation"
@@ -2779,6 +2781,12 @@
                 id="05967225-9401-4cb5-a3a2-62701cf6ac37" operation="#3e0baba7-5230-4e96-89be-fe35be0bcf9c"/>
             <ownedEvents xsi:type="org.polarsys.capella.core.data.interaction:ExecutionEvent"
                 id="ea405078-7bae-4817-bb77-b97e1b4dde83"/>
+            <ownedEvents xsi:type="org.polarsys.capella.core.data.interaction:EventSentOperation"
+                id="40b9091d-7c4a-4be9-99da-ffa9b38bb020" operation="#876bde93-2d62-45f9-9b7d-5f2a11036b77"/>
+            <ownedEvents xsi:type="org.polarsys.capella.core.data.interaction:EventReceiptOperation"
+                id="b3d4314e-2624-4fc8-8ec1-64977421a6d0" operation="#876bde93-2d62-45f9-9b7d-5f2a11036b77"/>
+            <ownedEvents xsi:type="org.polarsys.capella.core.data.interaction:ExecutionEvent"
+                id="3f45da8d-abb3-413b-abe1-f012586355a6"/>
           </ownedScenarios>
           <extends xsi:type="org.polarsys.capella.core.data.interaction:AbstractCapabilityExtend"
               id="5e493178-da05-4d35-8914-ef5f8ad1f01b" extended="#0a5d64e6-fa75-4d58-9fa4-84ee2638f625"/>
