@@ -140,7 +140,7 @@ function sab(host){
   const key="SAB";
   const svg=diagram(host,"Selected system functions and exchanges across the system boundary");
   boundary(svg,264,181,505,388);
-  caption(svg,576,211,"AMBULANCE SYSTEM");
+  caption(svg,517,211,"AMBULANCE SYSTEM",{"text-anchor":"middle"});
   const nodes=[
     [28,104,224,91,["MRCC","Receive alert","Decide and task"],"Marine rescue service MRCC"],
     [306,242,184,96,["Remote","medical advice"],"Remote medical advice"],
@@ -167,7 +167,7 @@ function lab(host){
   const key="LAB";
   const svg=diagram(host,"Logical components and selected exchanges");
   boundary(svg,30,213,940,343);
-  caption(svg,395,247,"LOGICAL SYSTEM BOUNDARY");
+  caption(svg,500,247,"LOGICAL SYSTEM BOUNDARY",{"text-anchor":"middle"});
   const nodes=[
     [32,57,195,70,["Ship"],"Ship"],
     [264,57,210,70,["MRCC"],"Marine rescue service MRCC"],

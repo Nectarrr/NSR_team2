@@ -56,12 +56,12 @@ async function createSpatialScene(){
   };
   const routes=svg("g",{});
   for(const [kind,color] of [["alert","#c32b28"],["info","#1647cf"],["physical","#252b30"]]){
-    const marker=svg("marker",{id:"oa-"+kind,viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:7,markerHeight:7,orient:"auto"},routes);
+    const marker=svg("marker",{id:"oa-"+kind,viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:14,markerHeight:14,markerUnits:"userSpaceOnUse",orient:"auto"},routes);
     svg("path",{d:"M0 0 L10 5 0 10 Z",fill:color},marker);
   }
   for(const [d,x,y,label,kind] of oaRoutes){
     const color={alert:"#c32b28",info:"#1647cf",physical:"#252b30"}[kind];
-    svg("path",{d,stroke:color,fill:"none","stroke-width":2,"marker-end":"url(#oa-"+kind+")"},routes);
+    svg("path",{d,stroke:color,fill:"none",class:"spatial-route","marker-end":"url(#oa-"+kind+")"},routes);
     const text=svg("text",{x,y,fill:color,"text-anchor":"middle",class:"spatial-label"},routes);
     text.textContent=label;
     if(label==="Patient, medical") svg("tspan",{x,dy:19},text).textContent="record";
@@ -75,8 +75,8 @@ async function createSpatialScene(){
   });
   const tmas=svg("g",{transform:"translate(840 160)",class:"actor-box"});
   svg("rect",{x:-103,y:-54,width:206,height:108},tmas);
-  svg("text",{x:0,y:-4,"text-anchor":"middle",class:"spatial-label"},tmas).textContent="TMAS doctor";
-  svg("text",{x:0,y:21,"text-anchor":"middle",class:"spatial-label"},tmas).textContent="Remote medical advice";
+  svg("text",{x:0,y:-12,"text-anchor":"middle","dominant-baseline":"central",class:"spatial-label"},tmas).textContent="TMAS doctor";
+  svg("text",{x:0,y:12,"text-anchor":"middle","dominant-baseline":"central",class:"spatial-label spatial-copy"},tmas).textContent="Remote medical advice";
   let slot;
   let time=0,target=0,frame=0,last=null;
   let started=false;

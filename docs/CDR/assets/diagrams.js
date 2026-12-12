@@ -6,14 +6,14 @@ import { mbseViews } from "./mbse-views.js";
 function idef(host){
   const svg=diagram(host,"IDEF0 A2 function decomposition");
   element(svg,"rect",{x:175,y:166,width:647,height:370,class:"graph-boundary"});
-  caption(svg,194,195,"A2 · ASSESS SITUATION AND DETERMINE RESCUE PLAN");
+  caption(svg,498,195,"A2 · ASSESS SITUATION AND DETERMINE RESCUE PLAN",{"text-anchor":"middle"});
   edge(svg,"M20 350 H175","Case data",24,335);
   edge(svg,"M500 94 V166","Weather, rules and protocols",251,75);
   edge(svg,"M822 321 H972",null,0,0);
   edge(svg,"M822 401 H972",null,0,0);
   caption(svg,836,294,"Rescue plan → A3");
-  caption(svg,836,383,"Treatment advice");
-  caption(svg,836,405,"and plan → A4");
+  caption(svg,836,365,"Treatment advice");
+  caption(svg,836,387,"and plan → A4");
   edge(svg,"M500 610 V536","Ship crew, MRCC and Ambulance System",210,643,"physical");
   const lines=[
     ["Receive and validate","case data"],["Assess route and","extraction window"],["Assess clinical urgency","and evacuation conditions"],
@@ -54,10 +54,10 @@ function stakeholders(host){
 function interfaces(host){
   const svg=diagram(host,"Selected ES-3 flight and handover interfaces");
   edge(svg,"M415 260 V152 H671","14 · Flight plan",463,135);
-  edge(svg,"M727 186 V315 H550","15 · Flight acceptance",551,294);
+  edge(svg,"M727 186 V315 H550","15 · Flight acceptance",739,294);
   edge(svg,"M285 300 H233 V170 H203","16 · Flight ETA",30,266);
   edge(svg,"M203 176 H235 V419 H804 V483","18 · Pre-alert",535,404);
-  edge(svg,"M415 350 V524 H671","25 · Patient, medical record",430,508,"physical");
+  edge(svg,"M415 350 V524 H671","25 · Patient, medical record",430,473,"physical");
   box(svg,35,135,168,75,["MRCC"]);
   box(svg,285,260,265,90,["Ambulance System","Flight planning and escort"]);
   box(svg,671,113,278,73,["Rosaviation"]);

@@ -6,6 +6,7 @@ const dialog = $("#modal");
 let closeCallback;
 let previousFocus;
 function openModal(title, sub, foot, body, source = null) {
+  if (!dialog.open) settleClose();
   previousFocus = document.activeElement;
   $("#modalTitle").textContent = title;
   $("#modalSub").textContent = sub;
@@ -17,12 +18,19 @@ function openModal(title, sub, foot, body, source = null) {
   $("#modalClose").focus();
 }
 $("#modalClose").onclick = () => dialog.close();
-dialog.addEventListener("close", () => {
+function settleClose() {
+  if (!previousFocus) return;
   $("#modalBody").replaceChildren();
-  previousFocus?.focus();
+  const focus = previousFocus;
   const callback = closeCallback;
+  previousFocus = undefined;
   closeCallback = undefined;
+  focus.focus();
   callback?.();
+}
+dialog.addEventListener("close", () => {
+  // A queued close event can arrive after a new Inspector view has opened.
+  if (!dialog.open) settleClose();
 });
 dialog.addEventListener("click", event => {
   if (event.target === dialog) dialog.close();

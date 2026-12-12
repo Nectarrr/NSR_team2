@@ -69,29 +69,32 @@ html[data-preview] .cdr-nav, html[data-preview] .cdr-header { display: none; }
   display:block; width:100%; aspect-ratio:1000/680;
   background: #fcfdfc; border: 1px solid var(--line);
 }
-.graph-boundary { fill:#f4f7fc; stroke:var(--blue); stroke-width:1.5; }
+.graph-boundary { fill:#f4f7fc; stroke:var(--blue); stroke-width:2; rx:8px; }
 .graph-caption { font:17px var(--face); fill:var(--muted); }
-.graph-node rect { fill:#fff; stroke:#9eaeb7; stroke-width:1.4; }
-.graph-node.emphasized rect { stroke:var(--blue); }
+.graph-node rect { fill:#fff; stroke:#82949e; stroke-width:2.1; rx:7px; }
+.graph-node.emphasized rect { stroke:var(--blue); stroke-width:2.55; }
+.graph-node text { text-anchor:middle; dominant-baseline:central; }
 .graph-node[role=button] { cursor:pointer; }
-.graph-node[role=button]:is(:focus,:hover) rect { fill:#edf3ff; stroke:var(--blue); stroke-width:2.5; }
+.graph-node[role=button]:is(:focus,:hover) rect { fill:#edf3ff; stroke:var(--blue); stroke-width:3.2; }
 .graph-title { font:bold 21px var(--face); fill:var(--ink); }
 .graph-copy { font:17px var(--face); fill:var(--muted); }
 .graph-edge-label { font:17px var(--face); }
-.graph-route { stroke-width:1.8; }
-.graph-association { stroke-dasharray:.02 .012; opacity:.65; }
+.graph-route, .graph-association { stroke-width:2.4; stroke-linejoin:round; }
+.graph-association { stroke-dasharray:.02 .012; opacity:.75; }
 .is-active .graph-route { animation:draw-exchange .62s cubic-bezier(.27,.75,.3,1) both; }
 @keyframes draw-exchange { from {stroke-dasharray:0 1;opacity:0} to {stroke-dasharray:1 0;opacity:1} }
 .spatial-window { position:relative; overflow:hidden; }
 .spatial-status { position:absolute; inset:auto 24px 24px; color:var(--muted); }
 .spatial-stage, .spatial-stage canvas, .spatial-overlay { position:absolute; inset:0; width:100%; height:100%; display:block; }
-.actor-box rect { fill:#fafbf9; fill-opacity:.12; stroke:var(--blue); stroke-width:1.6; }
+.actor-box rect { fill:#fafbf9; fill-opacity:.12; stroke:var(--blue); stroke-width:2.2; rx:7px; }
+.spatial-route { stroke-width:2.4; stroke-linejoin:round; }
 .spatial-label { font:bold 16px var(--face); paint-order:stroke; stroke:#fafbf9; stroke-width:4; stroke-linejoin:round; }
 .spatial-tools { display:flex; gap:9px; margin-top:12px; }
 .spatial-tools button, .risk-cell { color:var(--ink); border:1px solid var(--line); background:var(--paper); padding:7px 12px; }
 .spatial-tools button[aria-pressed=true] { border-color:var(--blue); color:var(--blue); }
 .risk-grid { display:grid; grid-template-columns:124px repeat(5,1fr); grid-auto-rows:80px; gap:4px; }
 .risk-grid > * { display:grid; place-items:center; font:20px var(--face); }
+.risk-cell { border:2px solid #aebcc4; border-radius:5px; }
 .risk-cell.occupied { color:var(--blue); background:#edf3ff; border-color:#a1b5df; }
 .risk-cell.occupied:hover { border-color:var(--blue); }
 .graph-footnote { color:var(--muted); font:20px var(--face); }
@@ -132,8 +135,6 @@ html[data-preview] .cdr-nav, html[data-preview] .cdr-header { display: none; }
 }
 .mbse-slide .chapter.split { grid-template-columns: minmax(0,.63fr) minmax(0,1.37fr); }
 .mbse-slide .engineering-graph { background:var(--paper); }
-.mbse-slide .graph-route { stroke-width:2; }
-.mbse-slide .graph-association { stroke-dasharray:none; stroke-width:1.75; }
+.mbse-slide .graph-association { stroke-dasharray:none; }
 .mbse-slide .graph-edge-label { font:18px var(--face); }
-.mbse-slide .graph-boundary { stroke-width:1.5; }
 .mbse-slide [hidden] { display:none !important; }

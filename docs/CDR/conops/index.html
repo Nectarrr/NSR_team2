@@ -1,114 +1,117 @@
 <!doctype html>
-<html lang="en" data-themes="engineering-whiteprint">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Northern Sea Route · Icebreaker transfer</title>
-  <link rel="stylesheet" href="../vendor/base.css">
-  <link rel="stylesheet" id="theme-link" href="../vendor/themes/engineering-whiteprint.css">
-  <link rel="stylesheet" href="conops.css">
+  <title>Northern Sea Route · Concept of Operations</title>
   <link rel="stylesheet" href="pilot.css">
-<link rel="stylesheet" href="../assets/portable.css">
+  <link rel="stylesheet" href="../assets/whiteprint-typography.css">
 </head>
 <body>
   <div class="deck">
-    <section class="slide is-active pilot-slide" data-title="Emergency medical evacuation">
+    <section class="pilot-slide" aria-label="Concept of Operations">
       <header class="pilot-header">
-        <span>NORTHERN SEA ROUTE <b>/</b> CONOPS</span>
-        <span class="pilot-section">EMERGENCY MEDICAL EVACUATION</span>
-        <div>
-          <button type="button" class="quiet" data-action="overview">Overview</button>
-          <button type="button" class="quiet" data-action="motion" aria-pressed="false">Reduce motion</button>
-          <button type="button" class="quiet" data-action="fullscreen">Fullscreen</button>
+        <strong>NORTHERN SEA ROUTE <b>/</b> CONOPS</strong>
+        <div class="buttons">
+          <button type="button" data-action="motion" aria-pressed="false">Reduce motion</button>
+          <button type="button" data-action="fullscreen">Fullscreen</button>
         </div>
       </header>
+      <nav class="cues" aria-label="Operational stages"></nav>
       <main class="pilot-main">
-        <aside id="overview-index" class="overview-index"><h1>Concept of Operations</h1><p>ES-3 · Icebreaker-assisted evacuation</p><ol id="exchange-index"></ol><ul class="overview-legend" aria-label="Map legend">
-            <li><svg aria-hidden="true" viewBox="0 0 44 18" fill="none" stroke="#1647cf" stroke-width="1.5"><path d="M3 9H41" stroke-dasharray="4 3"/><path d="M35 4L41 9 35 14"/></svg>Information exchange</li>
-            <li><svg aria-hidden="true" viewBox="0 0 44 18" fill="none" stroke="#1647cf" stroke-width="1.5"><path d="M3 9H41" stroke-dasharray="4 3"/><path d="M35 4L41 9 35 14 M9 4L3 9 9 14"/></svg>Information in both directions</li>
-            <li><svg aria-hidden="true" viewBox="0 0 44 18" fill="none" stroke="#252b30" stroke-width="1.5"><path d="M3 9H41" stroke-dasharray="none"/><path d="M35 4L41 9 35 14"/></svg>Patient transfer</li>
-            <li><svg aria-hidden="true" viewBox="0 0 44 18" fill="none" stroke="#b32424" stroke-width="1.5"><path d="M3 9H41" stroke-dasharray="4 3"/><path d="M35 4L41 9 35 14"/></svg>Medical alert</li>
-            <li><svg aria-hidden="true" viewBox="0 0 44 18" fill="none" stroke="#1647cf" stroke-width="1.5"><circle cx="22" cy="9" r="3"/><circle cx="22" cy="9" r="7"/></svg>Transport activity</li>
-            <li><svg aria-hidden="true" viewBox="0 0 44 18" fill="none" stroke="#b32424" stroke-width="1.5"><circle cx="22" cy="9" r="3"/><circle cx="22" cy="9" r="7"/></svg>Medical activity</li>
-          </ul></aside>
-        <aside class="scene-caption" aria-live="polite" hidden>
-          <p class="scene-kicker" id="scene-kicker">MEDICAL EMERGENCY</p>
-          <h1 id="cue-title">Medical emergency at sea</h1>
-          <p id="cue-detail">Aboard a ship on the Northern Sea Route, a patient needs urgent medical help.</p>
-        <details id="exchange-detail" hidden><summary>Exchange and functions</summary><p id="exchange-content"></p></details></aside>
-        <figure class="img-frame operational-scene" aria-label="Conceptual Arctic operating scene">
-          <canvas id="world" width="1325" height="899"></canvas>
-          <div class="overview-assets" aria-label="Illustrative assets">
-            <figure data-home="transport"><img src="preview-asset/cesna_airplane_three_quarter.png" alt=""><figcaption>Fixed-wing</figcaption></figure>
-            <figure data-home="aviation"><img src="preview-asset/A09_ALH_Dhruv_three_quarter.png" alt=""><figcaption>Helicopter</figcaption></figure>
-            <figure data-home="transport"><img src="preview-asset/drone_gltf_three_quarter.png" alt=""><figcaption>UAV</figcaption></figure>
-            <figure data-home="mrcc"><span class="console">MRCC<br>CASE · ASSETS · ETA</span><figcaption>Coordination workspace</figcaption></figure>
-            <figure data-home="hospital"><img src="preview-asset/first_aid_kit_three_quarter.png" alt=""><figcaption>Medical kit</figcaption></figure>
-            <figure data-home="hospital"><img src="preview-asset/gurney_medevac_patient_stretcher_rescue_litter_three_quarter.png" alt=""><figcaption>Stretcher</figcaption></figure>
+        <article class="scene-caption" aria-label="Operational stage and state">
+          <section id="overview-key" aria-labelledby="overview-heading" hidden>
+            <h1 id="overview-heading">Operational overview</h1>
+            <p>Shared exchanges and three alternative response pathways.</p>
+            <ol id="overview-operations"></ol>
+          </section>
+          <div class="stage-details" hidden>
+            <div class="stage-briefing">
+              <div class="operand" id="operand" hidden>
+                <p><strong>Initial state</strong> <span id="operand-in"></span></p>
+                <p><strong>Target</strong> <span id="operand-out"></span></p>
+              </div>
+              <p class="beat" id="beat" aria-live="polite"></p>
+            </div>
+            <div class="exchange-slot"><div class="flow-labels" id="flow-labels" hidden></div></div>
+            <div class="statuses">
+              <section aria-labelledby="patient-heading">
+                <h2 id="patient-heading">Patient State</h2><dl id="patient-state"></dl>
+              </section>
+              <section aria-labelledby="mission-heading">
+                <h2 id="mission-heading">Mission State</h2><dl id="mission-state"></dl>
+              </section>
+            </div>
+            <div class="stage-options">
+              <fieldset id="pathways" hidden><legend>Response strategy</legend><div></div></fieldset>
+              <section id="contingency" aria-label="Transport disruption exercise" hidden>
+                <div class="buttons">
+                  <button type="button" data-action="evaluate">Evaluate alternative</button>
+                  <button type="button" data-action="approve" hidden>Approve revised pickup</button>
+                  <button type="button" data-action="block">No feasible option</button>
+                  <button type="button" data-action="retry" hidden>Reassess availability</button>
+                  <button type="button" data-action="dismiss">Cancel exercise</button>
+                </div>
+              </section>
+            </div>
           </div>
-          <div id="service-labels"></div>
-          <div class="coastal-headings" aria-hidden="true">
-            <span>Transport resources</span><span>Coordination centre</span><span>Hospital</span>
+          <ul class="scene-legend" aria-label="Map legend">
+            <li><i class="line information"></i>Information exchange</li>
+            <li><i class="line physical"></i>Physical transfer</li>
+            <li><i class="line medical-alert"></i>Medical alert</li>
+            <li id="two-way-key" hidden><i class="line information two-way"></i>Two-way exchange</li>
+            <li id="activity-key" hidden><i class="activity-symbol"></i>Local activity</li>
+          </ul>
+        </article>
+        <figure class="operational-scene" aria-label="Arctic operating scene with response resources and operational flows">
+          <canvas id="world" width="1325" height="899" aria-hidden="true"></canvas>
+          <div class="resource-strip transport-options" aria-label="Illustrative transport options">
+            <figure><img src="preview-asset/cesna_airplane_three_quarter.png" alt=""><figcaption>Airplane</figcaption></figure>
+            <figure><img src="preview-asset/A09_ALH_Dhruv_three_quarter.png" alt=""><figcaption>Helicopter</figcaption></figure>
+            <figure><img src="preview-asset/drone_gltf_three_quarter.png" alt=""><figcaption>UAV</figcaption></figure>
           </div>
-          <div class="world-label" id="ship-tag" hidden>Ship</div>
-          <div class="world-label" id="ice-tag" hidden>Nuclear icebreaker</div>
-          <div class="world-label" id="air-tag" hidden>Medical aviation</div>
-          <div class="patient-tag" id="patient-tag" hidden>Patient</div>
-          <figcaption class="scene-note">Conceptual environment · illustrative assets</figcaption>
+          <div class="resource-strip care-options" aria-label="Illustrative medical resources">
+            <figure><img src="preview-asset/first_aid_kit_three_quarter.png" alt=""><figcaption>Medical kit</figcaption></figure>
+            <figure><img src="preview-asset/gurney_medevac_patient_stretcher_rescue_litter_three_quarter.png" alt=""><figcaption>Stretcher</figcaption></figure>
+          </div>
+          <div class="soi-monitor">
+            <img class="monitor-frame" src="monitor.png" alt="">
+            <img class="monitor-screen" src="dashboard.png" alt="SOI dashboard mock-up">
+          </div>
+          <div class="station workspace" data-station="mrcc" data-position="500,170">
+            <strong>Coordination centre</strong>
+            <output id="workspace-status">No active case</output>
+          </div>
+          <span class="station" data-station="weather" data-position="235,104">Roshydromet</span>
+          <span class="station" data-station="clearance" data-position="365,112">Rosaviation</span>
+          <span class="station" data-station="tmas" data-position="685,110">TMAS doctor</span>
+          <span class="station region" data-station="aviation" data-position="252,227">Transport resources</span>
+          <span class="station region" data-station="hospital" data-position="828,203">Hospital</span>
+          <span class="station region" data-station="hospitalB" data-position="920,135" hidden>Hospital B</span>
+          <span class="region sea">Northern Sea Route</span>
+          <span class="world-label hull" data-pin="ship">Ship</span>
+          <span class="world-label hull" data-pin="ice">Nuclear icebreaker</span>
+          <span class="world-label patient" data-pin="patient">Patient</span>
+          <span class="world-label cargo" data-pin="cargo" hidden>Medical cargo</span>
         </figure>
       </main>
       <footer class="pilot-footer">
-        <div class="playback" aria-label="Playback controls">
-          <button type="button" data-action="begin" class="filled">Start ConOps →</button>
-          <button type="button" data-action="previous" aria-label="Previous event">←</button>
-          <button type="button" data-action="play" class="filled">Play mission</button>
-          <button type="button" data-action="next" aria-label="Next event">→</button>
+        <div class="buttons" aria-label="Stage navigation">
+          <button type="button" data-action="previous" aria-label="Previous stage">← Previous</button>
+          <button type="button" data-action="next" class="filled" aria-label="Next stage">Next →</button>
           <button type="button" data-action="replay">Replay</button>
+          <button type="button" data-action="pause" hidden>Pause</button>
+          <button type="button" data-action="reset">Reset</button>
         </div>
-        <nav class="cues" aria-label="Events in this stage">
-          <button type="button" data-cue="0">Report</button>
-          <button type="button" data-cue="4">Assess</button>
-          <button type="button" data-cue="8">Rendezvous</button>
-          <button type="button" data-cue="13">Clear flight</button>
-          <button type="button" data-cue="18">Transfer</button>
-          <button type="button" data-cue="23">Hospital</button>
-        </nav>
-        <button type="button" data-action="evidence">Model evidence ↗</button>
+        <div class="buttons">
+          <button type="button" data-action="explore" aria-expanded="false" aria-controls="pathways">Explore pathways</button>
+          <button type="button" class="exception" data-action="decline" aria-pressed="false" hidden>Hospital declines</button>
+          <button type="button" class="exception" data-action="disrupt" hidden>Transport unavailable</button>
+          <button type="button" data-action="evidence">Model evidence ↗</button>
+        </div>
       </footer>
-      <div class="notes">
-        <p>The Shipmaster alerts MRCC. The medical service assesses the patient, advises the ship, and recommends urgency and destination. MRCC coordinates the rendezvous and tasks aviation.</p>
-        <p>Follow the patient from ship to icebreaker, then aviation. The escort continues care during the flight. Hospital receives the patient and medical record for treatment.</p>
-      </div>
     </section>
   </div>
-  <dialog class="nsr-panel evidence-dialog" aria-label="Capella model evidence">
-    <header class="evidence-header">
-      <h2>Capella model evidence</h2>
-      <div>
-        <button data-evidence="original">Original navigation</button>
-        <button data-evidence="zoom">Enlarge diagram</button>
-        <a class="native-window" target="_blank" rel="noopener" hidden>Open in new window</a>
-        <button data-evidence="fullscreen">Fullscreen</button>
-        <button data-evidence="return" class="primary">Return to scene</button>
-      </div>
-    </header>
-    <p class="evidence-status" role="status" hidden></p>
-    <div class="zoom-tools" hidden>
-      <button data-evidence="out" aria-label="Zoom out">−</button>
-      <button data-evidence="in" aria-label="Zoom in">+</button>
-      <button data-evidence="fit">Fit</button>
-      <output class="zoom-percent"></output>
-      <span>Drag or scroll to pan. Select a diagram label to open its model page.</span>
-    </div>
-    <iframe title="Original Capella documentation" sandbox="allow-scripts allow-same-origin" hidden></iframe>
-    <div class="diagram-viewport" tabindex="0" aria-label="Pan and inspect the diagram" hidden>
-      <div class="diagram-sheet img-frame">
-        <img alt="Original Capella diagram">
-        <div class="hotspots"></div>
-      </div>
-    </div>
-  </dialog>
   <script type="module" src="pilot.js"></script>
-  <script src="../vendor/runtime.js"></script>
 </body>
 </html>

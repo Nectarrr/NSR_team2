@@ -1,0 +1,146 @@
+@import url("fonts/plex.css");
+
+:root {
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+  --face: var(--sans);
+  --ink: #1d2730;
+  --muted: #3e4c57;
+  --chrome: 50px;
+}
+
+.engineering-id,
+.mbse-level,
+#zoomRead,
+.modeldetail :is(.id,.kind),
+.register-tools output,
+.register-grid tbody td:first-child,
+.register-detail dd button,
+.risk-grid > * {
+  font-family: var(--mono);
+}
+.engineering-id { font-weight: 600; }
+
+.cdr-header, .cdr-nav {
+  font: 500 clamp(15px,1vw,18px)/1.2 var(--sans);
+}
+.cdr-header > span { font-weight: 500; }
+.cdr-nav button, .cdr-nav select, .cdr-header button { padding: .38em .7em; }
+.cdr-nav select { max-width: 46vw; }
+.cdr-nav :is(button,select):focus-visible, .cdr-header button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.cdr-slide:is([data-chapter="overview"],[data-chapter="requirements"],[data-chapter="sab"]) {
+  padding-inline: 92px;
+}
+:is(.chapter.split,.chapter) .chapter-copy h1 {
+  font: 600 60px/1.04 var(--sans);
+  letter-spacing: -.035em;
+  margin-bottom: 20px;
+  text-wrap: balance;
+}
+:is(.chapter.split,.chapter) .lead {
+  font: 400 28px/1.35 var(--sans);
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+:is(.chapter.split,.chapter) dt { font: 600 24px/1.2 var(--sans); color: var(--ink); }
+.chapter dt .engineering-id { color: #173d89; }
+:is(.chapter.split,.chapter) dd { font: 400 25px/1.34 var(--sans); }
+.chapter dl > div { padding: 14px 0; }
+.chapter .action { font: 500 21px/1.25 var(--sans); padding: 7px 12px; }
+.mbse-level { font-size: 19px; font-weight: 600; letter-spacing: .045em; }
+
+/* CSS targets the presentation diagrams; native Capella exports keep their labels. */
+.engineering-graph .graph-title { font: 600 25px var(--sans); }
+.engineering-graph .graph-copy { font: 400 21px var(--sans); }
+.engineering-graph .engineering-id { font-family: var(--mono); }
+.engineering-graph .graph-caption { font: 500 20px var(--sans); }
+.engineering-graph .graph-edge-label,
+.mbse-slide .engineering-graph .graph-edge-label {
+  font: 500 21px var(--sans);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.graph-node.emphasized .graph-title { font-weight: 700; }
+.spatial-label { font: 600 20px var(--sans); }
+.spatial-copy { font-size: 18px; font-weight: 500; }
+.spatial-tools button { font: 500 20px/1.25 var(--sans); }
+
+#modal .modalbar h2 { font: 600 clamp(21px,1.6vw,31px)/1.1 var(--sans); letter-spacing: -.02em; }
+#modal .modalbar small, #modal .modalfoot, .toolrow span,
+.inspectpanel header label, .modelitem small { font-size: clamp(13px,.95vw,16px); color: var(--muted); }
+#modal .modalbar button, #modal .toolrow button, #modal .capella-views button, .inspectpanel input {
+  font: 500 clamp(14px,1vw,17px)/1.25 var(--sans);
+}
+#modal .modelitem { font-size: clamp(14px,1vw,17px)!important; }
+#modal .modeldetail, .register-grid table, .register-detail {
+  font-size: clamp(15px,1.05vw,19px);
+  line-height: 1.4;
+}
+#modal .modeldetail h3 { font: 600 clamp(21px,1.5vw,29px)/1.12 var(--sans); }
+.modeldetail :is(.kind,.id,h4,.refbtn) { font-size: clamp(13px,.95vw,16px); }
+.register-grid th { color: var(--ink); }
+.register-tabs button, .register-tools { font: 500 clamp(15px,1.05vw,18px)/1.2 var(--sans); }
+
+/* ConOps owns a separate document and therefore loads these same local fonts. */
+html:has(.pilot-slide) {
+  font: 400 clamp(14px,1vw,19px)/1.3 var(--sans);
+}
+.pilot-header { font-weight: 600; letter-spacing: .075em; }
+.pilot-slide :is(button,legend) { font-weight: 500; }
+.pilot-slide .cues button[aria-current="step"] { font-weight: 700; }
+.pilot-slide .scene-caption h1 { font-weight: 600; letter-spacing: -.035em; }
+.pilot-slide .beat { font: 600 clamp(19px,1.4vw,27px)/1.25 var(--sans); }
+.pilot-slide .operand { font-size: 1rem; line-height: 1.38; }
+.pilot-slide :is(#operand span,#overview-operations li span,.statuses dd,#workspace-status) {
+  font-family: var(--mono);
+}
+.pilot-slide #overview-operations li { font-size: 1rem; }
+.pilot-slide #overview-operations li span { font-size: .88em; }
+.pilot-slide .statuses { gap: .6rem; }
+.pilot-slide .statuses h2 { font: 600 1.02rem/1.2 var(--sans); margin: 0 0 .28rem; }
+.pilot-slide .statuses dl { gap: .38rem; }
+.pilot-slide .statuses dl > div { min-height: 3.05rem; padding: .36rem .46rem; }
+.pilot-slide .statuses dt { font-size: .88rem; font-weight: 500; }
+.pilot-slide .statuses dd { font-size: clamp(14px,1.02vw,20px); font-weight: 600; }
+.pilot-slide #patient-state dd {
+  --long-status-size: clamp(14px,1.04vw,20px);
+  font-size: clamp(19px,1.43vw,28px);
+  min-height: max(1lh,calc(2.08 * var(--long-status-size)));
+}
+.pilot-slide #patient-state dd[data-supply-completed="true"] { font-size: var(--long-status-size); line-height: 1.04; }
+.pilot-slide .flow-labels span { font-weight: 600; color: #12387d; }
+.pilot-slide .flow-labels :is(.alert,.decline) { color: #872020; }
+.pilot-slide .station, .pilot-slide .world-label {
+  font-size: clamp(13px,.92vw,18px);
+  color: var(--ink);
+}
+.pilot-slide .station[data-participating="true"] { border-color: #9ab0d9; color: #173d89; font-weight: 600; }
+.pilot-slide .station[data-active="true"] {
+  border-color: var(--blue);
+  color: #173d89;
+  background: #edf3fd;
+  font-weight: 700;
+}
+.pilot-slide .station[data-declined="true"] {
+  border-color: #b56767;
+  color: #872020;
+  background: #faeded;
+}
+.pilot-slide .patient[data-medical="true"] { color: var(--red); }
+.pilot-slide .resource-strip { color: var(--muted); font-size: clamp(13px,.9vw,17px); font-weight: 500; }
+.pilot-slide .scene-legend { font-size: .91rem; }
+
+@media (max-width: 800px) {
+  .cdr-slide:is([data-chapter="overview"],[data-chapter="requirements"],[data-chapter="sab"]) { padding-inline: 22px; }
+  :is(.chapter.split,.chapter) .chapter-copy h1 { font-size: clamp(30px,7vw,46px); }
+  :is(.chapter.split,.chapter) .lead { font-size: 19px; }
+  :is(.chapter.split,.chapter) :is(dt,dd) { font-size: 17px; }
+  .pilot-slide :is(.station,.world-label,.resource-strip) { font-size: clamp(8px,2vw,13px); }
+  .pilot-slide .cues button { font-size: clamp(9px,2.1vw,13px); }
+}

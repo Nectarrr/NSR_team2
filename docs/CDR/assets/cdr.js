@@ -17,14 +17,8 @@ for (const [index, chapter] of chapters.entries()) {
 function go(index) {
   if (chapters[index]) location.hash = "#/" + (index + 1);
 }
-function playButton() {
-  return frame.contentDocument?.querySelector(".deck > .pilot-slide [data-action=play]");
-}
-function pauseMission() {
-  const button = playButton();
-  if (button?.textContent.trim() !== "Pause") return false;
-  button.click();
-  return true;
+function signalMission(state) {
+  frame.contentDocument?.querySelector(".pilot-slide")?.dispatchEvent(new Event("conops-" + state));
 }
 function toggleFullscreen() {
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -41,12 +35,15 @@ function syncChapter() {
   forward.disabled = index === chapters.length-1;
   const isMission = chapters[index].dataset.chapter === "conops" && !preview;
   forward.textContent = isMission ? "Requirements →" : "Next →";
-  if (wasMission && !isMission) pauseMission();
+  if (wasMission && !isMission) signalMission("pause");
   mission.hidden = !isMission;
   document.body.classList.toggle("show-mission",isMission);
   if (isMission) {
-    if (!frame.hasAttribute("src")) frame.src = "conops/index.html?final-model=1";
-    else frame.contentWindow.focus();
+    if (!frame.hasAttribute("src")) frame.src = new URL("../conops/index.html", import.meta.url);
+    else {
+      if (!modal.open) signalMission("resume");
+      frame.contentWindow.focus();
+    }
   }
 }
 const observer = new MutationObserver(syncChapter);
@@ -94,6 +91,16 @@ modal.addEventListener("keydown", event => {
   event.stopPropagation();
 });
 
+document.addEventListener("keydown", event => {
+  if (mission.hidden || modal.open || frame.inert || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.target.closest?.("input, select, textarea, [contenteditable]")) return;
+  if (!["ArrowLeft","ArrowRight","PageUp","PageDown"].includes(event.key)) return;
+  if (document.querySelector(".overview.open, .notes-overlay.open")) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  frame.contentDocument.dispatchEvent(new KeyboardEvent("keydown",{key:event.key}));
+}, {capture:true});
+
 frame.addEventListener("load", () => {
   const child = frame.contentWindow;
   const doc = frame.contentDocument;
@@ -105,28 +112,24 @@ frame.addEventListener("load", () => {
     document.querySelector("#mission-loading").hidden = true;
     frame.inert = false;
     if (!mission.hidden) child.focus();
+    else signalMission("pause");
   }
   const ready = new MutationObserver(showReady);
   ready.observe(root,{attributes:true,attributeFilter:["data-camera"]});
   showReady();
   child.addEventListener("keydown", event => {
     if (mission.hidden || modal.open || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (doc.querySelector("dialog[open], .overview.open, .notes-overlay.open")) return;
     if (event.key.toLowerCase() === "f") {
       event.preventDefault();
       event.stopImmediatePropagation();
       toggleFullscreen();
-      return;
-    }
-    const atStart = root.dataset.view === "overview";
-    const atEnd = root.dataset.finished === "true";
-    if ((atStart && event.key === "ArrowLeft") || (atEnd && event.key === "ArrowRight")) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      go(active+(atStart ? -1 : 1));
-      (atStart ? back : forward).focus();
     }
   }, {capture:true});
+  doc.addEventListener("conops-boundary", event => {
+    if (mission.hidden || modal.open) return;
+    go(active + event.detail);
+    (event.detail < 0 ? back : forward).focus();
+  });
   child.addEventListener("click", async event => {
     const trigger = event.target.closest("[data-action=evidence]");
     const fullscreenButton = event.target.closest("[data-action=fullscreen]");
@@ -139,24 +142,24 @@ frame.addEventListener("load", () => {
     event.preventDefault();
     event.stopImmediatePropagation();
     openingScenario = true;
-    const resume = pauseMission();
+    signalMission("pause");
+    const resume = () => {
+      if (mission.hidden) return;
+      trigger.focus();
+      signalMission("resume");
+    };
     try {
       const [{inspectCapella},{onInspectorClose}] = await Promise.all([
         import("./capella-explorer.js"), import("./lab.js")
       ]);
-      await inspectCapella("ES-3",{event:Number(root.dataset.message)});
-      onInspectorClose(() => {
-        if (mission.hidden) return;
-        trigger.focus();
-        if (resume) playButton()?.click();
+      await inspectCapella(root.dataset.evidence, {
+        event: root.dataset.event ? Number(root.dataset.event) : undefined,
+        collection: ["OCB","OAB","OAIB","MCB","SAB","LAB","ES-1","ES-2","ES-3"],
       });
+      onInspectorClose(resume);
     } catch (error) {
       await showCapellaError(error);
-      modal.addEventListener("close",()=> {
-        if (mission.hidden) return;
-        trigger.focus();
-        if (resume) playButton()?.click();
-      },{once:true});
+      modal.addEventListener("close",resume,{once:true});
     } finally {
       openingScenario = false;
     }

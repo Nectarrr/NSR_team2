@@ -10,7 +10,7 @@ function diagram(host,label) {
   const svg=element(host,"svg",{viewBox:"0 0 1000 680",role:"group","aria-label":label,class:"engineering-graph"});
   const defs=element(svg,"defs",{});
   for(const [color,kind] of [["#1647cf","info"],["#c32b28","alert"],["#252b30","physical"]]){
-    const marker=element(defs,"marker",{id:host.dataset.diagram+"-"+kind,viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:7,markerHeight:7,orient:"auto-start-reverse"});
+    const marker=element(defs,"marker",{id:host.dataset.diagram+"-"+kind,viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:14,markerHeight:14,markerUnits:"userSpaceOnUse",orient:"auto-start-reverse"});
     element(marker,"path",{d:"M0 0 L10 5 0 10 Z",fill:color});
   }
   return svg;
@@ -21,7 +21,14 @@ function edge(svg,points,label,x,y,kind="info",arrow=true){
   const attrs={d:points,stroke:color,fill:"none",class:className,pathLength:1};
   if(arrow) attrs["marker-end"]="url(#"+svg.parentNode.dataset.diagram+"-"+kind+")";
   element(svg,"path",attrs);
-  if(label) element(svg,"text",{x,y,class:"graph-edge-label",fill:color},label);
+  if(label){
+    const text=element(svg,"text",{x,y,class:"graph-edge-label",fill:color});
+    const exchange=label.match(/^(\d+)( · .+)$/);
+    if(exchange){
+      element(text,"tspan",{class:"engineering-id"},exchange[1]);
+      text.append(exchange[2]);
+    } else text.textContent=label;
+  }
 }
 function box(svg,x,y,w,h,rows,options={}){
   const group=element(svg,"g",{class:"graph-node"+(options.accent?" emphasized":"")});
@@ -43,7 +50,13 @@ function box(svg,x,y,w,h,rows,options={}){
     });
   }
   element(group,"rect",{x,y,width:w,height:h});
-  rows.forEach((row,i)=>element(group,"text",{x:x+14,y:y+30+i*23,class:i===0?"graph-title":"graph-copy"},row));
+  const lineHeight=23;
+  const firstLine=y+(h-lineHeight*(rows.length-1))/2;
+  rows.forEach((row,index)=>{
+    const role=index===0 ? "graph-title" : "graph-copy";
+    const isIdentifier=/^(?:A\d+|(?:M|LC|SC|SN|SF|StR|SyR)-\d+|S\d+(?:(?:,\s*|–)S\d+)*)$/.test(row);
+    element(group,"text",{x:x+w/2,y:firstLine+index*lineHeight,class:role+(isIdentifier?" engineering-id":"")},row);
+  });
 }
 function caption(svg,x,y,text,attrs={}){
   return element(svg,"text",{x,y,class:"graph-caption",...attrs},text);
