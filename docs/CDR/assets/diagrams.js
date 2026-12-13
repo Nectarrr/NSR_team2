@@ -1,45 +1,8 @@
-import { a0, a2, risks, stakeholderGroups } from "./registers.js";
+import { risks, stakeholderGroups } from "./registers.js";
 
 import { element, diagram, edge, box, caption } from "./graph.js";
 import { mbseViews } from "./mbse-views.js";
 
-function idef(host){
-  const svg=diagram(host,"IDEF0 A2 function decomposition");
-  element(svg,"rect",{x:175,y:166,width:647,height:370,class:"graph-boundary"});
-  caption(svg,498,195,"A2 · ASSESS SITUATION AND DETERMINE RESCUE PLAN",{"text-anchor":"middle"});
-  edge(svg,"M20 350 H175","Case data",24,335);
-  edge(svg,"M500 94 V166","Weather, rules and protocols",251,75);
-  edge(svg,"M822 321 H972",null,0,0);
-  edge(svg,"M822 401 H972",null,0,0);
-  caption(svg,836,294,"Rescue plan → A3");
-  caption(svg,836,365,"Treatment advice");
-  caption(svg,836,387,"and plan → A4");
-  edge(svg,"M500 610 V536","Ship crew, MRCC and Ambulance System",210,643,"physical");
-  const lines=[
-    ["Receive and validate","case data"],["Assess route and","extraction window"],["Assess clinical urgency","and evacuation conditions"],
-    ["Compare response","and evacuation options"],["Define receiving","facility requirements"],["Select plan, backups","and mission requirements"]
-  ];
-  a2.forEach(([id],i)=>box(svg,196+i%2*308,215+Math.floor(i/2)*96,295,86,[id,...lines[i]],{register:"idef",filter:id}));
-}
-function overviewFunctions(host){
-  const svg=diagram(host,"IDEF0 A0 selected functions and exchanges");
-  caption(svg,28,49,"A0 · AMBULANCE SYSTEM");
-  const controls=element(svg,"text",{x:28,y:86,class:"graph-caption"},"Weather and ice · medical protocols · SAR and aviation rules");
-  controls.setAttribute("aria-label","Selected A0 controls");
-  const origins=[[30,132],[352,132],[674,132],[30,427],[352,427],[674,427]];
-  edge(svg,"M302 188 H352","Case data",288,117);
-  edge(svg,"M624 188 H674","Rescue plan",604,117);
-  edge(svg,"M472 244 V315 H166 V427","Treatment advice and plan",146,299);
-  edge(svg,"M799 244 V351 H488 V427","Tasking and resources",578,335);
-  edge(svg,"M302 480 H352","Stabilized patient",221,408,"physical");
-  edge(svg,"M624 480 H674","Patient / ETA / condition",574,408,"physical");
-  const labels=[
-    ["Report the emergency"],["Assess the situation","Determine rescue plan"],["Allocate rescue resources","for the mission"],
-    ["Stabilise and prepare","patient for evacuation"],["Evacuate the patient","to the hospital"],["Receive the patient","Start definitive care"]
-  ];
-  a0.forEach(([id],i)=>box(svg,...origins[i],272,112,[id,...labels[i]],{register:"idefA0",filter:id,accent:i===1}));
-  caption(svg,28,605,"Selected A0 relationships · open a node for the register");
-}
 function stakeholders(host){
   const svg=diagram(host,"Stakeholder groups and traceability");
   const positions=[[18,95],[660,95],[660,420],[18,420],[340,536]];
@@ -92,13 +55,5 @@ function risk(host){
   note.textContent="P = Probability · I = Impact · PDR ratings";
   host.append(note);
 }
-const draw={idef:overviewFunctions,...mbseViews,requirements:stakeholders,interfaces,risk};
+const draw={...mbseViews,requirements:stakeholders,interfaces,risk};
 for(const host of document.querySelectorAll("[data-diagram]")) draw[host.dataset.diagram](host);
-const functionHost=document.querySelector('[data-diagram="idef"]');
-for(const button of document.querySelectorAll("[data-idef-view]")){
-  button.addEventListener("click",()=>{
-    for(const choice of document.querySelectorAll("[data-idef-view]")) choice.setAttribute("aria-pressed",String(choice===button));
-    functionHost.replaceChildren();
-    (button.dataset.idefView==="A0" ? overviewFunctions : idef)(functionHost);
-  });
-}

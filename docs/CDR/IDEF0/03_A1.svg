@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2256" height="1608" viewBox="0 0 2256 1608"
+     role="img" aria-labelledby="diagram-title diagram-description">
+  <title id="diagram-title">Report the emergency (A1)</title>
+  <desc id="diagram-description">Black-and-white IDEF0 diagram for the NSR Ambulance System. The five functions cover detecting the emergency, assessing the patient, contacting an icebreaker, filing the report, and registering the case.</desc>
+  <defs>
+    <marker id="arrowhead" markerWidth="23" markerHeight="19" refX="21" refY="9"
+            viewBox="0 0 23 19" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 1 21 9 0 17Z" fill="#000"/>
+    </marker>
+  </defs>
+
+  <rect id="background" width="2256" height="1608" fill="#fff"/>
+
+  <g id="title-bar">
+    <rect x="24" y="20" width="2215" height="45" fill="#000"/>
+    <path d="M31 54V37L37 30H49V54Z" fill="#fff"/>
+    <path d="M31 37H37V30" fill="none" stroke="#000" stroke-width="1"/>
+  </g>
+
+  <g id="page-frame" fill="none" stroke="#000" stroke-width="1.9">
+    <rect x="27" y="68" width="2198" height="1518.5"/>
+    <path d="M27 247.5H2225 M27 1468.5H2225
+             M391.5 68V247.5 M1126.5 68V247.5 M1170.5 68V247.5 M1542.5 68V247.5 M1913.5 68V247.5
+             M1126.5 112H1913.5 M1126.5 155.5H1913.5 M1126.5 199.5H1913.5
+             M466 1468.5V1586.5 M1785 1468.5V1586.5"/>
+    <rect x="1126.5" y="68" width="44" height="44" fill="#000" stroke="none"/>
+  </g>
+
+  <g id="parent-context" fill="#fff" stroke="#000" stroke-width="1.9">
+    <rect x="1932.5" y="134" width="28.5" height="17" fill="#000"/>
+    <rect x="1976" y="147.5" width="38" height="18"/>
+    <rect x="2030" y="167.5" width="32" height="14"/>
+    <rect x="2074.5" y="175.5" width="28" height="14"/>
+    <rect x="2118.5" y="189.5" width="32" height="18"/>
+    <rect x="2168.5" y="205.5" width="28.5" height="16"/>
+  </g>
+
+  <g id="flow-lines" fill="none" stroke="#000" stroke-width="1.25"
+     stroke-linecap="round" stroke-linejoin="round">
+    <path id="patient-data" d="M45.5 525.5H265" marker-end="url(#arrowhead)"/>
+    <path id="medical-protocols-to-detection" d="M398 269V463.5" marker-end="url(#arrowhead)"/>
+    <path id="medical-protocols-to-assessment" d="M398 350Q398 363 412 363H714Q728.5 363 728.5 377.5V734.5" marker-end="url(#arrowhead)"/>
+
+    <path id="sar-regulations" d="M1405 269V368
+             M1405 368Q1405 381.3 1392 381.3
+             M1405 368Q1405 381.3 1418 381.3
+             M1392 381.3Q1405 381.3 1405 394.5
+             M1418 381.3Q1405 381.3 1405 394.5"/>
+    <path id="sar-to-icebreaker-contact" d="M1392 381.3H1222Q1207 381.3 1207 396.3V1055.5" marker-end="url(#arrowhead)"/>
+    <path id="sar-to-report-filing" d="M1405 394.5V471.5" marker-end="url(#arrowhead)"/>
+    <path id="sar-to-case-registration" d="M1418 381.3H1915Q1930 381.3 1930 396.3V718.5" marker-end="url(#arrowhead)"/>
+
+    <path id="emergency-conditions" d="M587.5 496.5H1289" marker-end="url(#arrowhead)"/>
+    <path id="patient-emergency-information" d="M587.5 507.5H606.5Q621 507.5 621 522V795Q621 810 636 810H694.5" marker-end="url(#arrowhead)"/>
+    <path id="preliminary-medical-report" d="M893.5 796.5H961.5Q976.5 796.5 976.5 781.5V585.5Q976.5 570.5 991.5 570.5H1289" marker-end="url(#arrowhead)"/>
+    <path id="assessed-medical-condition" d="M893.5 805.5H961.5Q976.5 805.5 976.5 820.5V1106.5Q976.5 1121.5 991.5 1121.5H1042" marker-end="url(#arrowhead)"/>
+    <path id="rescue-resource-availability" d="M1413.5 1154.5H1531Q1546 1154.5 1546 1139.5V931Q1546 916 1531 916H1057Q1042 916 1042 901V618.5Q1042 603.5 1057 603.5H1289" marker-end="url(#arrowhead)"/>
+    <path id="emergency-alert" d="M1652.5 566.5H1675Q1690 566.5 1690 581.5V826.5Q1690 841.5 1705 841.5H1785" marker-end="url(#arrowhead)"/>
+    <path id="case-data" d="M2082.5 825.5H2150Q2165 825.5 2165 810.5V585.5Q2165 570.5 2180 570.5H2209" marker-end="url(#arrowhead)"/>
+    <path d="M2209 570.5H2225"/>
+
+    <path id="entire-ship-crew" d="M398 1466V586.5" marker-end="url(#arrowhead)"/>
+    <path id="ship-doctor" d="M777 1449V875" marker-end="url(#arrowhead)"/>
+    <path id="ship-master-to-icebreaker-contact" d="M1192.5 1449V1221" marker-end="url(#arrowhead)"/>
+    <path id="ship-master-to-report-filing" d="M1192.5 1356.5Q1192.5 1342.5 1206.5 1342.5H1581Q1596 1342.5 1596 1327.5V645" marker-end="url(#arrowhead)"/>
+    <path id="mrcc" d="M1586.5 1466V1392.5Q1586.5 1377.5 1601.5 1377.5H1927Q1942 1377.5 1942 1362.5V933" marker-end="url(#arrowhead)"/>
+  </g>
+
+  <g id="activity-boxes" fill="#fff" stroke="#000" stroke-width="2.05">
+    <rect id="A11" x="265" y="463.5" width="322.5" height="123"/>
+    <rect id="A12" x="694.5" y="734.5" width="199" height="140.5"/>
+    <rect id="A13" x="1042" y="1055.5" width="371.5" height="165.5"/>
+    <rect id="A14" x="1289" y="471.5" width="363.5" height="173.5"/>
+    <rect id="A15" x="1785" y="718.5" width="297.5" height="214.5"/>
+    <path d="M694.5 745.5l11-11 M1042 1066.5l11-11
+             M1289 482.5l11-11 M1785 729.5l11-11" fill="none" stroke-width="1.1"/>
+  </g>
+
+  <g id="labels" fill="#000" font-family="Lucida Grande, Lucida Sans Unicode, Arial, sans-serif">
+    <text x="0" y="51" transform="translate(72 0) scale(.91 1)" font-size="27" font-weight="bold" fill="#fff">Report the emergency</text>
+
+    <g id="form-text" font-size="26">
+      <text x="36" y="107">USED AT:</text>
+      <text x="395" y="105.5">AUTHOR: Ilya Niafiodau</text>
+      <text x="395" y="149.5">PROJECT:</text>
+      <text x="550" y="149.5">NSR Ambulance System</text>
+      <text x="893" y="105.5">DATE: 15.10.2026</text>
+      <text x="893" y="149.5">REV:</text>
+      <text x="978" y="149.5">26.10.2026</text>
+      <text x="395" y="237" xml:space="preserve">NOTE:  1 2 3 4 5 6 7 8 9 10</text>
+      <text x="1174" y="105.5">WORKING</text>
+      <text x="1174" y="149.5">DRAFT</text>
+      <text x="1174" y="193.5">RECOMMENDED</text>
+      <text x="1174" y="237">PUBLICATION</text>
+      <text x="1547" y="105.5">READER</text>
+      <text x="1840" y="105.5">DATE</text>
+      <text x="1923" y="107">CONTEXT:</text>
+
+      <text x="36" y="1516.5">Node: A1</text>
+      <text x="475" y="1516.5">Title:</text>
+      <text x="1169" y="1542" text-anchor="middle" font-size="27.5">Report the emergency</text>
+      <text x="1795" y="1516.5">Number: 3</text>
+    </g>
+
+    <g id="flow-labels" font-size="22" letter-spacing="-0.18">
+      <text x="40" y="444">Patient data<tspan x="40" y="470">(symptomps, vitals,</tspan><tspan x="40" y="496">location)</tspan></text>
+      <text x="564" y="296.5">Medical protocols<tspan x="564" y="322.5">and work safety</tspan><tspan x="564" y="348.5">standards</tspan></text>
+      <text x="1424" y="328.5">SAR regulations, distress<tspan x="1424" y="354.5">communication rules</tspan></text>
+      <text x="653" y="482" paint-order="stroke fill" stroke="#fff" stroke-width="3" stroke-linejoin="round">Emergency conditions (root cause, impact, coordinates)</text>
+      <text x="479" y="685.5">Information<tspan x="479" y="711.5">about the</tspan><tspan x="479" y="737.5">emergency</tspan><tspan x="479" y="763.5">with the</tspan><tspan x="479" y="789.5">patient</tspan></text>
+      <text x="1014" y="535.5">Preliminary<tspan x="1014" y="561.5">medical report</tspan></text>
+      <text x="918" y="1152.5">Assessed<tspan x="918" y="1178.5">medical</tspan><tspan x="918" y="1204.5">condition</tspan></text>
+      <text x="1103" y="870" paint-order="stroke fill" stroke="#fff" stroke-width="3" stroke-linejoin="round">Availability of resources for the rescue<tspan x="1103" y="896">(medical equipment, helipad)</tspan></text>
+      <text x="1708" y="665">Emergency<tspan x="1708" y="691">alert</tspan></text>
+      <text x="2101" y="862">case data</text>
+      <text x="221" y="898">Entire ship crew</text>
+      <text x="791" y="1074.5">Ship<tspan x="791" y="1100.5">doctor</tspan></text>
+      <text x="1355" y="1302.5">Ship<tspan x="1355" y="1328.5">master</tspan></text>
+      <text x="1774" y="1346.5">MRCC</text>
+    </g>
+
+    <g id="activity-labels" font-size="27.5" text-anchor="middle">
+      <text x="427.5" y="526">Detect the emergency</text>
+      <text x="794" y="774"><tspan x="794" y="774" font-size="26">Do preliminary</tspan><tspan x="794" y="806">medical</tspan><tspan x="794" y="838">assessment</tspan></text>
+      <text x="1227.5" y="1107.5">Contact a corresponding<tspan x="1227.5" y="1139.5">nuclear icebreaker for</tspan><tspan x="1227.5" y="1171.5">advanced help</tspan></text>
+      <text x="1470.75" y="543.5">File the emergency report<tspan x="1470.75" y="575.5">to MRCC</tspan></text>
+      <text x="1933.75" y="811.5">Confirm reception<tspan x="1933.75" y="843.5">and register the case</tspan></text>
+    </g>
+
+    <g id="activity-numbers" font-size="25.5" text-anchor="end">
+      <text x="579" y="582.5">A11</text>
+      <text x="885" y="871.5">A12</text>
+      <text x="1406" y="1217.5">A13</text>
+      <text x="1645" y="640.5">A14</text>
+      <text x="2075" y="929.5">A15</text>
+    </g>
+  </g>
+</svg>

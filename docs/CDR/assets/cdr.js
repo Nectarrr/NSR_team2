@@ -1,6 +1,9 @@
 import {showSpatialChapter} from "./spatial.js";
+import {setIntroductionChapter,stepIntroduction} from "./intro.js";
+import {stepIdef} from "./idef.js";
 const chapters = [...document.querySelectorAll(".deck > .cdr-slide")];
 const select = document.querySelector("#chapters");
+const slideNumber = document.querySelector("#slide-number");
 const back = document.querySelector("#back");
 const forward = document.querySelector("#forward");
 const mission = document.querySelector("#mission");
@@ -29,17 +32,25 @@ function syncChapter() {
   if (index < 0 || index === active) return;
   const wasMission = !mission.hidden;
   active = index;
+  setIntroductionChapter(chapters[index]);
   showSpatialChapter(chapters[index].querySelector(".spatial-host:not([hidden])"));
   select.value = String(index);
+  slideNumber.value = String(index+1).padStart(2,"0")+" / "+chapters.length;
   back.disabled = index === 0;
   forward.disabled = index === chapters.length-1;
   const isMission = chapters[index].dataset.chapter === "conops" && !preview;
-  forward.textContent = isMission ? "Requirements →" : "Next →";
+  const backLabel = isMission ? "Objective" : "Previous";
+  const nextLabel = isMission ? "Requirements" : "Next";
+  back.querySelector(".cdr-control-label").textContent = backLabel;
+  back.setAttribute("aria-label",backLabel);
+  back.title = backLabel;
+  forward.querySelector(".cdr-control-label").textContent = nextLabel;
+  forward.setAttribute("aria-label",nextLabel);
+  forward.title = nextLabel;
   if (wasMission && !isMission) signalMission("pause");
   mission.hidden = !isMission;
-  document.body.classList.toggle("show-mission",isMission);
   if (isMission) {
-    if (!frame.hasAttribute("src")) frame.src = new URL("../conops/index.html", import.meta.url);
+    if (!frame.hasAttribute("src")) frame.src = new URL("../conops/index.html?embedded=1", import.meta.url);
     else {
       if (!modal.open) signalMission("resume");
       frame.contentWindow.focus();
@@ -50,8 +61,8 @@ const observer = new MutationObserver(syncChapter);
 for (const chapter of chapters) observer.observe(chapter,{attributes:true,attributeFilter:["class"]});
 syncChapter();
 select.onchange = () => go(Number(select.value));
-back.onclick = () => go(active-1);
-forward.onclick = () => go(active+1);
+back.onclick = () => { if (!stepIntroduction(-1) && !stepIdef(-1)) go(active-1); };
+forward.onclick = () => { if (!stepIntroduction(1) && !stepIdef(1)) go(active+1); };
 fullscreen.onclick = toggleFullscreen;
 const oabToggle = document.querySelector("[data-toggle-oab]");
 oabToggle.onclick = () => {

@@ -9,18 +9,304 @@
   <link rel="stylesheet" href="assets/cdr.css">
   <link rel="stylesheet" href="assets/lab.css">
   <link rel="stylesheet" href="assets/whiteprint-typography.css">
+  <link rel="stylesheet" href="assets/intro.css">
+  <link rel="stylesheet" href="assets/requirements.css">
+  <link rel="stylesheet" href="assets/idef.css">
 <link rel="stylesheet" href="assets/portable.css">
 </head>
 <body data-themes="engineering-whiteprint">
-  <div class="cdr-header"><strong>NSR <span>/</span> CONTINUUM</strong><span>TEAM 2 · CRITICAL DESIGN REVIEW</span><button type="button" id="fullscreen">Fullscreen</button></div>
+  <header class="cdr-overlay cdr-top">
+    <output id="slide-number" aria-label="Slide number" aria-live="polite"></output>
+    <div class="cdr-top-actions">
+      <select id="chapters" aria-label="Go to chapter"></select>
+      <button type="button" id="fullscreen" aria-label="Fullscreen" title="Fullscreen"><span aria-hidden="true">⛶</span><span class="cdr-control-label">Fullscreen</span></button>
+    </div>
+  </header>
   <div class="deck">
-<section class="slide cdr-slide" data-chapter="overview" data-title="Northern Sea Route Ambulance System"><div class="chapter split"><article class="chapter-copy"><h1>Northern Sea Route Ambulance System</h1><p class="lead">A shipboard medical emergency becomes a coordination problem when appropriate care is beyond the vessel’s reach.</p><dl><div><dt>Project objective</dt><dd>Hand over the patient to a clinically capable facility within the time window for that case.</dd></div><div><dt>Proposed solution</dt><dd>Connect medical advice, rescue coordination and authorized transport to the receiving hospital.</dd></div><div><dt>Operating scope</dt><dd>The response can provide remote care, deliver supplies or evacuate the patient, depending on the case.</dd></div></dl><div class="actions"><button type="button" class="action" data-register="baseline">System baseline</button></div></article><div class="spatial-host" data-spatial="overview"><div class="spatial-window"><p class="spatial-status" role="status">Loading the V7 model…</p></div><div class="spatial-tools"><button type="button" data-pose="replay">Replay camera</button><button type="button" data-pose="toggle">Pause motion</button></div></div></div><div class="notes">Open with the gap between the care available on board and the patient’s needs. Introduce the case-specific time window and the boundary of the system. Then use the icebreaker mission to show the coordination problem.</div></section>
+<svg id="intro-world" class="intro-world" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="intro-world-title" aria-hidden="true">
+  <title id="intro-world-title">Northern Sea Route and its western approach, with vessel, transport and medical care</title>
+  <defs>
+    <g id="carto-hospital"><rect x="-9" y="-9" width="18" height="18" rx="2"/><path d="M-5 0H5 M0 -5V5"/></g>
+    <g id="carto-post"><path d="M0 -10 L10 0 0 10 -10 0 Z M-4 0H4 M0 -4V4"/></g>
+    <path id="cover-pin-shape" d="M0 0C-8-13-41-34-41-60a41 41 0 0 1 82 0C41-34 8-13 0 0Z"/>
+    <linearGradient id="barents-overview-ink" gradientUnits="userSpaceOnUse" x1="0" y1="237" x2="0" y2="348">
+      <stop offset="0" stop-color="#3974ac" stop-opacity="0"/>
+      <stop offset="1" stop-color="#3974ac"/>
+    </linearGradient>
+  </defs>
+  <g class="map-camera" style="--focus-x:-1336.9px; --focus-y:-1135.9px">
+    <image class="map-base" href="assets/intro-arctic.svg" width="1920" height="1080"/>
+    <path class="nsr-line barents-approach" d="M417.4,636.0L379.9,620.5L349.6,580.9L334.0,512.5L344.8,435.8L358.5,336.6L314.8,208.6L255.9,148.3L141.3,67.5"/>
+    <path class="nsr-line nsr-main" d="M417.4,636.0L489.4,639.3L589.4,634.3L702.2,614.5L774.8,594.0L836.0,609.4L891.1,621.9L917.2,615.6L961.3,638.2L1152.9,694.3L1223.5,687.8L1250.6,663.1L1307.3,651.4L1357.3,635.7L1461.2,579.6L1553.2,528.8L1611.5,464.7L1622.1,457.5L1689.9,403.5L1744.0,379.0L1788.7,364.6L1813.5,374.3"/>
+    <g class="cover-symbols" role="group" aria-label="Schematic links from transport to ship to hospital">
+      <path class="cover-connections" d="M877.6 827.8C820 779 753 793 715 733S676 650 589.4 634.3M589.4 634.3C716 641 775 718 880 705s206 25 287.8 107.2"/>
+      <g class="cover-pin cover-ship" transform="translate(589.4 634.3)">
+        <title>Vessel</title>
+        <use href="#cover-pin-shape"/><circle cy="-60" r="31"/>
+        <path class="cover-pin-icon" d="M-20-55 0-63l20 8-6 10h-28Zm8-3v-12h24v12M-6-70v-9h12v9M0-63v17"/>
+      </g>
+      <g class="cover-pin cover-transport" transform="translate(877.6 827.8)">
+        <title>Transport resources</title>
+        <use href="#cover-pin-shape"/><circle cy="-60" r="31"/>
+        <path class="cover-pin-icon" d="M-19-54l-5-7 9 2 12-4 2-17h5l4 14 13-4c3-1 6 1 6 4l-3 3-13 4-5 13H1l1-10-12 3-7 6Z"/>
+      </g>
+      <g class="cover-pin cover-care" transform="translate(1167.8 812.2)">
+        <title>Hospital</title>
+        <use href="#cover-pin-shape"/><circle cy="-60" r="31"/>
+        <path class="cover-pin-icon" d="M-18-71h36v28h-36Zm12 0v-7H6v7M-9-57H9M0-66v18"/>
+      </g>
+    </g>
+    <g class="map-index">
+      <g class="map-geography">
+        <text x="987" y="338" class="map-ocean">ARCTIC OCEAN</text>
+        <text x="391" y="353">Barents Sea</text>
+        <text x="723" y="487">Kara Sea</text>
+        <text x="1030" y="609">Laptev Sea</text>
+        <text x="1214" y="526">East Siberian Sea</text>
+        <text x="1584" y="367">Chukchi Sea</text>
+        <circle cx="417.4" cy="636" r="7"/><path d="M417.4 636 L440 594 H471"/>
+        <text class="map-strait" x="483" y="601">Kara Gate</text>
+        <circle cx="1813.5" cy="374.3" r="7"/><path d="M1813.5 374.3 L1830 421 H1801"/>
+        <text class="map-strait" x="1791" y="428" text-anchor="end">Bering Strait</text>
+      </g>
+      <g class="map-metric map-length" transform="translate(78 226)">
+        <text class="map-value">≈5,600 km</text>
+        <text class="map-unit" y="36">Northern Sea Route</text>
+      </g>
+      <g class="map-metric map-traffic" transform="translate(1744 216)" data-map-from="2">
+        <text class="map-value" text-anchor="end">175</text>
+        <text class="map-unit" y="37" text-anchor="end">transit voyages · 2026</text>
+      </g>
+      <g class="map-ports" data-map-from="2">
+          <g class="map-port map-gateway">
+            <path d="M223.3 393.7 L94 373"/><circle cx="223.3" cy="393.7" r="6"/>
+            <text x="89" y="367">Murmansk</text>
+            <g class="map-medical" data-map-from="3">
+              <use href="#carto-hospital" x="99" y="395"/>
+              <text x="118" y="402">Regional hospitals</text>
+            </g>
+          </g>
+          <g class="map-port map-gateway">
+            <path d="M112.1 547.2 L87 592"/><circle cx="112.1" cy="547.2" r="6"/>
+            <text x="82" y="586">Arkhangelsk</text>
+            <g class="map-medical" data-map-from="3">
+              <use href="#carto-hospital" x="92" y="614"/>
+              <text x="111" y="621">Regional hospital</text>
+            </g>
+          </g>
+          <g class="map-port map-other">
+            <path d="M297.4 648.5 L215 695"/><circle cx="297.4" cy="648.5" r="6"/>
+            <text x="210" y="689">Naryan-Mar</text>
+            <g class="map-medical" data-map-from="3">
+              <use href="#carto-hospital" x="220" y="717"/>
+              <text x="239" y="724">District hospital</text>
+            </g>
+          </g>
+          <g class="map-port map-sabetta">
+            <path d="M555 726.9 L535 691"/><circle cx="555" cy="726.9" r="6"/>
+            <text x="471" y="680">Sabetta</text>
+            <g class="map-medical" data-map-from="3">
+              <use href="#carto-post" x="480" y="704"/>
+              <text x="499" y="711">Medical post</text>
+            </g>
+          </g>
+          <g class="map-port map-other">
+            <path d="M674.2 707.2 L712 711"/><circle cx="674.2" cy="707.2" r="6"/>
+            <text x="707" y="705">Dikson</text>
+          </g>
+          <g class="map-port map-other">
+            <path d="M669.7 866.2 L616 928"/><circle cx="669.7" cy="866.2" r="6"/>
+            <text x="611" y="922">Dudinka</text>
+            <g class="map-medical" data-map-from="3">
+              <use href="#carto-hospital" x="621" y="950"/>
+              <text x="640" y="957">Interdistrict hospital</text>
+            </g>
+          </g>
+          <g class="map-port map-other">
+            <path d="M877.6 827.8 L894 879"/><circle cx="877.6" cy="827.8" r="6"/>
+            <text x="889" y="873">Khatanga</text>
+            <g class="map-medical" data-map-from="3">
+              <use href="#carto-hospital" x="899" y="901"/>
+              <text x="918" y="908">District hospital</text>
+            </g>
+          </g>
+          <g class="map-port map-other">
+            <path d="M1167.8 812.2 L1208 852"/><circle cx="1167.8" cy="812.2" r="6"/>
+            <text x="1203" y="846">Tiksi</text>
+            <g class="map-medical" data-map-from="3">
+              <use href="#carto-hospital" x="1213" y="874"/>
+              <text x="1232" y="881">District hospital</text>
+            </g>
+          </g>
+          <g class="map-port map-other">
+            <path d="M1586.1 571.8 L1626 604"/><circle cx="1586.1" cy="571.8" r="6"/>
+            <text x="1621" y="598">Pevek</text>
+            <g class="map-medical" data-map-from="3">
+              <use href="#carto-hospital" x="1631" y="626"/>
+              <text x="1650" y="633">Hospital branch</text>
+            </g>
+          </g>
+        <text class="map-gateways map-other" x="82" y="454">Western gateways</text>
+      </g>
+      <g class="map-example" data-map-from="4" data-map-to="4">
+        <path class="map-distance" d="M553.8 727.7 L396.4 812.6"/>
+        <circle cx="553.8" cy="727.7" r="9"/><circle cx="396.4" cy="812.6" r="9"/>
+        <text class="map-value" x="120" y="918">≈560 km</text>
+        <text class="map-unit" x="122" y="954">Direct distance · SBT–SLY</text>
+        <use href="#carto-hospital" x="419" y="801"/><text class="map-city" x="437" y="809">Salekhard</text>
+      </g>
+    </g>
+    <g class="map-incident" transform="translate(589.4 634.3)" data-map-from="5">
+      <title>Illustrative medical emergency on a vessel</title>
+      <circle r="19"/><path class="map-vessel" d="M-12 1 H12 L8 8 H-8 Z M-6 1 V-5 H5 V1 M-2 -5 V-10 H3"/>
+      <path class="map-incident-leader" d="M0 -22 L37 -76 H63"/>
+      <text x="72" y="-68">Emergency onboard</text>
+    </g>
+  </g>
+</svg>
+<section class="slide cdr-slide cdr-cover" data-chapter="overview" data-title="Northern Sea Route Ambulance System">
+  <div class="cover-layout">
+    <div class="cover-heading"><h1>Northern Sea Route<br>Ambulance System</h1></div>
+    <div class="cover-credit"><strong>Team 2</strong><span>Systems Engineering · Fall 2026 · Skoltech</span></div>
+  </div>
+</section>
+<section class="slide cdr-slide cdr-intro overview-slide" data-chapter="project-overview" data-title="Project Overview" data-step="1">
+  <div class="intro-layout">
+    <h1>Project Overview</h1>
+    <button type="button" class="intro-sources" data-intro-sources>Data sources &amp; assumptions</button>
+  </div>
+  <div class="notes">Allow about 45 seconds. [1] The solid line shows the roughly 5,600-kilometre reference route from Kara Gate to the Bering Strait. The dashed line continues west through the Barents Sea. Murmansk and Arkhangelsk are western gateways. [2] CHNL identified 175 full transits in 2026. Other traffic includes voyages to and from ports along the route. [3] From a medical post at Sabetta to regional and district hospitals, facilities offer different levels of care. [4] Sabetta and Salekhard's airports are about 560 kilometres apart directly. Reaching shore can still leave the patient far from suitable care. [5] Imagine an emergency on a vessel at the marked position. The next slide follows that patient.</div>
+</section>
+<section class="slide cdr-slide cdr-intro objective-slide" data-chapter="project-objective" data-title="Project Objective" data-step="1">
+  <div class="intro-layout">
+    <h1>Project Objective</h1>
+    <blockquote class="objective-quote" data-from="5">
+      Ensure a handover of a patient from a vessel on the NSR to a <strong>clinically capable facility</strong> within the <strong>case-specific acceptable time window</strong>, using <strong>authorized resources</strong>, complying with <strong>safety and regulatory constraints</strong>.
+    </blockquote>
+    <div class="objective-scene">
+      <div class="objective-boundary" data-from="4">
+        <h2>NSR Ambulance System</h2>
+        <p>Unified Medical Emergency Information &amp; Coordination Layer</p>
+      </div>
+      <svg class="objective-connections" viewBox="0 0 1768 640" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <marker id="objective-flow-tip" viewBox="0 0 9 10" markerWidth="10" markerHeight="11" refX="8" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+            <path d="M1 1L8 5L1 9" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <g class="dispersed-flows" data-from="3" data-to="3">
+          <path d="M280 218C324 217 326 166 383 166"/>
+          <path d="M281 233C343 245 349 300 510 300S558 217 741 217"/>
+          <path d="M281 248C328 257 325 398 459 398"/>
+          <path d="M1015 226C1104 208 1010 128 1081 128"/>
+          <path d="M1376 197C1410 197 1412 144 1440 144"/>
+          <path d="M1376 228C1418 230 1404 312 1440 312"/>
+          <path d="M1161 407C1253 409 1326 413 1440 397"/>
+        </g>
+        <g class="integrated-flows" data-from="4">
+          <title>Bidirectional case information between the vessel, the NSR Ambulance System and the available responses</title>
+          <path class="objective-exchange" marker-start="url(#objective-flow-tip)" marker-end="url(#objective-flow-tip)" d="M288 223H376"/>
+          <path class="objective-exchange" marker-start="url(#objective-flow-tip)" marker-end="url(#objective-flow-tip)" d="M1376 223H1412"/>
+          <path class="objective-exchange-pulse" d="M289 223H375M1377 223H1411"/>
+          <path class="objective-response-rail" d="M1416 144V399M1416 144H1440M1416 229H1440M1416 314H1440M1416 399H1440"/>
+          <path class="objective-domain-rail" d="M556 290V301H1199V290M878 290V301M718 301V312M1039 301V312"/>
+          <circle cx="718" cy="301" r="3"/><circle cx="878" cy="301" r="3"/><circle cx="1039" cy="301" r="3"/>
+        </g>
+        <path class="selected-response-flow" data-from="5" d="M1416 223V144H1440"/>
+      </svg>
+      <section class="objective-origin">
+        <div class="objective-vessel-art">
+          <img src="assets/intro-ship.png" alt="">
+          <svg viewBox="0 0 100 60" aria-hidden="true"><circle cx="49" cy="29" r="4.3"/><path d="M46 29h6m-3 -3v6"/></svg>
+        </div>
+        <h2>Medical Emergency<br> on Board</h2>
+      </section>
+      <ul class="objective-domains" aria-label="Specialized information and coordination domains" data-from="3">
+        <li class="objective-domain">
+          <h3>Vessel &amp; Environment</h3>
+          <ul><li>Vessel location and status</li><li>Weather and ice conditions</li></ul>
+        </li>
+        <li class="objective-domain">
+          <h3>Medical Assessment</h3>
+          <ul><li>Patient condition</li><li>Clinical urgency</li><li>Medical advice</li></ul>
+        </li>
+        <li class="objective-domain">
+          <h3>Medical Resources</h3>
+          <ul><li>Hospital capabilities and availability</li><li>Medical supplies</li></ul>
+        </li>
+        <li class="objective-domain">
+          <h3>Transport Resources</h3>
+          <ul><li>Transport availability</li><li>Operational readiness</li><li>Mission feasibility</li></ul>
+        </li>
+        <li class="objective-domain">
+          <h3>Emergency Coordination</h3>
+          <ul><li>Emergency requests</li><li>Mission planning</li><li>Resource allocation</li></ul>
+        </li>
+      </ul>
+      <p class="objective-challenge" data-from="3" data-to="3">Specialized systems exist, but medical emergency response requires coordinated information across multiple domains.</p>
+      <ul class="objective-capabilities" aria-label="System capabilities" data-from="4">
+        <li>Shared medical emergency case information</li>
+        <li>Dynamic patient and resource status updates</li>
+        <li>Coordinated response planning and resource allocation</li>
+      </ul>
+      <section class="objective-options" aria-label="Available response options" data-from="2">
+        <h2>Available response options</h2>
+        <ul>
+          <li class="objective-option objective-evacuation">
+            <div class="objective-option-art"><img src="assets/intro-care.png" alt=""></div>
+            <div>Patient evacuation<small class="objective-selection" data-from="5">Illustrative selection</small></div>
+          </li>
+          <li class="objective-option">
+            <div class="objective-option-art"><img src="assets/intro-kit.png" alt=""></div>
+            <div>Medical supply delivery</div>
+          </li>
+          <li class="objective-option">
+            <div class="objective-option-art objective-doctor"><img src="assets/intro-doctor.png" alt=""></div>
+            <div>Remote medical assistance</div>
+          </li>
+          <li class="objective-option">
+            <svg class="objective-onboard" viewBox="0 0 60 60" aria-hidden="true">
+              <circle cx="30" cy="30" r="25"/><path d="M15 31l15-6 15 6-5 10H20Zm7-3v-9h16v9M30 13v13m-5-8h10"/>
+            </svg>
+            <div>Onboard medical intervention</div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <div class="notes">[1] Start with a medical emergency on a vessel along the NSR. [2] Show the possible responses. Choosing depends on information from several domains and may involve more than one option. [3] The independent blocks represent domains provided by specialized services, which already exchange information. Emphasize the need to keep their case information aligned as conditions change. [4] Follow the same blocks into the proposed shared information and coordination layer. The organizations keep their respective roles and authorities. The vessel and responders exchange updates through a shared case. [5] Highlight evacuation as an illustrative selection and read the project's original handover objective and constraints.</div>
+</section>
 <section class="slide cdr-slide" data-chapter="conops" data-title="Concept of Operations">
   <div class="chapter mission-poster"><figure class="img-frame contain"><img src="assets/overview.png" alt="Supporting evidence: ES-3 mission map"></figure></div>
   <div class="notes">Orient the audience on the overview map. Select Start ConOps for the patient and PDR target. At Decide, introduce all three pathways and run one. The default continues through the icebreaker. Explore a transport disruption at Plan if time allows. Model evidence opens the relevant model view. Use Requirements to continue, or the right arrow after the final outcome.</div>
 </section>
-<section class="slide cdr-slide" data-chapter="requirements" data-title="Stakeholder needs and requirements"><div class="chapter split"><article class="chapter-copy"><h1>Stakeholder needs and requirements</h1><p class="lead">Continuity of care depends on what travels with the patient.</p><dl><div><dt><span class="engineering-id">SN-04</span> · Stakeholder need</dt><dd>Patients and medical providers need continuity from the first physician contact to hospital handover.</dd></div><div><dt><span class="engineering-id">StR-30</span> → <span class="engineering-id">SyR-47</span></dt><dd>Each receiving hospital receives the patient with the record of care since the first physician contact.</dd></div><div><dt><span class="engineering-id">SyR-26</span> · Flight ETA</dt><dd>Each flight ETA message includes the expected arrival time at the receiving hospital.</dd></div><div><dt><span class="engineering-id">SyR-49</span> · Clinical data</dt><dd>The workbook requires protection of personal and medical data in exchanges with external actors.</dd></div></dl><div class="actions"><button type="button" class="action" data-register="systemRequirements">Open requirements register</button><button type="button" class="action" data-register="systemRequirements" data-filter="SyR-47">Handover trace</button><button type="button" class="action" data-lab="Hand over the patient">Inspect handover allocation</button></div></article><div class="diagram-host" data-diagram="requirements"></div></div><div class="notes">Use the previous mission’s final exchange to anchor the requirements discussion. Show the trace in the workbook. The workbook flags an unresolved record path from the doctor on duty to the escort team.</div></section>
-<section class="slide cdr-slide" data-chapter="idef" data-title="Function decomposition · IDEF0"><div class="chapter split"><article class="chapter-copy"><h1>Function decomposition · IDEF0</h1><p class="lead">Decompose the response from emergency intake to treatment, logistics and evacuation.</p><dl><div><dt>Read the function</dt><dd>Use arrows to identify each function’s inputs, controls, outputs and enabling resources.</dd></div><div><dt>Connect to the mission</dt><dd>The case assessment and response planning branch leads to the evacuation demonstrated in ES-3.</dd></div></dl><div class="actions"><button type="button" class="action" data-register="idef">A2 function register</button><button type="button" class="action" data-register="icom">A2 inputs, controls and outputs</button></div></article><div><div class="diagram-host" data-diagram="idef"></div><div class="spatial-tools"><button type="button" data-idef-view="A0" aria-pressed="true">A0 · Mission functions</button><button type="button" data-idef-view="A2" aria-pressed="false">A2 · Rescue planning</button></div></div></div><div class="notes">Start from the A0 functions and use the working A2 decomposition to explain assessment and rescue planning. Open the ICOM table to review its inputs, controls, outputs and mechanisms.</div></section>
+<section class="slide cdr-slide requirements-slide" data-chapter="requirements" data-title="Requirements Engineering &amp; Traceability" data-step="1">
+  <header class="requirements-heading">
+    <h1>Requirements Engineering &amp; Traceability</h1>
+    <p data-requirements-stage>Operating scene</p>
+  </header>
+  <div class="requirements-canvas" aria-label="Requirements traceability diagram" aria-busy="true">
+    <figure class="requirements-scene">
+      <canvas role="img" aria-label="ConOps operating scene with a vessel, icebreaker, aviation base, MRCC and hospital"></canvas>
+    </figure>
+  </div>
+  <button type="button" class="action requirements-register" data-register="requirementsEngineering">Open Requirements Register</button>
+  <div class="notes">Identify the roles in the operating scene, then let each stakeholder group reveal its needs. Each row uses relationships in the workbook. The maritime compliance matrix links regulatory sources to the referenced requirements and records the foreign TMAS interface gap. Counts come from the CDR workbook. Close with the documented verification methods and success criteria. The register contains the source wording and evidence details.</div>
+</section>
+<section class="slide cdr-slide idef-slide" data-chapter="idef" data-title="Function decomposition · IDEF0" data-level="A-0">
+  <div class="idef-layout">
+    <header class="idef-heading">
+      <h1>Function decomposition · IDEF0</h1>
+      <p data-idef-title tabindex="-1">A-0 · Context</p>
+    </header>
+    <div class="idef-board" aria-label="IDEF0 diagram"></div>
+    <div class="idef-tools">
+      <button type="button" class="action" data-idef-up hidden></button>
+      <button type="button" class="action" data-idef-original>Original SVG</button>
+      <button type="button" class="action" data-idef-register>Decomposition register</button>
+    </div>
+  </div>
+</section>
 <section class="slide cdr-slide mbse-slide" data-chapter="ocb" data-title="[OCB] Operational Capabilities">
   <div class="chapter split">
     <article class="chapter-copy">
@@ -119,10 +405,9 @@
 <section class="slide cdr-slide" data-chapter="delivery" data-title="Configuration and project delivery"><div class="chapter "><article class="chapter-copy"><h1>Configuration and project delivery</h1><p class="lead">Keep the reviewed model, requirements, prototype and evidence tied to their baselines.</p><dl><div><dt>Configuration management</dt><dd>The PDR records Capella 7.1.0, Git-based change traceability and pull requests. The integrated LAB explorer identifies its V7 model snapshot.</dd></div><div><dt>Delivery overview</dt><dd>Use the PDR work breakdown to report scope, owners and milestone changes for mission, architecture, assurance and prototype.</dd></div><div><dt>Next decisions</dt><dd>Confirm the controlled baseline, close the interface and handover evidence gaps, and complete the system validation record.</dd></div></dl><div class="actions"><button type="button" class="action" data-register="configuration">Configuration register</button><button type="button" class="action" data-register="delivery">Work and ownership</button><button type="button" class="action" data-register="actions">CDR evidence and open actions</button></div></article></div><div class="notes">Close with the decisions the team needs from the review board. The available PDR records are a starting baseline. Add the team’s current delivery status and dates when confirmed.</div></section>
   </div>
   <div id="mission" hidden><p id="mission-loading" role="status">Loading the operational scene…</p><iframe title="Interactive Concept of Operations" allowfullscreen inert></iframe></div>
-  <nav class="cdr-nav" aria-label="CDR chapters">
-    <button type="button" id="back">← Previous</button>
-    <label>Chapter <select id="chapters"></select></label>
-    <button type="button" id="forward">Next →</button>
+  <nav class="cdr-overlay cdr-nav" aria-label="Slide navigation">
+    <button type="button" id="back" aria-label="Previous" title="Previous">← <span class="cdr-control-label">Previous</span></button>
+    <button type="button" id="forward" aria-label="Next" title="Next"><span class="cdr-control-label">Next</span> →</button>
   </nav>
   <dialog id="modal" aria-labelledby="modalTitle">
     <div class="modalbox">
@@ -134,5 +419,6 @@
   <script src="vendor/runtime.js"></script>
   <script type="module" src="assets/diagrams.js"></script>
   <script type="module" src="assets/cdr.js"></script>
+  <script type="module" src="assets/requirements.js"></script>
 </body>
 </html>

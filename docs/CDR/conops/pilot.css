@@ -292,3 +292,42 @@ fieldset button[aria-pressed="true"] { background: #f0f4fc; }
   .resource-strip { font-size: clamp(6px, 1.4vw, 10px); }
   .resource-strip img { height: 5.7vw; }
 }
+
+.pilot-slide[data-embedded] { position: relative; grid-template-rows: minmax(0, 1fr); }
+[data-embedded] :is(.pilot-header,.pilot-footer) {
+  position: absolute;
+  z-index: 3;
+  border: 0;
+  padding: 0;
+  pointer-events: none;
+}
+[data-embedded] :is(.pilot-header,.pilot-footer) button { pointer-events: auto; }
+[data-embedded] .pilot-header { top: clamp(9px,1.15vh,14px); left: clamp(95px,8.5vw,152px); }
+[data-embedded] .pilot-header :is(strong,[data-action="fullscreen"]) { display: none; }
+[data-embedded] .pilot-header button { padding: .36em .64em; }
+[data-embedded] .cues {
+  flex: none;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  padding: 0;
+  gap: .28rem;
+  margin-bottom: .35rem;
+}
+[data-embedded] .cues button {
+  border: 1px solid var(--rule);
+  border-radius: var(--panel-radius);
+  padding: .23em .48em;
+}
+[data-embedded] .cues button[aria-current="step"] { border-color: var(--blue); }
+[data-embedded] .pilot-footer {
+  inset-inline: clamp(112px,9vw,180px) clamp(141px,12vw,218px);
+  bottom: clamp(9px,1.15vh,14px);
+}
+[data-embedded] .scene-caption { padding-top: 58px; padding-bottom: 70px; }
+@media (max-width: 800px) {
+  [data-embedded] .pilot-header { top: 46px; left: 12px; }
+  [data-embedded] .cues button { font-size: clamp(11px,3vw,13px); }
+  [data-embedded] .scene-caption { padding-top: 1rem; padding-bottom: 104px; }
+  [data-embedded] .pilot-footer { inset-inline: 52px; justify-content: center; gap: .25rem; }
+  [data-embedded] .pilot-footer .buttons { justify-content: center; gap: .25rem; }
+  [data-embedded] .pilot-footer button { font-size: 11px; padding: .36em .53em; }
+}

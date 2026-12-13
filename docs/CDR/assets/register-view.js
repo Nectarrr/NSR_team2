@@ -1,9 +1,14 @@
 import {openModal} from "./lab.js";
 import {tables} from "./registers.js";
+import {assessmentTable, requirementsData} from "./requirements.js";
 
 let workbook;
 const tabs = [
   ["stakeholders","Stakeholders"],["needs","Needs"],["stakeholderRequirements","Stakeholder requirements"],["systemRequirements","System requirements"]
+];
+const traceabilityTabs = [
+  ...tabs, ["compliance","Compliance matrix"], ["complianceSources","Regulatory sources"],
+  ["trace","Traceability matrix"], ["allocation","Functional allocation"], ["assessment","Verification & evidence"],
 ];
 const define = (tag,text,parent,className) => {
   const node=document.createElement(tag);
@@ -14,29 +19,49 @@ const define = (tag,text,parent,className) => {
 };
 
 export async function showRegister(key, initial="") {
-  const grouped=tabs.some(([id])=>id===key);
+  const traceability = key==="requirementsEngineering";
+  const availableTabs = traceability ? traceabilityTabs : tabs;
+  const grouped=traceability || tabs.some(([id])=>id===key);
+  let sources=tables;
+  if(traceability) key="systemRequirements";
   if(grouped) {
-    workbook ??= fetch("assets/workbook.json").then(response=>{
-      if(!response.ok) throw new Error("Requirements workbook index could not be loaded.");
-      return response.json();
-    });
-    try { await workbook; } catch(error) {
+    try {
+      if (traceability) {
+        const data = await requirementsData;
+        sources = {...data, assessment:assessmentTable(data)};
+      } else {
+        workbook ??= fetch("assets/workbook.json").then(response=>{
+          if(!response.ok) throw new Error("Requirements workbook index could not be loaded.");
+          return response.json();
+        });
+        sources = await workbook;
+      }
+    } catch(error) {
       workbook=undefined;
       openModal("Requirements register","Source unavailable","",'<p class="register-empty">The local workbook index could not be loaded.</p>',null);
       return;
     }
   }
-  const sources=grouped ? await workbook : tables;
   if(!sources[key] || document.querySelector("#modal").open) return;
-  openModal(grouped ? "Stakeholders and requirements" : sources[key].title,"",
+  openModal(traceability ? "Requirements Register" : grouped ? "Stakeholders and requirements" : sources[key].title,"",
     sources[key].source,'<div class="register"><nav class="register-tabs" aria-label="Registers"></nav><div class="register-tools"></div><div class="register-body"><div class="register-grid"></div><aside class="register-detail" aria-live="polite"></aside></div></div>',null);
   const root=document.querySelector(".register");
+  if(traceability) root.classList.add("requirements-register-view");
   const nav=root.querySelector("nav");
   const tools=root.querySelector(".register-tools");
   const label=define("label","Filter",tools);
   const search=define("input","",label);
   search.type="search";
   search.placeholder="ID, keyword, owner…";
+  let categoryLabel, category;
+  if(traceability) {
+    categoryLabel=define("label","Category",tools);
+    category=define("select","",categoryLabel);
+    category.add(new Option("All categories",""));
+    for (const type of [...new Set(sources.systemRequirements.rows.map(row=>row[2]))].sort()) {
+      category.add(new Option(type,type));
+    }
+  }
   const count=define("output","",tools);
   const grid=root.querySelector(".register-grid");
   const details=root.querySelector(".register-detail");
@@ -53,15 +78,24 @@ export async function showRegister(key, initial="") {
       define("dt",column,list);
       const value=String(rows[index][i] ?? "—");
       const field=define("dd",value,list);
-      const destination=column === "Parent StR" ? "stakeholderRequirements" : column === "Parent need" ? "needs" : null;
+      const destination=column === "Parent StR" ? "stakeholderRequirements" : column === "Parent need" ? "needs"
+        : traceability && column === "Stakeholders" ? "stakeholders"
+        : traceability && (column === "System requirements" || column === "SyR") ? "systemRequirements" : null;
       if(destination){
-        const ids=value.match(/(?:StR|SN)-\d+/g) ?? [];
+        const ids=value.match(/\b(?:(?:StR|SN|SyR)-\d+|S\d+)\b/g) ?? [];
         if(ids.length) field.replaceChildren();
         for(const id of ids){
           const link=define("button",id,field);
           link.type="button";
           link.onclick=()=>jump(destination,id);
         }
+      }
+      if(traceability && column === "Link" && /^https?:\/\//i.test(value)) {
+        field.replaceChildren();
+        const link=define("a","Open documented source",field);
+        link.href=value;
+        link.target="_blank";
+        link.rel="noopener noreferrer";
       }
     }
     details.scrollTop=0;
@@ -72,11 +106,13 @@ export async function showRegister(key, initial="") {
     document.querySelector("#modalFoot").textContent=source;
     for(const tab of nav.querySelectorAll("button")) tab.setAttribute("aria-pressed",String(tab.dataset.key===key));
     const query=search.value.toLowerCase().trim();
-    const groupIds=query.match(/s\d+/g) ?? [];
+    const groupIds=query.match(/\bs\d+\b/g) ?? [];
     const range=query.match(/^s(\d+)\s*[–-]\s*s(\d+)$/);
     const exactIds=query.split(/,\s*/);
     const byId=query && exactIds.every(id=>rows.some(row=>String(row[0]).toLowerCase()===id));
+    if(traceability) categoryLabel.hidden=key!=="systemRequirements";
     const results=rows.map((row,index)=>({row,index})).filter(({row})=>{
+      if(traceability && key==="systemRequirements" && category.value && row[2]!==category.value) return false;
       if(key==="stakeholders" && range){
         const number=Number(String(row[0]).slice(1));
         return number>=Number(range[1]) && number<=Number(range[2]);
@@ -113,9 +149,11 @@ export async function showRegister(key, initial="") {
     select(...(preserved??primary));
   }
   function jump(id,query=""){
-    key=id; selected=undefined; search.value=query; draw();
+    key=id; selected=undefined; search.value=query;
+    if(category) category.value="";
+    draw();
   }
-  if(grouped) for(const [id,title] of tabs){
+  if(grouped) for(const [id,title] of availableTabs){
     const button=define("button",title,nav);
     button.type="button";
     button.dataset.key=id;
@@ -124,5 +162,6 @@ export async function showRegister(key, initial="") {
   else nav.hidden=true;
   search.value=initial;
   search.oninput=draw;
+  if(category) category.onchange=draw;
   draw();
 }

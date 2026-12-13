@@ -21,17 +21,6 @@
 }
 .engineering-id { font-weight: 600; }
 
-.cdr-header, .cdr-nav {
-  font: 500 clamp(15px,1vw,18px)/1.2 var(--sans);
-}
-.cdr-header > span { font-weight: 500; }
-.cdr-nav button, .cdr-nav select, .cdr-header button { padding: .38em .7em; }
-.cdr-nav select { max-width: 46vw; }
-.cdr-nav :is(button,select):focus-visible, .cdr-header button:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 2px;
-}
-
 .cdr-slide:is([data-chapter="overview"],[data-chapter="requirements"],[data-chapter="sab"]) {
   padding-inline: 92px;
 }

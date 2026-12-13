@@ -1,0 +1,185 @@
+/* The diagram uses the deck's 1920 × 1080 design space, including its scale. */
+.requirements-slide, #modal:has(.requirements-register-view) {
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+}
+#modal:has(.requirements-register-view) { font-family: var(--sans); }
+.requirements-slide {
+  --req-panel: color-mix(in srgb, var(--paper), var(--blue) 3%);
+  --req-regulation: #af282b;
+  --req-motion: .48s cubic-bezier(.22,.7,.25,1);
+}
+.requirements-heading { position: absolute; top: 87px; left: 110px; right: 110px; }
+.requirements-heading h1 {
+  margin: 0;
+  font: 600 63px/1.05 var(--sans);
+  letter-spacing: -.042em;
+}
+.requirements-heading p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font: 500 26px/1.25 var(--sans);
+}
+.requirements-canvas {
+  position: absolute;
+  top: 205px;
+  left: 110px;
+  width: 1700px;
+  height: 728px;
+  isolation: isolate;
+}
+.requirements-scene {
+  position: absolute;
+  inset: 0 90px;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity .48s ease, visibility .48s;
+  mask-image: linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);
+}
+.requirements-slide[data-step="1"] .requirements-scene[data-ready="true"] { opacity: 1; visibility: visible; }
+.requirements-scene canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
+.requirements-node {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 9px 18px;
+  transform: translate(var(--x),var(--y));
+  opacity: 0;
+  visibility: hidden;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 9px;
+  font: 500 25px/1.13 var(--sans);
+  transition: transform var(--req-motion), width var(--req-motion), height var(--req-motion),
+              opacity .2s ease, visibility .2s;
+}
+.requirements-node[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: var(--move-delay,0s), var(--move-delay,0s), var(--move-delay,0s),
+                    var(--enter,0s), var(--enter,0s);
+}
+.requirements-node .req-id {
+  color: var(--blue);
+  font: 600 17px/1.1 var(--mono);
+  margin-bottom: 4px;
+}
+.requirements-node .req-title { font-weight: 600; }
+.requirements-node[data-kind="derivation"] {
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  align-items: center;
+  column-gap: 12px;
+  padding-block: 5px;
+  font-size: 23px;
+  line-height: 1.1;
+}
+.requirements-node[data-kind="derivation"] .req-id { margin: 0; }
+.requirements-node .req-copy {
+  margin-top: 5px;
+  color: var(--muted);
+  font: 400 21px/1.18 var(--sans);
+}
+.requirements-node[data-kind="group"] {
+  border-color: color-mix(in srgb,var(--blue),var(--line) 55%);
+  transition: transform var(--req-motion), width var(--req-motion), height var(--req-motion),
+              opacity .2s ease, visibility .2s, background-color .35s ease, border-color .35s ease;
+}
+.requirements-slide:is([data-step="1"],[data-step="2"]) .requirements-node[data-kind="group"] {
+  align-items: center;
+  text-align: center;
+  font-size: 31px;
+}
+.requirements-slide[data-step="1"] .requirements-node[data-kind="group"] {
+  border-color: transparent;
+  background: color-mix(in srgb,var(--paper) 84%,transparent);
+  font-size: 23px;
+}
+.requirements-slide[data-step="1"] .requirements-node[data-kind="group"] .req-copy { display: none; }
+.requirements-node[data-kind="group"] .req-copy { font: 500 20px/1.2 var(--mono); }
+.requirements-node[data-kind="centre"] {
+  align-items: center;
+  text-align: center;
+  border-color: var(--blue);
+  border-width: 2px;
+  background: var(--req-panel);
+  font-size: 36px;
+}
+.requirements-node[data-kind="centre"] .req-copy { font-size: 24px; }
+.requirements-node[data-kind="heading"] {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.requirements-node[data-kind="heading"] { font-size: 28px; color: var(--blue); }
+.requirements-node[data-kind="regulation"] {
+  color: var(--req-regulation);
+  background: color-mix(in srgb,var(--paper),var(--req-regulation) 4%);
+  border-color: color-mix(in srgb,var(--req-regulation),var(--paper) 52%);
+}
+.requirements-node[data-kind="regulation"] .req-id,
+.requirements-node[data-node="reg-heading"] { color: var(--req-regulation); }
+.requirements-slide[data-step="5"] .requirements-node[data-kind="regulation"] { font-size: 30px; }
+.requirements-slide[data-step="5"] .requirements-node[data-kind="system"] { font-size: 27px; }
+.requirements-node[data-kind="category"] {
+  justify-content: flex-start;
+  z-index: 0;
+  padding: 15px 20px;
+  background: var(--req-panel);
+  border-color: color-mix(in srgb,var(--blue),var(--line) 67%);
+  font-size: 30px;
+}
+.requirements-node[data-kind="category"] .req-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.requirements-node[data-kind="category"] strong { font: 600 35px/1 var(--mono); color: var(--blue); }
+.requirements-node[data-kind="system"] { font-size: 22px; }
+.requirements-node[data-kind="system"] strong { color: var(--blue); font-weight: 700; }
+.requirements-node .req-quantity { white-space: nowrap; }
+.requirements-node[data-kind="method"] {
+  color: var(--blue);
+  font-size: 29px;
+}
+.requirements-slide[data-step="7"] .requirements-node:is([data-kind="system"],[data-kind="method"],[data-kind="criterion"]) {
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  font-size: 29px;
+  line-height: 1.14;
+}
+.requirements-slide[data-step="7"] .requirements-node[data-kind="heading"] { font-size: 31px; }
+.requirements-slide[data-step="7"] .requirements-node .req-id { font-size: 21px; }
+.requirements-slide[data-step="7"] .requirements-node[data-kind="system"] .req-values { display: none; }
+.requirements-node[data-kind="method"] .req-copy { font-size: 26px; }
+.requirements-node[data-unfold][data-visible="true"] {
+  animation: requirements-unfold .4s var(--enter,0s) cubic-bezier(.22,.7,.25,1) both;
+}
+@keyframes requirements-unfold {
+  from { opacity: 0; translate: -38px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+.requirements-register {
+  position: absolute;
+  right: 110px;
+  bottom: max(66px,calc(var(--chrome) / var(--deck-scale,1) + 10px));
+  border-radius: 5px;
+  font: 500 20px/1.2 var(--sans);
+}
+.requirements-slide:has(.requirements-canvas[aria-busy="true"]) .requirements-register { visibility: hidden; }
+.register-tools select { margin-left: .8em; padding: 6px; border: 1px solid var(--line); font: inherit; }
+@media (prefers-reduced-motion: reduce) {
+  .requirements-slide .requirements-node { transition: none; }
+  .requirements-scene { transition: none; }
+  .requirements-node[data-unfold][data-visible="true"] { animation: none; }
+}

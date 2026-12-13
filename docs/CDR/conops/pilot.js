@@ -5,6 +5,7 @@ import { contingency, defaultPath, evidenceFor, initial, missionFrame, pathways,
 import { overview } from "./overview.js";
 
 const root = document.querySelector(".pilot-slide");
+root.toggleAttribute("data-embedded", new URLSearchParams(location.search).has("embedded"));
 const find = selector => root.querySelector(selector);
 const control = action => find('[data-action="' + action + '"]');
 const highlight = find("#beat");
@@ -13,6 +14,7 @@ const flowLabels = find("#flow-labels");
 const chooser = find("#pathways");
 const disruption = find("#contingency");
 const cues = find(".cues");
+if (root.hasAttribute("data-embedded")) find(".scene-caption").prepend(cues);
 const primaryHospital = find('[data-station="hospital"]');
 const alternateHospital = find('[data-station="hospitalB"]');
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");

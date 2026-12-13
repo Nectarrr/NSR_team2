@@ -36,7 +36,6 @@ async function createSpatialScene(){
   await worldReady;
   const baseEntries=Object.entries({...sceneFixed,...parked}).filter(([id])=>id!=="satellite");
   const physicalIds=new Set(physical.map(([id])=>id));
-  const opening=[.11,.63,5.75,-7,-4,1];
   const abstract=[0,.89,5,0,-13,0];
   const canvas=document.createElement("canvas");
   canvas.width=W;canvas.height=H;
@@ -79,7 +78,6 @@ async function createSpatialScene(){
   svg("text",{x:0,y:12,"text-anchor":"middle","dominant-baseline":"central",class:"spatial-label spatial-copy"},tmas).textContent="Remote medical advice";
   let slot;
   let time=0,target=0,frame=0,last=null;
-  let started=false;
   const dialog=document.querySelector("#modal");
   new MutationObserver(()=>{
     if(dialog.open && frame) halt();
@@ -102,7 +100,7 @@ async function createSpatialScene(){
   }
   function paint(){
     const t=ease(clamp(time-1));
-    const camera=time<=1?mix(opening,coastCam,ease(time)):mix(coastCam,abstract,t);
+    const camera=mix(coastCam,abstract,t);
     const actors=new Map();
     const entries=[];
     for(const [id,pose] of baseEntries){
@@ -160,28 +158,24 @@ async function createSpatialScene(){
     slot=next;
     slot.querySelector(".spatial-status").hidden=true;
     slot.querySelector(".spatial-window").append(stage);
-    const isOA=slot.dataset.spatial==="oa";
     const map=slot.querySelector("[data-pose=map]");
     const model=slot.querySelector("[data-pose=actors]");
     function choose(actors){
       map?.setAttribute("aria-pressed",String(!actors));
       model?.setAttribute("aria-pressed",String(actors));
-      if(isOA && actors && time<1) time=1;
+      if(time<1) time=1;
       move(actors?2:1);
     }
     if(map) map.onclick=()=>choose(false);
     if(model) model.onclick=()=>choose(true);
     const motion=slot.querySelector("[data-pose=toggle]");
     if(motion) motion.onclick=()=>{if(frame) halt();else move(target);};
-    slot.querySelector(".spatial-window").onwheel=isOA ? event=>{
+    slot.querySelector(".spatial-window").onwheel=event=>{
       if(dialog.open || Math.abs(event.deltaY)<14) return;
       event.preventDefault();
       const destination=event.deltaY>0 ? 2 : 1;
       if(destination!==target) choose(destination===2);
-    } : null;
-    const replay=slot.querySelector("[data-pose=replay]");
-    if(replay) replay.onclick=()=>{time=0;move(1);};
-    if(!started){time=isOA?1:0;started=true;}
-    choose(isOA);
+    };
+    choose(true);
   }};
 }
