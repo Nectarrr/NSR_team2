@@ -10,7 +10,7 @@ Reuse the V7 master geometry, `renderNPR`, coastal camera and physical anchors f
 
 ## Operational baseline and discrepancies
 
-- PDR p.5 defines the initial and target operand states. The patient is the physical operand and the record is information. PDR p.6 recognises remote/direct care, medical supplies, and evacuation. This chapter uses one case. SyR-15/16 set mass-casualty and concurrent case targets.
+- PDR p.5 defines the original operand states. The patient is the physical operand and the record is information. Context uses the CDR project objective of receiving appropriate care within the case-specific time window. PDR p.6 recognises remote/direct care, medical supplies, and evacuation. This chapter uses one case. SyR-15/16 set mass-casualty and concurrent case targets.
 - The operational workspace serves the MRCC operator. The OA allocates response mode and tasking to MRCC. The formal SAB and LAB show MRCC as external. Telemedicine, flight operations, patient air transport and medical cargo air delivery are internal logical components. Candidate comparison, provider acceptance and the revised-rendezvous interaction are illustrative coordination behaviour informed by Polar Dispatch. MRCC approves the depicted plan; TMAS provides medical advice; Rosaviation grants applicable flight acceptance. The prototype uses synthetic provider responses and an advisory rendezvous.
 - ES-2 models direct evacuation. ES-3 models icebreaker transfer, intermediate care and onward evacuation. ES-3 exchanges 17–19 are evacuation notice, hospital pre-alert and ship-to-icebreaker patient transfer. ES-2/3 show hospital reception with the record, with no distinct acceptance reply or administrative closure message. The storyboard groups the ICE strategy around the operator's operational choice. ES-3 places the final response message after the rendezvous confirmation. DIRECT's ES-2 records the response before flight tasking.
 - SC-2 and the SA functional chains cover both air and sea cargo delivery. ES-1 depicts both alternatives under its remote care title. The primary Supply walkthrough uses the naval fallback already described by OA-10/OI-08 and the sea chain. The icebreaker carries the supplies. The ship clinician receives them and TMAS keeps the case under review. SyR-11/14 support follow-up, and the exact medical closure evidence is open. The workbook's air-delivery metrics are not a sea-delivery result.
@@ -26,7 +26,7 @@ Animated exchanges have at least three seconds each. Arrowheads advance from the
 
 | Stage | Spoken budget | Spatial action and completion |
 |---|---:|---|
-| S0 Context | 12 s | Orient on the coast and vessel; mark the patient and state the PDR transformation. No active case. |
+| S0 Context | 12 s | Orient on the coast and vessel, mark the patient and state the CDR care objective. No active case. |
 | S1 Report | 10 s | Patient pulse, then ship→MRCC medical alert. Case registered, patient remains aboard. |
 | S2 Assess | 18 s | Ship and MRCC reach TMAS. MRCC receives vessel updates from the ship and icebreaker, weather from Roshydromet, transport options and a general hospital status update. TMAS returns clinical advice and recommendation. |
 | S3 Decide | 15 s | Preview three routes. A pulse at the coordination centre marks the operator's selection and the selected route guides planning. |
@@ -41,7 +41,7 @@ Transport unavailable is available in S4 Plan before transport is confirmed. It 
 
 | Stage | Spoken text |
 |---|---|
-| Context | A patient aboard a vessel on the Northern Sea Route is isolated from appropriate care. The mission is to connect that patient and their medical record to the care they need. |
+| Context | A patient aboard a vessel on the Northern Sea Route is isolated from appropriate care. The goal is for the patient to receive clinically appropriate care from a licensed provider within the case-specific time window, using available, authorized resources within safety and regulatory constraints. |
 | Report | The Shipmaster reports the emergency to MRCC. The patient remains aboard while the operator registers the case. |
 | Assess | The ship and MRCC send data to TMAS. The doctor advises first aid and recommends urgency and destination. MRCC gathers vessel positions and onboard capabilities, weather, transport options and general hospital status. |
 | Decide | The operator has three options. Medical aviation can collect the patient directly, collect them through an icebreaker, or the system can arrange supplies so treatment can continue on board. Here we follow the icebreaker pathway. |

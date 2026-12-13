@@ -1,6 +1,6 @@
 // Operational projection of the source model. Traceability lives in TRACEABILITY.md.
 export const initial = "PATIENT ONBOARD, ISOLATED FROM APPROPRIATE CARE";
-export const target = "PATIENT AND MEDICAL RECORD HANDED OVER TO APPROPRIATE CARE";
+export const target = "Clinically appropriate care from a licensed provider within the case-specific time window.";
 export const defaultPath = "ice";
 export const completeStatus = "Appropriate care received";
 export const medicinesReceived = "Onboard · appropriate medicines received";
