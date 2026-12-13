@@ -146,32 +146,35 @@ export const stages = [
         mission: {case: "Planning", plan: revised ? "Replanning" : "Evaluating candidates", transport: "Unassigned"},
       }),
       ...receivingCare(firstHospitalDeclines),
-      ...(path === "ice" ? [
-        beat(1.35, "MRCC requests a rendezvous with the icebreaker.", {
-          focus: "ice", flows: [info("mrcc", "ice", "Meeting request")],
-        }),
-        beat(1.25, "The icebreaker confirms the rendezvous to MRCC.", {
-          focus: "mrcc", flows: [info("ice", "mrcc", "Meeting confirmation")],
-        }),
-        beat(.9, "MRCC informs TMAS of the response decision.", {
-          focus: "tmas", flows: [info("mrcc", "tmas", "Response decision")],
-        }),
-        beat(1.05, "TMAS sends the treatment plan to the icebreaker's doctor.", {
-          focus: "ice", flows: [info("tmas", "ice", "Treatment plan")],
-        }),
-      ] : []),
       beat(1.45, "MRCC requests transport for the accepted hospital. Aviation receives the weather briefing.", {
         focus: "aviation", flows: [info("mrcc", "aviation", "Mission tasking"), info("weather", "aviation", "Forecast briefing")],
         mission: {transport: "Requested"},
       }),
       beat(.8, `${aircraftFor(path,revised,receivingHospital(firstHospitalDeclines).id).name} confirmed for the accepted hospital.`, {
-        routes: "active",
+        routes: path === "ice" ? undefined : "active",
         compareDestinations: firstHospitalDeclines,
         focus: "mrcc",
         flows: [info("aviation", "mrcc", "Transport confirmed")],
-        mission: {plan: revised ? "Revised plan confirmed" : "Plan confirmed",
+        mission: {plan: path === "ice" ? "Transport confirmed" : revised ? "Revised plan confirmed" : "Plan confirmed",
           transportConfirmed: true, transport: `${aircraftFor(path,revised,receivingHospital(firstHospitalDeclines).id).name} confirmed`},
       }),
+      ...(path === "ice" ? [
+        beat(1.35, "Direct ship pickup is infeasible. MRCC requests an icebreaker rendezvous.", {
+          focus: "ice", flows: [info("mrcc", "ice", "Meeting request")],
+          mission: {plan: "Rendezvous requested"},
+        }),
+        beat(1.25, "The icebreaker confirms the rendezvous to MRCC.", {
+          focus: "mrcc", routes: "active", flows: [info("ice", "mrcc", "Meeting confirmation")],
+          mission: {plan: "Rendezvous confirmed"},
+        }),
+        beat(.9, "MRCC informs TMAS of the response decision.", {
+          focus: "tmas", flows: [info("mrcc", "tmas", "Response decision")],
+        }),
+        beat(1.05, "TMAS sends the treatment plan to the icebreaker's doctor.", {
+          focus: "ice", routes: "active", flows: [info("tmas", "ice", "Treatment plan")],
+          mission: {plan: revised ? "Revised plan confirmed" : "Plan confirmed"},
+        }),
+      ] : []),
     ]),
   stage("Prepare", "Preparation & authorization",
     path => path === "supply" ? [

@@ -8,7 +8,7 @@ const stageLabel = slide.querySelector("[data-requirements-stage]");
 const nodes = new Map();
 const stages = [
   "Operating scene",
-  "Stakeholder landscape",
+  "Stakeholder value network",
   "Needs by stakeholder group",
   "From needs to requirements",
   "Maritime compliance",
@@ -157,21 +157,40 @@ function addQuantities(parent,text) {
 
 function stakeholderLinks() {
   const svg = element(canvas,"svg",{class:"requirements-relations",viewBox:"0 0 1700 728",role:"img",
-    "aria-label":"Medical alerts from crews to MRCC. MRCC exchanges case data and clinical advice with medical providers and coordinates tasking and availability with rescue operators. Aviation authorities and rescue operators exchange flight plans and acceptance."});
+    "aria-label":"Stakeholder value network"});
+  element(svg,"desc",{},"Authorities set search and rescue coordination rules for MRCC, clinical and telemedicine rules for medical providers, and marine, aviation and border-zone constraints for rescue operators. Operators submit flight plans to the aviation authority. Crews alert MRCC. MRCC sends case data and receives clinical advice, and exchanges tasking and availability with rescue operators. Rescue operators hand over the patient and care record to the receiving hospital.");
   const defs = element(svg,"defs",{});
-  const tip = element(defs,"marker",{id:"stakeholder-tip",viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:10,markerHeight:10,orient:"auto-start-reverse"});
-  element(tip,"path",{d:"M0 0 L10 5 L0 10 Z"});
-  // Selected relationships from the ConOps medical alert, clinical, tasking and flight clearance exchanges.
-  for (const [d,x,y,label,twoWay] of [
-    ["M65 154 H27 V577 H1355 V501",690,585,"Flight plan and acceptance",true],
-    ["M1065 154 H1140",1103,88,"Case data and advice",true],
-    ["M480 449 H558 V180 H635",526,328,"Medical alert"],
-    ["M1045 205 V246 H1230 V397",1230,329,"Tasking and availability",true],
-  ]) {
-    element(svg,"path",{d,"marker-end":"url(#stakeholder-tip)",...(twoWay?{"marker-start":"url(#stakeholder-tip)"}:{})});
-    element(svg,"text",{x,y,"text-anchor":"middle"},label);
+  const kinds = [
+    ["rules", "Rules and approvals", 220],
+    ["information", "Coordination information", 665],
+    ["transfer", "Care handover", 1130],
+  ];
+  for (const [kind,label,x] of kinds) {
+    const tip = element(defs,"marker",{id:"stakeholder-"+kind,class:"stakeholder-"+kind,viewBox:"0 0 10 10",
+      refX:10,refY:5,markerWidth:9,markerHeight:9,orient:"auto-start-reverse"});
+    element(tip,"path",{d:"M0 0 L10 5 L0 10 Z"});
+    element(svg,"path",{d:`M${x} 696 h44`,class:"stakeholder-"+kind,"marker-end":`url(#stakeholder-${kind})`});
+    element(svg,"text",{x:x+52,y:703,class:"stakeholder-"+kind},label);
   }
-  element(svg,"path",{d:"M850 205 V277",class:"stakeholder-context"});
+  // IDEF0 A-0/A0 controls, compliance rows CMP-17/19/21/25/29/30, and ConOps exchanges.
+  const links = [
+    ["rules","M485 163 H630",557,94,"SAR coordination rules"],
+    ["rules","M220 110 V53 H1390 V110",805,45,"Clinical and telemedicine rules"],
+    ["rules","M55 150 H18 V650 H1390 V532",783,655,"Maritime, aviation and border-zone rules · flight approval"],
+    ["information","M1362 532 V601 H38 V183 H55",723,606,"Flight plan submission"],
+    ["information","M1060 151 H1170",1115,94,"Case data"],
+    ["information","M1170 184 H1060",1115,245,"Clinical advice"],
+    ["information","M485 480 H558 V183 H630",526,335,"Medical alert"],
+    ["information","M1016 214 V268 H1250 V428",1230,348,"Tasking and availability",true],
+    ["transfer","M1540 428 V214",1540,381,"Patient and care record"],
+  ];
+  for (const [kind,d,x,y,label,twoWay] of links) {
+    const className = "stakeholder-"+kind;
+    const marker = `url(#${className})`;
+    element(svg,"path",{d,class:className,"marker-end":marker,...(twoWay?{"marker-start":marker}:{})});
+    element(svg,"text",{x,y,class:className,"text-anchor":"middle"},label);
+  }
+  element(svg,"path",{d:"M850 214 V279",class:"stakeholder-context"});
 }
 
 function node(key, title, {label, copy, kind = "", description, count, emphasis} = {}) {
@@ -239,9 +258,9 @@ function setup(data) {
 
   const groupOrder = [0,1,3,2,4];
   const sceneAnchors = [[535,581],[1135,308],[715,305],[300,316],[492,100]];
-  const groupLayouts = [[50,397],[1140,101],[635,101],[1140,397],[65,101]];
+  const groupLayouts = [[55,428],[1170,110],[630,110],[1170,428],[55,110]];
   node("soi","NSR Ambulance System",{copy:"System of Interest",kind:"centre"});
-  landscape.place("soi",603,277,494,132);
+  landscape.place("soi",603,279,494,132);
 
   node("origin-heading","Stakeholder groups",{kind:"heading"});
   node("needs-heading","Stakeholder needs",{kind:"heading"});

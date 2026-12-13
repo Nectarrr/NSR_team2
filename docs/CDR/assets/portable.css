@@ -1,7 +1,7 @@
 /* Preserve the authored 16:9 canvas on desktop and reflow the controls on phones. */
 @media (max-width: 700px) {
   body { display: block; overflow: hidden; width: 100%; height: 100dvh; }
-  .deck { width: 100%; height: 100dvh; transform: none; }
+  .deck { width: 100%; height: 100dvh; transform: none; --map-deck-scale: 1; }
   .cdr-slide.slide {
     justify-content: flex-start;
     overflow: auto;

@@ -34,11 +34,14 @@ button, select { font: inherit; }
   :fullscreen .cdr-top-actions:has(:focus-visible,select:open),
   :fullscreen .cdr-nav button:is(:hover,:focus-visible) { opacity: 1; }
 }
-:fullscreen .deck:is([data-intro-view="cover"],[data-intro-view="map"],[data-intro-view="objective"]) { overflow: visible; }
+.deck[data-intro-view="map"],
+:fullscreen .deck:is([data-intro-view="cover"],[data-intro-view="objective"]) { overflow: visible; }
+.deck[data-intro-view="map"] > .intro-world,
 :fullscreen .deck > .intro-world {
   inset: 50% auto auto 50%;
-  width: calc(100vw / var(--deck-scale,1));
-  height: calc(100dvh / var(--deck-scale,1));
+  width: calc(100vw / var(--map-deck-scale,var(--deck-scale,1)));
+  height: calc(100dvh / var(--map-deck-scale,var(--deck-scale,1)));
+  max-width: none;
   transform: translate(-50%,-50%);
 }
 button:not(:disabled) { cursor: pointer; }

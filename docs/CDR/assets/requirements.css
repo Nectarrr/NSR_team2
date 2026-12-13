@@ -44,11 +44,14 @@
 .requirements-relations { display: none; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .requirements-slide[data-step="2"] .requirements-relations { display: block; animation: stakeholder-show .35s ease .18s both; }
 @keyframes stakeholder-show { from { opacity: 0; } to { opacity: 1; } }
-.requirements-relations > path { stroke: var(--blue); stroke-width: 2; stroke-linejoin: round; fill: none; }
-.requirements-relations marker path { fill: var(--blue); }
+.stakeholder-rules { color: var(--req-regulation); }
+.stakeholder-information { color: var(--blue); }
+.stakeholder-transfer { color: var(--ink); }
+.requirements-relations > path { stroke: currentColor; stroke-width: 2; stroke-linejoin: round; fill: none; }
+.requirements-relations marker path { fill: currentColor; }
 .requirements-relations > .stakeholder-context { stroke: var(--muted); stroke-dasharray: 4 5; }
 .requirements-relations text {
-  fill: var(--blue); font: 600 21px var(--sans);
+  fill: currentColor; font: 600 21px var(--sans);
   paint-order: stroke; stroke: var(--paper); stroke-width: 7px; stroke-linejoin: round;
 }
 .requirements-node {
