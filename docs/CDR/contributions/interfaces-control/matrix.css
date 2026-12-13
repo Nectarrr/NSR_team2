@@ -1,0 +1,19 @@
+.icd-sheet {background:#fafbf9;color:#1d2730;font:18px/1.48 SheetSans,'Segoe UI',sans-serif;margin:0}
+.icd-sheet main {max-width:62rem;margin:auto;padding:clamp(20px,5vw,76px)}
+.icd-sheet h1 {font-size:clamp(32px,4vw,54px);line-height:1.07;margin:.3em 0 .7em}
+.icd-sheet code,.icd-sheet dt {color:#1647cf;font-weight:600}
+.icd-sheet .meta,.icd-sheet footer {color:#50606a;font-size:.88em}
+.icd-sheet dl div {display:grid;grid-template-columns:minmax(9rem,25%) 1fr;gap:1em;padding:1em 0;border-top:1px solid #c8d2d7}
+.icd-sheet dd {margin:0}.icd-sheet footer {border-top:1px solid #c8d2d7;padding-top:1em}
+@media(max-width:600px){.icd-sheet dl div{grid-template-columns:1fr;gap:.3em}}
+#modalBody > .icd-inspector { box-sizing: border-box; height: 100%; overflow: auto; padding: 1rem clamp(16px, 4vw, 60px); font-family: var(--sans); }
+.icd-inspector dl { max-width: 62rem; margin: auto; }
+
+#modal:has(.icd-inspector) .modalfoot {display:none}
+.slide[data-chapter="team-interfaces-control-dsm"] .team-layout header p {font:400 25px/1.2 var(--sans);margin:.4em 0 0}
+.slide[data-chapter="team-interfaces-control-dsm"] .team-table {table-layout:fixed;min-width:1050px;width:100%;font:500 20px/1.1 var(--sans)}
+.slide[data-chapter="team-interfaces-control-dsm"] .team-table :is(td,th) {padding:3px;text-align:center;vertical-align:middle;border:1px solid var(--line);height:34px}
+.slide[data-chapter="team-interfaces-control-dsm"] .team-table th:first-child {text-align:left;width:18%;padding-left:9px}
+.slide[data-chapter="team-interfaces-control-dsm"] thead th {font-size:18px;background:#edf2f5}
+.slide[data-chapter="team-interfaces-control-dsm"] td a {font-family:var(--mono);color:var(--blue);white-space:nowrap;text-underline-offset:.12em}
+.slide[data-chapter="team-interfaces-control-dsm"] tbody tr:is(:hover,:focus-within) {background:#e7eefb}

@@ -15,6 +15,86 @@
   <link rel="stylesheet" href="assets/ai-usage.css">
   <link rel="stylesheet" href="assets/delivery.css">
 <link rel="stylesheet" href="assets/portable.css">
+<link rel="stylesheet" href="contributions/interfaces-control/matrix.css">
+<script type="module" src="contributions/interfaces-control/inspector.js"></script>
+
+<!-- CDR CONTRIBUTIONS BEGIN -->
+<style id="cdr-team-slides">
+.team-slide.slide {
+  font-family: var(--sans);
+}
+.team-slide .team-layout {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+}
+.team-slide .team-layout h1 {
+  margin: 0;
+  font: 600 60px/1.04 var(--sans);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.team-slide .team-layout:has(> .team-figure, > .team-table-wrap) {
+  grid-template-rows: auto minmax(0,1fr) auto;
+  align-content: stretch;
+}
+.team-slide .chapter .action,
+.team-slide .team-layout .action {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font: 500 21px/1.25 var(--sans);
+}
+.team-slide .team-layout .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-self: end;
+}
+.team-slide .team-figure {
+  margin: 0;
+  display: grid;
+  grid-template-rows: minmax(0,1fr) auto;
+  align-items: center;
+  justify-items: center;
+  min-height: 0;
+}
+.team-slide .team-figure img {
+  max-height: min(100%,680px);
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.team-slide .team-figure figcaption {
+  color: var(--muted);
+  font-size: 21px;
+}
+.team-slide .team-table-wrap { overflow: auto; }
+.team-slide .team-table { width: 100%; border-collapse: collapse; font: 400 24px/1.25 var(--sans); }
+.team-slide .team-table :is(th,td) {
+  padding: 14px 18px;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.team-slide .team-table thead th,
+.team-slide .team-value { color: var(--blue); font-weight: 600; }
+@media (max-width: 800px) {
+  .team-slide .team-layout h1 { font-size: clamp(30px,7vw,46px); }
+  .team-slide .team-table { font-size: 17px; }
+  .team-slide .team-table :is(th,td) { padding: 9px; }
+  .team-slide :is(.chapter,.team-layout) .action { font-size: 15px; }
+  .team-slide .team-layout .actions { justify-self: start; }
+  .team-slide .team-layout:has(> .team-figure, > .team-table-wrap) { grid-template-rows: auto; height: auto; }
+  .team-slide .team-figure img { max-height: 52dvh; }
+}
+</style>
+<!-- CDR CONTRIBUTIONS END -->
 </head>
 <body data-themes="engineering-whiteprint">
   <header class="cdr-overlay cdr-top">
@@ -372,7 +452,226 @@
   </div>
   <div class="notes">LC-01 contains Doctor on duty and Case management service. LC-03 contains Flight platform, Patient transfer means, In-flight medical module and Medical escort team. LC-02 plans and tasks flights. LC-04 delivers medical cargo by air. Select a component to inspect its allocations and interfaces in the original LAB.</div>
 </section>
-<section class="slide cdr-slide" data-chapter="interfaces" data-title="Interface management"><div class="chapter split"><article class="chapter-copy"><h1>Interface management</h1><p class="lead">Specify each exchange at the point where responsibility crosses an interface.</p><dl><div><dt>Flight clearance</dt><dd>Medical aviation submits the flight plan. Rosaviation returns flight acceptance. Aviation reports ETA separately to MRCC.</dd></div><div><dt>Clinical handover</dt><dd>Medical aviation hands the patient and medical record to the receiving hospital.</dd></div><div><dt>Interface definition</dt><dd>Review endpoints, exchanged items and who owns format, timing, acknowledgement and change control.</dd></div></dl><div class="actions"><button type="button" class="action" data-lab="Flight acceptance">Inspect flight acceptance</button><button type="button" class="action" data-register="interfaces">ES-3 exchange register</button><button type="button" class="action" data-register="dsm">Design Structure Matrix</button></div></article><div class="diagram-host" data-diagram="interfaces"></div></div><div class="notes">Open the ES-3 register to inspect all 25 native exchanges and their directions. The exchange directions follow the model. The reviewed artifacts do not establish an approved ICD.</div></section>
+<!-- CDR CONTRIBUTIONS BEGIN -->
+<section class="slide cdr-slide team-slide" data-chapter="team-interfaces-control-dsm" data-title="Interface Design Structure Matrix">
+<div class="team-layout"><header><h1>Interface Design Structure Matrix</h1>
+<p>Read from row to column. Select an IF ID to inspect the exchange, acknowledgement, recovery rules and owner.</p></header>
+<div class="team-table-wrap"><table class="team-table" aria-label="Directed interface matrix"><thead><tr><th scope="col">Sender ↓ / Receiver →</th>
+<th scope="col" aria-label="Ship / onboard medical care">Ship</th>
+<th scope="col" aria-label="MRCC / SAR dispatcher">MRCC</th>
+<th scope="col" aria-label="LC-01 · Telemedicine">LC-01</th>
+<th scope="col" aria-label="LC-02 · Mission &amp; resources">LC-02</th>
+<th scope="col" aria-label="LC-03 · Patient transport">LC-03</th>
+<th scope="col" aria-label="LC-04 · Medical cargo">LC-04</th>
+<th scope="col" aria-label="Receiving hospital">Hospital</th>
+<th scope="col" aria-label="Transport operator">Operator</th>
+<th scope="col" aria-label="Icebreaker operator">Icebreaker</th>
+<th scope="col" aria-label="Rosaviation">Rosaviation</th>
+<th scope="col" aria-label="Roshydromet / data source">Weather</th>
+<th scope="col" aria-label="Vehicle onboard system">Vehicle</th>
+<th scope="col" aria-label="Communication providers">Comms</th>
+</tr></thead><tbody>
+<tr><th scope="row">Ship / onboard medical care</th>
+<td>—</td>
+<td><a href="contributions/interfaces-control/specifications/IF-01.html">IF-01</a></td>
+<td><a href="contributions/interfaces-control/specifications/IF-02.html">IF-02</a></td>
+<td></td>
+<td><a href="contributions/interfaces-control/specifications/IF-09.html">IF-09</a></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr><th scope="row">MRCC / SAR dispatcher</th>
+<td></td>
+<td>—</td>
+<td><a href="contributions/interfaces-control/specifications/IF-03.html">IF-03</a></td>
+<td><a href="contributions/interfaces-control/specifications/IF-05.html">IF-05</a></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><a href="contributions/interfaces-control/specifications/IF-11.html">IF-11</a></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr><th scope="row">LC-01 · Telemedicine</th>
+<td><a href="contributions/interfaces-control/specifications/IF-02.html">IF-02</a></td>
+<td><a href="contributions/interfaces-control/specifications/IF-03.html">IF-03</a></td>
+<td>—</td>
+<td><a href="contributions/interfaces-control/specifications/IF-04.html">IF-04</a></td>
+<td></td>
+<td><a href="contributions/interfaces-control/specifications/IF-08.html">IF-08</a></td>
+<td><a href="contributions/interfaces-control/specifications/IF-12.html">IF-12</a></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr><th scope="row">LC-02 · Mission &amp; resources</th>
+<td></td>
+<td><a href="contributions/interfaces-control/specifications/IF-05.html">IF-05</a></td>
+<td></td>
+<td>—</td>
+<td><a href="contributions/interfaces-control/specifications/IF-06.html">IF-06</a></td>
+<td><a href="contributions/interfaces-control/specifications/IF-07.html">IF-07</a></td>
+<td></td>
+<td><a href="contributions/interfaces-control/specifications/IF-16.html">IF-16</a></td>
+<td><a href="contributions/interfaces-control/specifications/IF-11.html">IF-11</a><br><a href="contributions/interfaces-control/specifications/IF-16.html">IF-16</a></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr><th scope="row">LC-03 · Patient transport</th>
+<td><a href="contributions/interfaces-control/specifications/IF-09.html">IF-09</a></td>
+<td></td>
+<td></td>
+<td><a href="contributions/interfaces-control/specifications/IF-06.html">IF-06</a></td>
+<td>—</td>
+<td></td>
+<td><a href="contributions/interfaces-control/specifications/IF-10.html">IF-10</a></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr><th scope="row">LC-04 · Medical cargo</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>—</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr><th scope="row">Receiving hospital</th>
+<td></td>
+<td></td>
+<td><a href="contributions/interfaces-control/specifications/IF-12.html">IF-12</a></td>
+<td></td>
+<td><a href="contributions/interfaces-control/specifications/IF-10.html">IF-10</a></td>
+<td></td>
+<td>—</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr><th scope="row">Transport operator</th>
+<td></td>
+<td></td>
+<td></td>
+<td><a href="contributions/interfaces-control/specifications/IF-13.html">IF-13</a><br><a href="contributions/interfaces-control/specifications/IF-16.html">IF-16</a><br><a href="contributions/interfaces-control/specifications/IF-18.html">IF-18</a></td>
+<td><a href="contributions/interfaces-control/specifications/IF-18.html">IF-18</a></td>
+<td></td>
+<td></td>
+<td>—</td>
+<td></td>
+<td><a href="contributions/interfaces-control/specifications/IF-13.html">IF-13</a></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr><th scope="row">Icebreaker operator</th>
+<td></td>
+<td><a href="contributions/interfaces-control/specifications/IF-11.html">IF-11</a></td>
+<td></td>
+<td><a href="contributions/interfaces-control/specifications/IF-11.html">IF-11</a><br><a href="contributions/interfaces-control/specifications/IF-16.html">IF-16</a></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>—</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr><th scope="row">Rosaviation</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><a href="contributions/interfaces-control/specifications/IF-13.html">IF-13</a></td>
+<td></td>
+<td>—</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr><th scope="row">Roshydromet / data source</th>
+<td></td>
+<td></td>
+<td></td>
+<td><a href="contributions/interfaces-control/specifications/IF-14.html">IF-14</a></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>—</td>
+<td></td>
+<td></td>
+</tr>
+<tr><th scope="row">Vehicle onboard system</th>
+<td></td>
+<td></td>
+<td></td>
+<td><a href="contributions/interfaces-control/specifications/IF-17.html">IF-17</a></td>
+<td><a href="contributions/interfaces-control/specifications/IF-17.html">IF-17</a></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>—</td>
+<td></td>
+</tr>
+<tr><th scope="row">Communication providers</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>—</td>
+</tr>
+</tbody></table></div>
+</div>
+<div class="notes">An empty cell has no exchange mapped here. The operator column groups authorized transport operators. IF-13 applies to the air operator. The icebreaker role is shown separately for IF-11 and explicitly included in IF-16. For IF-09 the selected operator participates in transfer confirmation. IF-15 is specified at whole-system level.</div>
+</section>
+<!-- CDR CONTRIBUTIONS END -->
+
 <section class="slide cdr-slide" data-chapter="risk" data-title="Risk and safety"><div class="chapter split"><article class="chapter-copy"><h1>Risk and safety</h1><p class="lead">The mission depends on report quality, viable transport and continuity of care through each transfer.</p><dl><div><dt><span class="engineering-id">R1</span> · Emergency report issues</dt><dd>PDR control: MRCC and shipmaster confirm receipt and exchange case details.</dd></div><div><dt><span class="engineering-id">R4</span> · Transport unavailable</dt><dd>The PDR ranks this as a high-priority risk. The prototype can exercise resource unavailability.</dd></div><div><dt>Clinical information</dt><dd>Apply the workbook’s data-protection requirement to case data, clinical data, treatment plans and handover records.</dd></div></dl><div class="actions"><button type="button" class="action" data-register="risk">Risk register</button><button type="button" class="action" data-register="actions">CDR evidence and open actions</button></div></article><div class="diagram-host" data-diagram="risk"></div></div><div class="notes">Distinguish PDR risk rankings from current residual risk. Invite review of owners, mitigations and verification evidence before claiming closure.</div></section>
 <section class="slide cdr-slide" data-chapter="prototype" data-title="Prototype demonstration · Polar Dispatch"><div class="chapter "><article class="chapter-copy"><h1>Prototype demonstration · Polar Dispatch</h1><p class="lead">Follow a synthetic case through resource selection, provider responses and the dispatch record.</p><dl><div><dt>1 · Review a case</dt><dd>Open the C-048 exercise to inspect case details, facilities and candidate aircraft.</dd></div><div><dt>2 · Check availability</dt><dd>Request the hospital slot and aircraft. Record provider responses and review the plan after acceptance or refusal.</dd></div><div><dt>3 · Record the decision</dt><dd>Review clearance checks and export the exercise record for discussion.</dd></div></dl><div class="actions"><a class="action" href="prototype/dispatch.html" target="_blank" rel="noopener">Open Polar Dispatch ↗</a></div></article></div><div class="notes">Use synthetic data. The prototype evaluates exercise inputs. It does not provide operational weather, certified routing or regulatory clearance. Keep the deck at this slide while demonstrating in the other tab.</div></section>
 <section class="slide cdr-slide" data-chapter="verification" data-title="Verification and validation"><div class="chapter "><article class="chapter-copy"><h1>Verification and validation</h1><p class="lead">Tie each result to a requirement, its acceptance criterion and the evidence checked.</p><dl><div><dt><span class="engineering-id">SyR-47</span> · Handover record</dt><dd>Planned method: inspect the handover record for care given since initial physician contact.</dd></div><div><dt>Prototype verification</dt><dd>Automated checks exercise software behavior for the simulated workflow. This evidence is scoped to the prototype.</dd></div><div><dt>System validation</dt><dd>Review evidence is needed for system-level effectiveness and stakeholder acceptance in the operating context.</dd></div></dl><div class="actions"><button type="button" class="action" data-register="verification">Verification criteria</button><button type="button" class="action" data-register="systemRequirements">Requirements and verification fields</button></div></article></div><div class="notes">Explain the difference between planned verification, executable software checks and system validation. Bring controlled results if available.</div></section>
