@@ -227,6 +227,15 @@
   pointer-events: none;
   content: "";
 }
+@media (min-width: 701px) {
+  :fullscreen .objective-slide { overflow: visible; }
+  :fullscreen .objective-slide .intro-layout::before {
+    inset: 50% auto auto 50%;
+    width: calc(100vw / var(--deck-scale,1));
+    height: calc(100dvh / var(--deck-scale,1));
+    transform: translate(-50%,-50%);
+  }
+}
 .objective-quote {
   position: absolute;
   top: calc(var(--intro-top) + 88px);
@@ -246,6 +255,10 @@
   left: 76px;
   width: 1768px;
   height: 640px;
+  transition: top .72s var(--intro-ease);
+}
+.objective-slide[data-step="4"] .objective-scene {
+  top: max(330px, calc(var(--intro-top) + 240px));
 }
 .objective-scene h2, .objective-scene h3, .objective-scene p { margin: 0; }
 .objective-scene ul { margin: 0; padding: 0; list-style: none; }
@@ -367,7 +380,7 @@
 .objective-slide[data-step="3"] .objective-domain:nth-child(3) { transform: translate(25px,-26px); }
 .objective-slide[data-step="3"] .objective-domain:nth-child(4) { transform: translate(-103px,26px); }
 .objective-slide[data-step="3"] .objective-domain:nth-child(5) { transform: translate(56px,8px); }
-.objective-slide:is([data-step="4"],[data-step="5"]) .objective-domain {
+.objective-slide[data-step="4"] .objective-domain {
   border-color: color-mix(in srgb,var(--blue) 40%,var(--line));
   background: color-mix(in srgb,var(--paper) 96%,var(--blue));
 }
@@ -459,21 +472,6 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.objective-selection {
-  display: block;
-  position: absolute;
-  left: 81px;
-  bottom: 10px;
-  color: var(--blue);
-  font: 600 16px/1.1 var(--intro-mono);
-}
-.objective-slide[data-step="5"] .objective-evacuation {
-  border-color: var(--blue);
-  box-shadow: inset 3px 0 var(--blue);
-  background: color-mix(in srgb,var(--paper) 93%,var(--blue));
-}
-.objective-slide[data-step="5"] .objective-evacuation > div:last-child { padding-bottom: 18px; }
-
 .objective-connections {
   position: absolute;
   inset: 0;
@@ -482,7 +480,7 @@
   overflow: visible;
   pointer-events: none;
 }
-.objective-connections :is(.dispersed-flows,.integrated-flows,.selected-response-flow) {
+.objective-connections :is(.dispersed-flows,.integrated-flows) {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -503,7 +501,6 @@
 .objective-exchange-pulse { stroke: var(--paper); stroke-width: 2; stroke-dasharray: 5 19; }
 .integrated-flows[data-visible="true"] .objective-exchange-pulse { animation: objective-flow .92s .28s var(--intro-ease); }
 @keyframes objective-flow { from { stroke-dashoffset: 45; } to { stroke-dashoffset: 0; } }
-.objective-connections .selected-response-flow { stroke: var(--blue); stroke-width: 3.8; }
 
 .intro-source-notes {
   padding: 8px clamp(18px,4vw,65px);
@@ -535,7 +532,7 @@
   .cdr-slide:is(.cdr-cover,.cdr-intro),
   .cdr-intro [data-from],
   .intro-metric,
-  .objective-slide :is(.objective-origin,.objective-domain),
+  .objective-slide :is(.objective-scene,.objective-origin,.objective-domain),
   .objective-slide[data-step="1"] .objective-vessel-art svg,
   .objective-options[data-visible] .objective-option:nth-child(n),
   .dispersed-flows[data-visible="true"],
