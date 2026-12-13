@@ -157,13 +157,13 @@ function addQuantities(parent,text) {
 
 function stakeholderLinks() {
   const svg = element(canvas,"svg",{class:"requirements-relations",viewBox:"0 0 1700 728",role:"img",
-    "aria-label":"Medical alerts from crews to MRCC. Authorities brief MRCC on weather and ice. MRCC exchanges case data and clinical advice with medical providers and coordinates tasking and availability with rescue operators."});
+    "aria-label":"Medical alerts from crews to MRCC. MRCC exchanges case data and clinical advice with medical providers and coordinates tasking and availability with rescue operators. Aviation authorities and rescue operators exchange flight plans and acceptance."});
   const defs = element(svg,"defs",{});
   const tip = element(defs,"marker",{id:"stakeholder-tip",viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:10,markerHeight:10,orient:"auto-start-reverse"});
   element(tip,"path",{d:"M0 0 L10 5 L0 10 Z"});
-  // Selected relationships from the ConOps medical alert, weather, clinical and tasking exchanges.
+  // Selected relationships from the ConOps medical alert, clinical, tasking and flight clearance exchanges.
   for (const [d,x,y,label,twoWay] of [
-    ["M495 154 H635",565,88,"Weather and ice"],
+    ["M65 154 H27 V577 H1355 V501",690,585,"Flight plan and acceptance",true],
     ["M1065 154 H1140",1103,88,"Case data and advice",true],
     ["M480 449 H558 V180 H635",526,328,"Medical alert"],
     ["M1045 205 V246 H1230 V397",1230,329,"Tasking and availability",true],
