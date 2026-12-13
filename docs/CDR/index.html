@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="assets/intro.css">
   <link rel="stylesheet" href="assets/requirements.css">
   <link rel="stylesheet" href="assets/idef.css">
+  <link rel="stylesheet" href="assets/delivery.css">
 <link rel="stylesheet" href="assets/portable.css">
 </head>
 <body data-themes="engineering-whiteprint">
@@ -270,7 +271,7 @@
 </section>
 <section class="slide cdr-slide" data-chapter="conops" data-title="Concept of Operations">
   <div class="chapter mission-poster"><figure class="img-frame contain"><img src="assets/overview.png" alt="Supporting evidence: ES-3 mission map"></figure></div>
-  <div class="notes">Orient the audience on the overview map. Select Start ConOps for the patient and PDR target. At Decide, introduce all three pathways and run one. The default continues through the icebreaker. Explore a transport disruption at Plan if time allows. Model evidence opens the relevant model view. Use Requirements to continue, or the right arrow after the final outcome.</div>
+  <div class="notes">Orient the audience on the overview map. Select Start ConOps to introduce the patient and the CDR care objective. At Decide, introduce all three pathways and run one. The default continues through the icebreaker. Explore a transport disruption at Plan if time allows. Model evidence opens the relevant model view. Use Requirements to continue, or the right arrow after the final outcome.</div>
 </section>
 <section class="slide cdr-slide requirements-slide" data-chapter="requirements" data-title="Requirements Engineering &amp; Traceability" data-step="1">
   <header class="requirements-heading">
@@ -374,7 +375,99 @@
 <section class="slide cdr-slide" data-chapter="risk" data-title="Risk and safety"><div class="chapter split"><article class="chapter-copy"><h1>Risk and safety</h1><p class="lead">The mission depends on report quality, viable transport and continuity of care through each transfer.</p><dl><div><dt><span class="engineering-id">R1</span> · Emergency report issues</dt><dd>PDR control: MRCC and shipmaster confirm receipt and exchange case details.</dd></div><div><dt><span class="engineering-id">R4</span> · Transport unavailable</dt><dd>The PDR ranks this as a high-priority risk. The prototype can exercise resource unavailability.</dd></div><div><dt>Clinical information</dt><dd>Apply the workbook’s data-protection requirement to case data, clinical data, treatment plans and handover records.</dd></div></dl><div class="actions"><button type="button" class="action" data-register="risk">Risk register</button><button type="button" class="action" data-register="actions">CDR evidence and open actions</button></div></article><div class="diagram-host" data-diagram="risk"></div></div><div class="notes">Distinguish PDR risk rankings from current residual risk. Invite review of owners, mitigations and verification evidence before claiming closure.</div></section>
 <section class="slide cdr-slide" data-chapter="prototype" data-title="Prototype demonstration · Polar Dispatch"><div class="chapter "><article class="chapter-copy"><h1>Prototype demonstration · Polar Dispatch</h1><p class="lead">Follow a synthetic case through resource selection, provider responses and the dispatch record.</p><dl><div><dt>1 · Review a case</dt><dd>Open the C-048 exercise to inspect case details, facilities and candidate aircraft.</dd></div><div><dt>2 · Check availability</dt><dd>Request the hospital slot and aircraft. Record provider responses and review the plan after acceptance or refusal.</dd></div><div><dt>3 · Record the decision</dt><dd>Review clearance checks and export the exercise record for discussion.</dd></div></dl><div class="actions"><a class="action" href="prototype/dispatch.html" target="_blank" rel="noopener">Open Polar Dispatch ↗</a></div></article></div><div class="notes">Use synthetic data. The prototype evaluates exercise inputs. It does not provide operational weather, certified routing or regulatory clearance. Keep the deck at this slide while demonstrating in the other tab.</div></section>
 <section class="slide cdr-slide" data-chapter="verification" data-title="Verification and validation"><div class="chapter "><article class="chapter-copy"><h1>Verification and validation</h1><p class="lead">Tie each result to a requirement, its acceptance criterion and the evidence checked.</p><dl><div><dt><span class="engineering-id">SyR-47</span> · Handover record</dt><dd>Planned method: inspect the handover record for care given since initial physician contact.</dd></div><div><dt>Prototype verification</dt><dd>Automated checks exercise software behavior for the simulated workflow. This evidence is scoped to the prototype.</dd></div><div><dt>System validation</dt><dd>Review evidence is needed for system-level effectiveness and stakeholder acceptance in the operating context.</dd></div></dl><div class="actions"><button type="button" class="action" data-register="verification">Verification criteria</button><button type="button" class="action" data-register="systemRequirements">Requirements and verification fields</button></div></article></div><div class="notes">Explain the difference between planned verification, executable software checks and system validation. Bring controlled results if available.</div></section>
-<section class="slide cdr-slide" data-chapter="delivery" data-title="Configuration and project delivery"><div class="chapter "><article class="chapter-copy"><h1>Configuration and project delivery</h1><p class="lead">Keep the reviewed model, requirements, prototype and evidence tied to their baselines.</p><dl><div><dt>Configuration management</dt><dd>The PDR records Capella 7.1.0, Git-based change traceability and pull requests. The integrated LAB explorer identifies its V7 model snapshot.</dd></div><div><dt>Delivery overview</dt><dd>Use the PDR work breakdown to report scope, owners and milestone changes for mission, architecture, assurance and prototype.</dd></div><div><dt>Next decisions</dt><dd>Confirm the controlled baseline, close the interface and handover evidence gaps, and complete the system validation record.</dd></div></dl><div class="actions"><button type="button" class="action" data-register="configuration">Configuration register</button><button type="button" class="action" data-register="delivery">Work and ownership</button><button type="button" class="action" data-register="actions">CDR evidence and open actions</button></div></article></div><div class="notes">Close with the decisions the team needs from the review board. The available PDR records are a starting baseline. Add the team’s current delivery status and dates when confirmed.</div></section>
+<section class="slide cdr-slide" data-chapter="delivery" data-title="Configuration management">
+  <div class="chapter">
+    <article class="chapter-copy">
+      <h1>Configuration management</h1>
+      <p class="lead">Keep the reviewed model, requirements, prototype and evidence tied to their baselines.</p>
+      <dl>
+        <div><dt>Version control</dt><dd>The PDR records Capella 7.1.0, Git-based change traceability and pull requests.</dd></div>
+        <div><dt>CDR model snapshot</dt><dd>The Capella inspector links the packaged diagrams to the semantic model fingerprint.</dd></div>
+        <div><dt>Change traceability</dt><dd>The publishing branch records the changes to each release of the CDR presentation.</dd></div>
+      </dl>
+      <div class="actions">
+        <button type="button" class="action" data-register="configuration">Configuration register</button>
+        <button type="button" class="action" data-register="actions">CDR evidence and open actions</button>
+      </div>
+    </article>
+  </div>
+  <div class="notes">Show the model version and its link to the current review package. Use the deck’s revision history and the model fingerprint to identify the artifacts under review.</div>
+</section>
+<section class="slide cdr-slide delivery-summary" data-chapter="delivery-overview" data-title="Project Delivery Overview">
+  <div class="delivery-layout">
+    <header class="delivery-heading">
+      <h1>Project Delivery Overview</h1>
+      <p>From project initiation to Critical Design Review</p>
+    </header>
+    <table class="delivery-roadmap" aria-label="Workstream Delivery Roadmap">
+      <thead><tr>
+        <th scope="col">Workstream</th><th scope="col">Key commitments</th>
+        <th scope="col">Delivered outcomes</th><th scope="col">Achievement</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row">Mission and Requirements</th>
+          <td class="delivery-commitments">Mission scope · stakeholder needs · response scenarios · requirements traceability</td>
+          <td class="delivery-results"><strong>Three-path ConOps</strong> · traceable register of <strong>36 stakeholder and 47 system requirements</strong></td>
+          <td class="delivery-assessment"><span class="delivery-status">Partially achieved</span><small>Stakeholder validation open</small></td>
+        </tr>
+        <tr>
+          <th scope="row">Architecture and Interfaces</th>
+          <td class="delivery-commitments">Functional decomposition · architecture layers · interface contracts · physical allocation</td>
+          <td class="delivery-results"><strong>Full IDEF0 decomposition</strong> from early design · <strong>Capella OA/SA/LA</strong> · <strong>ICD Rev 1.0</strong></td>
+          <td class="delivery-assessment"><span class="delivery-status">Partially achieved</span><small>Physical allocation open</small></td>
+        </tr>
+        <tr>
+          <th scope="row">Assurance and Compliance</th>
+          <td class="delivery-commitments">Maritime regulations · risk mitigation · verification and validation criteria</td>
+          <td class="delivery-results"><strong>30-entry compliance matrix</strong> · risk mitigations · verification methods and criteria for <strong>47 SyR</strong></td>
+          <td class="delivery-assessment"><span class="delivery-status">Partially achieved</span><small>V&amp;V open</small></td>
+        </tr>
+        <tr>
+          <th scope="row">Prototype and Integration</th>
+          <td class="delivery-commitments">Dispatch workflow · hospital and aircraft availability · scenario testing</td>
+          <td class="delivery-results"><strong>Polar Dispatch MVP</strong> · simulated resource approvals and refusals · <strong>14 software tests passed</strong></td>
+          <td class="delivery-assessment"><span class="delivery-status delivery-achieved">Achieved</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Project Control and Reviews</th>
+          <td class="delivery-commitments">Work planning · action tracking · version control · integrated reviews</td>
+          <td class="delivery-results"><strong>WBS, schedule and action tracking</strong> · versioned model and deck · <strong>integrated PDR and CDR packages</strong></td>
+          <td class="delivery-assessment"><span class="delivery-status delivery-achieved">Achieved</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="delivery-outcomes">
+      <div><h2>Key achievements</h2><p><strong>Testable dispatch MVP</strong> ready for a stakeholder validation demo.</p></div>
+      <div><h2>Remaining commitment</h2><p>Allocate logical components to physical elements.</p></div>
+    </div>
+    <section class="delivery-responsibilities" aria-labelledby="delivery-responsibilities">
+      <h2 id="delivery-responsibilities">Responsibilities</h2>
+      <dl>
+        <div><dt>Ivan</dt><dd>Team lead · MBSE · requirements · maritime compliance</dd></div>
+        <div><dt>Ilya</dt><dd>Project overview · risk · configuration and data</dd></div>
+        <div><dt>Sergey</dt><dd>Interfaces and ICD · V&amp;V · prototype</dd></div>
+        <div><dt>Evgeniya</dt><dd>ConOps · project plan · WBS · schedule · actions</dd></div>
+      </dl>
+    </section>
+  </div>
+  <div class="notes">The five workstreams follow the original PDR WBS. The outcome column summarizes work across the full project lifecycle. The requirements register contains 36 stakeholder and 47 system requirements. The 14 Polar Dispatch software tests passed after a clean build of the same portable file used in this deck. Use the MVP in a stakeholder demonstration to collect feedback. Physical allocation remains a follow-up design activity.</div>
+</section>
+<section class="slide cdr-slide" data-chapter="next-steps" data-title="Future Vision and Next Steps">
+  <div class="chapter">
+    <article class="chapter-copy">
+      <h1>Future Vision and Next Steps</h1>
+      <p class="lead">Move from a design and exercise prototype to evidence of timely, appropriate care.</p>
+      <dl>
+        <div><dt>Review the response with operators and clinicians</dt><dd>Ask MRCC, medical providers and EMERCOM to review the scenarios, decision authority and case-specific care window.</dd></div>
+        <div><dt>Test a coordinated response</dt><dd>Run a controlled exercise with resource constraints. Record time to care, medical record continuity and the response to unavailability.</dd></div>
+        <div><dt>Complete physical allocation</dt><dd>Map logical functions and components to physical elements and refine the planned verification checks.</dd></div>
+      </dl>
+      <div class="actions"><button type="button" class="action" data-register="actions">CDR evidence and open actions</button></div>
+    </article>
+  </div>
+  <div class="notes">These are proposed next steps. The responsibility document proposes testing with EMERCOM and consulting specialists. Begin with a controlled coordination exercise using the available prototype, then define what is required for a real-system pilot.</div>
+</section>
   </div>
   <div id="mission" hidden><p id="mission-loading" role="status">Loading the operational scene…</p><iframe title="Interactive Concept of Operations" allowfullscreen inert></iframe></div>
   <nav class="cdr-overlay cdr-nav" aria-label="Slide navigation">

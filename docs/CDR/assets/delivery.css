@@ -1,0 +1,144 @@
+.cdr-slide.delivery-summary {
+  padding: max(78px, calc(var(--chrome) / var(--deck-scale,1) + 18px)) 92px 65px;
+}
+
+.delivery-layout {
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr) auto auto;
+  gap: 18px;
+  width: 100%;
+  height: 100%;
+  font-family: var(--sans);
+}
+.delivery-heading h1 {
+  margin: 0;
+  font: 600 62px/1.05 var(--sans);
+  letter-spacing: -.042em;
+}
+.delivery-heading p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font: 400 27px/1.2 var(--sans);
+}
+.delivery-roadmap {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font: 400 28px/1.14 var(--sans);
+}
+.delivery-roadmap :is(th,td) {
+  padding: 9px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.delivery-roadmap thead th {
+  padding-block: 9px;
+  color: var(--blue);
+  background: color-mix(in srgb,var(--paper) 94%,var(--blue));
+  font-size: 25px;
+  font-weight: 600;
+}
+.delivery-roadmap thead th:nth-child(1) { width: 19%; }
+.delivery-roadmap thead th:nth-child(2) { width: 28%; }
+.delivery-roadmap thead th:nth-child(3) { width: 36%; }
+.delivery-roadmap thead th:nth-child(4) { width: 17%; }
+.delivery-roadmap tbody th { font-weight: 600; }
+.delivery-results strong, .delivery-outcomes strong {
+  color: var(--blue);
+  font-weight: 650;
+}
+.delivery-roadmap small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 23px;
+  line-height: 1.15;
+}
+.delivery-status {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: #f5eddf;
+  color: #70491e;
+  font-size: 24px;
+  font-weight: 600;
+}
+.delivery-achieved {
+  background: color-mix(in srgb,var(--paper) 91%,var(--blue));
+  color: var(--blue);
+}
+.delivery-outcomes {
+  display: grid;
+  grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+  gap: 21px;
+}
+.delivery-outcomes > div {
+  padding: 10px 15px;
+  border-left: 2px solid var(--blue);
+  background: color-mix(in srgb,var(--paper) 97%,var(--blue));
+}
+.delivery-outcomes h2, .delivery-responsibilities h2 { margin: 0 0 5px; font: 600 26px/1.12 var(--sans); }
+.delivery-outcomes p { margin: 0; color: var(--muted); font: 400 25px/1.18 var(--sans); }
+.delivery-responsibilities {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: baseline;
+  gap: 12px;
+  padding: 11px 15px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: color-mix(in srgb,var(--paper) 97%,var(--blue));
+}
+.delivery-responsibilities h2 { margin: 0; }
+.delivery-responsibilities dl {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 10px 18px;
+  margin: 0;
+}
+.delivery-responsibilities dt { color: var(--blue); font: 600 24px/1.15 var(--sans); }
+.delivery-responsibilities dd { margin: 0; color: var(--muted); font: 400 22px/1.16 var(--sans); }
+
+@media (max-width: 700px) {
+  .cdr-slide.slide.delivery-summary { padding: calc(var(--chrome) + 9px) 11px 47px; }
+  .delivery-layout { gap: 8px; grid-template-rows: auto auto auto auto; }
+  .delivery-heading h1 { font-size: clamp(24px,6.8vw,40px); }
+  .delivery-heading p { font-size: 13px; }
+  .delivery-roadmap, .delivery-roadmap tbody { display: block; }
+  .delivery-roadmap thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .delivery-roadmap tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    grid-template-areas: "work status" "commitments results";
+    gap: 4px 7px;
+    align-items: start;
+    padding: 3px 0 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .delivery-roadmap :is(th,td) { padding: 0; border: 0; font-size: 12px; }
+  .delivery-roadmap tbody th { grid-area: work; font-size: 13px; }
+  .delivery-commitments { grid-area: commitments; }
+  .delivery-results { grid-area: results; }
+  .delivery-assessment { grid-area: status; }
+  .delivery-commitments::before, .delivery-results::before {
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .delivery-commitments::before { content: "Scope · "; }
+  .delivery-results::before { content: "Delivered · "; }
+  .delivery-roadmap small { margin-top: 1px; font-size: 11px; }
+  .delivery-status { padding: 2px 4px; font-size: 11px; }
+  .delivery-outcomes { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .delivery-outcomes > div, .delivery-responsibilities { padding: 5px; }
+  .delivery-outcomes h2, .delivery-responsibilities h2 { margin-bottom: 2px; font-size: 13px; }
+  .delivery-outcomes p { font-size: 12px; }
+  .delivery-responsibilities { display: block; }
+  .delivery-responsibilities dl { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; }
+  .delivery-responsibilities dt, .delivery-responsibilities dd { font-size: 12px; }
+}
