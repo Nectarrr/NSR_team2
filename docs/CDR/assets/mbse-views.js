@@ -131,58 +131,82 @@ function mcb(host){
 function sab(host){
   const key="SAB";
   const svg=diagram(host,"Selected system functions and exchanges across the system boundary");
-  boundary(svg,264,181,505,388);
-  caption(svg,517,211,"AMBULANCE SYSTEM",{"text-anchor":"middle"});
+  boundary(svg,288,171,492,407);
+  caption(svg,534,201,"AMBULANCE SYSTEM",{"text-anchor":"middle"});
   const nodes=[
-    [28,104,224,91,["MRCC","Receive alert","Decide and task"],"Marine rescue service MRCC"],
-    [306,242,184,96,["Remote","medical advice"],"Remote medical advice"],
-    [551,242,183,96,["Advise","treatment and","destination"],"Advise treatment and destination"],
-    [306,448,184,85,["Plan the","flight"],"Plan the flight"],
-    [551,448,183,85,["Transport","with medical","escort"],"Transport with medical escort"],
-    [826,448,154,85,["Hospital","Receive and","treat patient"],"Recieve and treat patient"]
+    [22,67,215,91,["MRCC","Receive alert","Decide and task"],"Marine rescue service MRCC"],
+    [28,242,162,100,["Ship"],"Ship"],
+    [328,224,173,103,["Remote","medical advice"],"Remote medical advice"],
+    [576,224,167,103,["Advise","treatment and","destination"],"Advise treatment and destination"],
+    [328,440,173,85,["Plan the","flight"],"Plan the flight"],
+    [576,440,167,85,["Transport","with medical","escort"],"Transport with medical escort"],
+    [824,440,156,85,["Hospital","Receive and","treat patient"],"Recieve and treat patient"]
   ];
-  edge(svg,"M252 151 H401 V242");
-  label(svg,322,173,["Case data"]);
-  edge(svg,"M490 286 H551");
-  label(svg,519,368,["Assessment"]);
-  edge(svg,"M120 195 V490 H306");
-  label(svg,192,437,["Mission","tasking"]);
-  edge(svg,"M252 119 H950 V448");
-  label(svg,779,102,["Pre-alert"]);
-  edge(svg,"M734 486 H826",null,0,0,"physical");
-  label(svg,857,391,["Patient and","medical record"],"physical");
-  for(const [x,y,w,h,lines,name] of nodes) card(svg,key,x,y,w,h,lines,name,x>264&&x<769);
+  edge(svg,"M237 112 H414 V224");
+  label(svg,325,139,["Case data"]);
+  edge(svg,"M190 269 H328");
+  label(svg,252,251,["Clinical data"]);
+  edge(svg,"M660 327 V380 H225 V321 H190");
+  label(svg,445,404,["Treatment advice"]);
+  edge(svg,"M501 273 H576");
+  label(svg,539,353,["Assessment"]);
+  edge(svg,"M62 158 V196 H11 V484 H328");
+  label(svg,198,467,["Mission tasking"]);
+  edge(svg,"M237 83 H935 V440");
+  label(svg,779,67,["Pre-alert"]);
+  edge(svg,"M743 482 H824",null,0,0,"physical");
+  label(svg,851,391,["Patient and","medical record"],"physical");
+  for(const [x,y,w,h,lines,name] of nodes) card(svg,key,x,y,w,h,lines,name,x>288&&x<780);
+}
+
+function componentGroup(svg,x,y,w,h,rows,children){
+  const group=element(svg,"g",{role:"group","aria-label":rows.join(" · ")});
+  box(group,x,y,w,h,rows,{capella:"LAB",lab:rows.join(" "),accent:true,headingHeight:60});
+  const childWidth=(w-42)/2;
+  for(const [i,child] of children.entries()){
+    const childX=x+14+(i%2)*(childWidth+14);
+    const childY=y+61+Math.floor(i/2)*67;
+    card(group,"LAB",childX,childY,childWidth,61,child);
+  }
 }
 
 function lab(host){
   const key="LAB";
-  const svg=diagram(host,"Logical components and selected exchanges");
-  boundary(svg,30,213,940,343);
-  caption(svg,500,247,"LOGICAL SYSTEM BOUNDARY",{"text-anchor":"middle"});
+  const svg=diagram(host,"Logical components, their subcomponents and selected exchanges");
+  boundary(svg,30,151,940,471);
+  caption(svg,500,179,"LOGICAL SYSTEM BOUNDARY",{"text-anchor":"middle"});
   const nodes=[
-    [32,57,195,70,["Ship"],"Ship"],
-    [264,57,210,70,["MRCC"],"Marine rescue service MRCC"],
-    [692,57,257,70,["Rosaviation"],"Rosaviation"],
-    [54,279,387,85,["LC-01","Telemedicine centre"],"LC-01 Telemedicine centre"],
-    [557,279,387,85,["LC-02","Flight operations centre"],"LC-02 Flight operations centre"],
-    [54,450,387,85,["LC-03","Patient air transport"],"LC-03 Patient air transport"],
-    [557,450,387,85,["LC-04","Medical cargo air delivery"],"LC-04 Medical cargo air delivery"],
-    [761,587,183,65,["Hospital"],"Hospital"]
+    [32,30,195,64,["Ship"],"Ship"],
+    [264,30,210,64,["MRCC"],"Marine rescue service MRCC"],
+    [692,30,257,64,["Rosaviation"],"Rosaviation"],
+    [637,226,307,93,["LC-02","Flight operations centre"],"LC-02 Flight operations centre"],
+    [637,457,307,95,["LC-04","Medical cargo air delivery"],"LC-04 Medical cargo air delivery"],
+    [778,628,166,45,["Hospital"],"Hospital"]
   ];
-  edge(svg,"M104 127 V279");
-  label(svg,118,178,["Clinical data"],"info","start");
-  edge(svg,"M350 127 V231 H221 V279");
-  label(svg,367,178,["Medical coordination"],"info","start");
-  edge(svg,"M665 279 V154 H775 V127");
-  label(svg,704,143,["Flight plan"]);
-  edge(svg,"M866 127 V279");
-  label(svg,852,187,["Flight acceptance"],"info","end");
-  edge(svg,"M587 364 V403 H244 V450");
-  label(svg,423,389,["Flight tasking"]);
-  edge(svg,"M843 364 V450");
-  label(svg,829,424,["Delivery flight tasking"],"info","end");
-  edge(svg,"M377 535 V621 H761",null,0,0,"physical");
-  label(svg,564,602,["Transfer of the patient"],"physical");
+  edge(svg,"M104 94 V205");
+  label(svg,118,128,["Clinical data"],"info","start");
+  edge(svg,"M350 94 V172 H266 V205");
+  label(svg,367,128,["Medical coordination"],"info","start");
+  edge(svg,"M701 226 V116 H775 V94");
+  label(svg,735,111,["Flight plan"]);
+  edge(svg,"M866 94 V226");
+  label(svg,852,143,["Flight acceptance"],"info","end");
+  edge(svg,"M659 319 V378 H285 V404");
+  label(svg,452,369,["Flight tasking"]);
+  edge(svg,"M843 319 V457");
+  label(svg,829,419,["Delivery flight tasking"],"info","end");
+  edge(svg,"M480 605 V651 H778",null,0,0,"physical");
+  label(svg,627,642,["Transfer of the patient"],"physical");
   for(const [x,y,w,h,lines,name] of nodes) card(svg,key,x,y,w,h,lines,name,name.startsWith("LC-"));
+  componentGroup(svg,54,205,550,139,["LC-01","Telemedicine centre"],[
+    ["LC-01.1","Doctor on duty"],
+    ["LC-01.2","Case management service"],
+  ]);
+  componentGroup(svg,54,404,550,201,["LC-03","Patient air transport"],[
+    ["LC-03.1","Flight platform"],
+    ["LC-03.2","Patient transfer means"],
+    ["LC-03.3","In-flight medical module"],
+    ["LC-03.4","Medical escort team"],
+  ]);
 }
 export const mbseViews={ocb,oab,oaib,csa,mcb,sab,lab};

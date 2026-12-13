@@ -51,10 +51,10 @@ function box(svg,x,y,w,h,rows,options={}){
   }
   element(group,"rect",{x,y,width:w,height:h});
   const lineHeight=23;
-  const firstLine=y+(h-lineHeight*(rows.length-1))/2;
+  const firstLine=y+((options.headingHeight ?? h)-lineHeight*(rows.length-1))/2;
   rows.forEach((row,index)=>{
     const role=index===0 ? "graph-title" : "graph-copy";
-    const isIdentifier=/^(?:A\d+|(?:M|LC|SC|SN|SF|StR|SyR)-\d+|S\d+(?:(?:,\s*|–)S\d+)*)$/.test(row);
+    const isIdentifier=/^(?:A\d+|LC-\d+(?:\.\d+)?|(?:M|SC|SN|SF|StR|SyR)-\d+|S\d+(?:(?:,\s*|–)S\d+)*)$/.test(row);
     element(group,"text",{x:x+w/2,y:firstLine+index*lineHeight,class:role+(isIdentifier?" engineering-id":"")},row);
   });
 }
