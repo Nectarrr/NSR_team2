@@ -1,4 +1,5 @@
 import {stakeholderGroups} from "./registers.js";
+import {element} from "./graph.js";
 
 const slide = document.querySelector(".requirements-slide");
 const canvas = slide.querySelector(".requirements-canvas");
@@ -143,6 +144,36 @@ function append(parent, tag, value, className) {
   return element;
 }
 
+function addQuantities(parent,text) {
+  const quantities = /(?<![\w-])(?:[+−]\d+(?:\.\d+)?\s*°C(?:\s+to\s+[+−]\d+\s*°C)?|\d+(?:[.,]\d+)?\s*(?:%|km\b|minutes?\b|hours?\b|months?\b)|\d+(?= defined system requirements)|24\/7|one(?= lying patient| medical staff member))/gi;
+  let end = 0;
+  for (const match of text.matchAll(quantities)) {
+    parent.append(text.slice(end,match.index));
+    append(parent,"span",match[0],"req-quantity");
+    end = match.index+match[0].length;
+  }
+  parent.append(text.slice(end));
+}
+
+function stakeholderLinks() {
+  const svg = element(canvas,"svg",{class:"requirements-relations",viewBox:"0 0 1700 728",role:"img",
+    "aria-label":"Medical alerts from crews to MRCC. Authorities brief MRCC on weather and ice. MRCC exchanges case data and clinical advice with medical providers and coordinates tasking and availability with rescue operators."});
+  const defs = element(svg,"defs",{});
+  const tip = element(defs,"marker",{id:"stakeholder-tip",viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:10,markerHeight:10,orient:"auto-start-reverse"});
+  element(tip,"path",{d:"M0 0 L10 5 L0 10 Z"});
+  // Selected relationships from the ConOps medical alert, weather, clinical and tasking exchanges.
+  for (const [d,x,y,label,twoWay] of [
+    ["M495 154 H635",565,88,"Weather and ice"],
+    ["M1065 154 H1140",1103,88,"Case data and advice",true],
+    ["M480 449 H558 V180 H635",526,328,"Medical alert"],
+    ["M1045 205 V246 H1230 V397",1230,329,"Tasking and availability",true],
+  ]) {
+    element(svg,"path",{d,"marker-end":"url(#stakeholder-tip)",...(twoWay?{"marker-start":"url(#stakeholder-tip)"}:{})});
+    element(svg,"text",{x,y,"text-anchor":"middle"},label);
+  }
+  element(svg,"path",{d:"M850 205 V277",class:"stakeholder-context"});
+}
+
 function node(key, title, {label, copy, kind = "", description, count, emphasis} = {}) {
   const element = append(canvas, "div", "", "requirements-node");
   element.dataset.node = key;
@@ -150,7 +181,8 @@ function node(key, title, {label, copy, kind = "", description, count, emphasis}
   element.setAttribute("aria-hidden", "true");
   if (description) element.title = description;
   if (label) append(element, "span", label, "req-id");
-  const heading = append(element, "span", title, "req-title");
+  const heading = append(element, "span", "", "req-title");
+  addQuantities(heading,title);
   if (count !== undefined) append(heading, "strong", String(count));
   if (emphasis?.length) {
     const values = append(heading, "span", "", "req-values");
@@ -159,7 +191,7 @@ function node(key, title, {label, copy, kind = "", description, count, emphasis}
       append(values, "strong", value, "req-quantity");
     }
   }
-  if (copy) append(element, "span", copy, "req-copy");
+  if (copy) addQuantities(append(element, "span", "", "req-copy"),copy);
   nodes.set(key, element);
 }
 
@@ -203,10 +235,11 @@ function setup(data) {
   const compliance = index(data.compliance);
   const flows = Array.from({length:7},layout);
   const [operating,landscape,needFlow,derive,regulate,spec,verify] = flows;
+  stakeholderLinks();
 
   const groupOrder = [0,1,3,2,4];
   const sceneAnchors = [[535,581],[1135,308],[715,305],[300,316],[492,100]];
-  const groupLayouts = [[125,397],[1140,115],[635,101],[1140,397],[125,115]];
+  const groupLayouts = [[50,397],[1140,101],[635,101],[1140,397],[65,101]];
   node("soi","NSR Ambulance System",{copy:"System of Interest",kind:"centre"});
   landscape.place("soi",603,277,494,132);
 

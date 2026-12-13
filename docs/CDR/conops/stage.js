@@ -414,7 +414,7 @@ export function createStageRenderer(root) {
         arrow(project(from),project(to),progress,{color:ink,dash:[],bend:0});
       }
       for (const flow of current.beat.flows || []) {
-        const progress = current.beat.holdFlows || reduced ? 1 : Math.min(1,current.progress*1.45);
+        const progress = current.beat.holdFlows || reduced ? 1 : Math.min(1,current.progress*2.15);
         connection(nodes,sizes,flow.from,flow.to,progress,{color:flow.kind==="info" ? blue : red,
           weight:2.1,moving:true});
       }

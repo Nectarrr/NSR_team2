@@ -8,9 +8,6 @@ function label(svg,x,y,lines,kind="info",anchor="middle"){
   const text=element(svg,"text",{x,y,class:"graph-edge-label",fill:color,"text-anchor":anchor});
   lines.forEach((line,i)=>element(text,"tspan",{x,dy:i?21:0},line));
 }
-function note(svg,text){
-  caption(svg,30,640,text);
-}
 function boundary(svg,x,y,width,height){
   element(svg,"rect",{x,y,width,height,class:"graph-boundary"});
 }
@@ -36,7 +33,6 @@ function ocb(host){
   caption(svg,105,467,"ADDITIONAL OPERATIONAL CAPABILITIES");
   card(svg,key,105,497,370,78,["Maintain response","readiness"],"Maintain response readiness");
   card(svg,key,525,497,370,78,["Govern and fund","the response"],"Govern and fund the response");
-  note(svg,"Select a capability to see the participating entities.");
 }
 
 function oab(host){
@@ -62,7 +58,6 @@ function oab(host){
   edge(svg,"M620 499 H732",null,0,0,"physical");
   label(svg,676,404,["Patient and","medical record"],"physical");
   for(const [x,y,lines,name] of nodes) card(svg,key,x,y,x===28&&y===lower?254:240,101,lines,name,x===380&&y===top);
-  note(svg,"Selected responsibilities and exchanges from the icebreaker response.");
 }
 
 function oaib(host){
@@ -94,7 +89,6 @@ function oaib(host){
     }
     card(svg,key,x,465,202,91,lines,name);
   }
-  note(svg,"Arrows identify the exchanged information or patient handover.");
 }
 
 function csa(host){
@@ -113,7 +107,6 @@ function csa(host){
     [758,427,["Roshydromet"],"Roshydromet"]
   ];
   for(const [x,y,lines,name] of partners) card(svg,key,x,y,248-(x===758?28:0),85,lines,name);
-  note(svg,"CSA identifies who is inside and outside the system of interest.");
 }
 
 function mcb(host){
@@ -133,7 +126,6 @@ function mcb(host){
     label(svg,centre,306,["Exploits"]);
   }
   for(const [x,lines,name] of capabilities) card(svg,key,x,354,217,115,lines,name);
-  note(svg,"Mission-to-capability links show which response each mission uses.");
 }
 
 function sab(host){
@@ -160,7 +152,6 @@ function sab(host){
   edge(svg,"M734 486 H826",null,0,0,"physical");
   label(svg,857,391,["Patient and","medical record"],"physical");
   for(const [x,y,w,h,lines,name] of nodes) card(svg,key,x,y,w,h,lines,name,x>264&&x<769);
-  note(svg,"Selected functional exchanges. Open SAB for the complete structure.");
 }
 
 function lab(host){

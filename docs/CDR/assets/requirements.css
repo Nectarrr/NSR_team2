@@ -41,6 +41,16 @@
 }
 .requirements-slide[data-step="1"] .requirements-scene[data-ready="true"] { opacity: 1; visibility: visible; }
 .requirements-scene canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
+.requirements-relations { display: none; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.requirements-slide[data-step="2"] .requirements-relations { display: block; animation: stakeholder-show .35s ease .18s both; }
+@keyframes stakeholder-show { from { opacity: 0; } to { opacity: 1; } }
+.requirements-relations > path { stroke: var(--blue); stroke-width: 2; stroke-linejoin: round; fill: none; }
+.requirements-relations marker path { fill: var(--blue); }
+.requirements-relations > .stakeholder-context { stroke: var(--muted); stroke-dasharray: 4 5; }
+.requirements-relations text {
+  fill: var(--blue); font: 600 21px var(--sans);
+  paint-order: stroke; stroke: var(--paper); stroke-width: 7px; stroke-linejoin: round;
+}
 .requirements-node {
   position: absolute;
   z-index: 2;
@@ -146,7 +156,8 @@
 .requirements-node[data-kind="category"] strong { font: 600 35px/1 var(--mono); color: var(--blue); }
 .requirements-node[data-kind="system"] { font-size: 22px; }
 .requirements-node[data-kind="system"] strong { color: var(--blue); font-weight: 700; }
-.requirements-node .req-quantity { white-space: nowrap; }
+.requirements-node .req-quantity { white-space: nowrap; color: var(--blue); font-weight: 700; }
+.cdr-slide[data-chapter="verification"] .engineering-id { color: var(--blue); }
 .requirements-node[data-kind="method"] {
   color: var(--blue);
   font-size: 29px;
@@ -179,6 +190,7 @@
 .requirements-slide:has(.requirements-canvas[aria-busy="true"]) .requirements-register { visibility: hidden; }
 .register-tools select { margin-left: .8em; padding: 6px; border: 1px solid var(--line); font: inherit; }
 @media (prefers-reduced-motion: reduce) {
+  .requirements-slide[data-step="2"] .requirements-relations { animation: none; }
   .requirements-slide .requirements-node { transition: none; }
   .requirements-scene { transition: none; }
   .requirements-node[data-unfold][data-visible="true"] { animation: none; }

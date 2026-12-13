@@ -113,8 +113,25 @@
 }
 .intro-world :is(.map-gateways,.map-medical text) { font-size: 21px; }
 .intro-world .map-gateways { fill: var(--muted); }
-.intro-world .map-unit { font-size: 25px; }
-.intro-world .map-value { font: 600 64px var(--intro-mono); letter-spacing: -.048em; }
+.intro-metric {
+  position: absolute;
+  top: calc(var(--intro-top) + 77px);
+  left: var(--intro-inset);
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  color: var(--ink);
+  text-shadow: 0 0 6px var(--paper), 0 0 3px var(--paper), 0 0 2px var(--paper);
+  font: 600 25px/1.1 var(--intro-sans);
+  transition: opacity .32s var(--intro-ease);
+  pointer-events: none;
+}
+.intro-metric strong { font: 600 64px/1 var(--intro-mono); letter-spacing: -.048em; }
+.intro-traffic { left: auto; right: var(--intro-inset); text-align: right; }
+.intro-distance { top: auto; bottom: calc(var(--intro-bottom) + 26px); }
+.intro-distance strong { color: var(--intro-red); }
+.overview-slide[data-step="4"] .intro-metric:not(.intro-distance) { opacity: .14; }
+.overview-slide[data-step="5"] .intro-metric { opacity: .52; }
 .intro-world .nsr-line {
   fill: none;
   stroke: var(--blue);
@@ -173,18 +190,18 @@
   stroke-dasharray: 10 7;
 }
 .map-example circle, .map-incident circle { fill: var(--paper); stroke: var(--intro-red); stroke-width: 3.5; }
-.map-example .map-value, .map-incident text { fill: var(--intro-red); }
+.map-incident text { fill: var(--intro-red); }
 .map-vessel { fill: none; stroke: var(--intro-red); stroke-width: 2; stroke-linejoin: round; }
 .map-incident-leader { fill: none; stroke: var(--intro-red); stroke-width: 2; }
 .map-incident :is(text,.map-incident-leader) { transition: opacity .24s var(--intro-ease); }
 [data-intro-view="objective"] .map-incident { opacity: 0; transition-delay: .34s; }
 [data-intro-view="objective"] .map-incident :is(text,.map-incident-leader) { opacity: 0; }
-.intro-world :is(.map-other,.map-gateway,.map-geography,.map-metric) {
+.intro-world :is(.map-other,.map-gateway,.map-geography) {
   transition: opacity .32s var(--intro-ease);
 }
-.intro-world[data-step="4"] :is(.map-other,.map-gateway,.map-geography,.map-metric) { opacity: .1; }
+.intro-world[data-step="4"] :is(.map-other,.map-gateway,.map-geography) { opacity: .1; }
 [data-intro-view="map"] .intro-world[data-step="4"] .nsr-line { opacity: .27; }
-.intro-world[data-step="5"] :is(.map-port,.map-metric) { opacity: .52; }
+.intro-world[data-step="5"] .map-port { opacity: .52; }
 .intro-world [data-map-from], .cdr-intro [data-from] {
   transition: opacity .38s var(--intro-ease), visibility .38s;
 }
@@ -510,16 +527,20 @@
   .cover-credit { font-size: 15px; }
   .cover-credit strong { font-size: 27px; }
   .intro-sources { font-size: 14px; }
+  .intro-metric { top: calc(var(--intro-top) + 43px); font-size: 14px; }
+  .intro-metric strong { font-size: 30px; }
+  .intro-distance { top: auto; bottom: calc(var(--intro-bottom) + 47px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .cdr-slide:is(.cdr-cover,.cdr-intro),
   .cdr-intro [data-from],
+  .intro-metric,
   .objective-slide :is(.objective-origin,.objective-domain),
   .objective-slide[data-step="1"] .objective-vessel-art svg,
   .objective-options[data-visible] .objective-option:nth-child(n),
   .dispersed-flows[data-visible="true"],
   .integrated-flows[data-visible="true"] .objective-exchange-pulse,
-  .intro-world :is(.map-camera,.map-index,.map-base,.nsr-line,.cover-symbols,.map-other,.map-gateway,.map-geography,.map-metric,.map-incident *,[data-map-from]) {
+  .intro-world :is(.map-camera,.map-index,.map-base,.nsr-line,.cover-symbols,.map-other,.map-gateway,.map-geography,.map-incident *,[data-map-from]) {
     transition: none;
     animation: none;
   }

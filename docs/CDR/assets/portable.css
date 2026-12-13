@@ -39,7 +39,7 @@
   .pilot-slide .filled { min-width: auto; }
   .pilot-header > div, .pilot-footer > div { gap: 3px; }
   .pilot-main { display: flex; flex-direction: column; min-height: 0; overflow: auto; }
-  .operational-scene { order: -1; flex: 0 0 auto; width: 100%; height: auto; aspect-ratio: 1325/899; }
+  .operational-scene { order: -1; flex: 0 0 auto; width: 100%; height: auto; aspect-ratio: 1000/680; }
   .operational-scene canvas { position: absolute; inset: 0; }
   .coastal-headings { font-size: 8px; inset: 9px 3% auto; }
   .world-label, .service-label, .patient-tag { font-size: 8px; padding: 2px 3px; }

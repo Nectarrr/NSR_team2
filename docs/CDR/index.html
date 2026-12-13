@@ -69,14 +69,6 @@
         <circle cx="1813.5" cy="374.3" r="7"/><path d="M1813.5 374.3 L1830 421 H1801"/>
         <text class="map-strait" x="1791" y="428" text-anchor="end">Bering Strait</text>
       </g>
-      <g class="map-metric map-length" transform="translate(78 226)">
-        <text class="map-value">≈5,600 km</text>
-        <text class="map-unit" y="36">Northern Sea Route</text>
-      </g>
-      <g class="map-metric map-traffic" transform="translate(1744 216)" data-map-from="2">
-        <text class="map-value" text-anchor="end">175</text>
-        <text class="map-unit" y="37" text-anchor="end">transit voyages · 2026</text>
-      </g>
       <g class="map-ports" data-map-from="2">
           <g class="map-port map-gateway">
             <path d="M223.3 393.7 L94 373"/><circle cx="223.3" cy="393.7" r="6"/>
@@ -151,8 +143,6 @@
       <g class="map-example" data-map-from="4" data-map-to="4">
         <path class="map-distance" d="M553.8 727.7 L396.4 812.6"/>
         <circle cx="553.8" cy="727.7" r="9"/><circle cx="396.4" cy="812.6" r="9"/>
-        <text class="map-value" x="120" y="918">≈560 km</text>
-        <text class="map-unit" x="122" y="954">Direct distance · SBT–SLY</text>
         <use href="#carto-hospital" x="419" y="801"/><text class="map-city" x="437" y="809">Salekhard</text>
       </g>
     </g>
@@ -173,6 +163,9 @@
 <section class="slide cdr-slide cdr-intro overview-slide" data-chapter="project-overview" data-title="Project Overview" data-step="1">
   <div class="intro-layout">
     <h1>Project Overview</h1>
+    <p class="intro-metric intro-length"><strong>≈5,600 km</strong><span>Northern Sea Route</span></p>
+    <p class="intro-metric intro-traffic" data-from="2"><strong>175</strong><span>transit voyages · 2026</span></p>
+    <p class="intro-metric intro-distance" data-from="4" data-to="4"><strong>≈560 km</strong><span>Direct distance · SBT–SLY</span></p>
     <button type="button" class="intro-sources" data-intro-sources>Data sources &amp; assumptions</button>
   </div>
   <div class="notes">Allow about 45 seconds. [1] The solid line shows the roughly 5,600-kilometre reference route from Kara Gate to the Bering Strait. The dashed line continues west through the Barents Sea. Murmansk and Arkhangelsk are western gateways. [2] CHNL identified 175 full transits in 2026. Other traffic includes voyages to and from ports along the route. [3] From a medical post at Sabetta to regional and district hospitals, facilities offer different levels of care. [4] Sabetta and Salekhard's airports are about 560 kilometres apart directly. Reaching shore can still leave the patient far from suitable care. [5] Imagine an emergency on a vessel at the marked position. The next slide follows that patient.</div>
@@ -308,95 +301,75 @@
   </div>
 </section>
 <section class="slide cdr-slide mbse-slide" data-chapter="ocb" data-title="[OCB] Operational Capabilities">
-  <div class="chapter split">
-    <article class="chapter-copy">
-      <p class="mbse-level">OPERATIONAL ANALYSIS / OCB</p>
-      <h1>Operational Capabilities</h1>
-      <p class="lead">What the operation must be able to do.</p>
-      <dl><div><dt>Core capabilities</dt><dd>Coordinate the response, provide remote advice, deliver medical aid and evacuate when needed.</dd></div><div><dt>Supporting capabilities</dt><dd>The model also records readiness, governance and funding.</dd></div></dl>
-      <div class="actions"><button type="button" class="action" data-capella="OCB">Inspect original [OCB]</button></div>
-    </article>
-    <div class="diagram-host" data-diagram="ocb"></div>
+  <div class="idef-layout mbse-layout">
+    <header class="idef-heading"><h1>Operational Capabilities · OCB</h1></header>
+    <div class="mbse-figure"><div class="diagram-host" data-diagram="ocb"></div></div>
+    <div class="idef-tools">
+      <button type="button" class="action" data-capella="OCB">Inspect Original</button>
+    </div>
   </div>
-  <div class="notes">Explain the capability scope before assigning roles. The parent capability includes the four response capabilities shown.</div>
+  <div class="notes">What the operation must be able to do. Core capabilities. Coordinate the response, provide remote advice, deliver medical aid and evacuate when needed. Supporting capabilities. The model also records readiness, governance and funding. Explain the capability scope before assigning roles. The parent capability includes the four response capabilities shown.</div>
 </section>
 <section class="slide cdr-slide mbse-slide" data-chapter="oab" data-title="[OAB] Medical Emergency on the NSR">
-  <div class="chapter split">
-    <article class="chapter-copy">
-      <p class="mbse-level">OPERATIONAL ANALYSIS / OAB</p>
-      <h1>Medical Emergency on the NSR</h1>
-      <p class="lead">Who acts during the medical response.</p>
-      <dl><div><dt>Opening exchange</dt><dd>Ship alerts MRCC. MRCC refers case data to the TMAS doctor.</dd></div><div><dt>Icebreaker route</dt><dd>MRCC requests a rendezvous. The icebreaker provides care before aviation hands the patient over to Hospital.</dd></div></dl>
-      <div class="actions"><button type="button" class="action" data-capella="OAB">Inspect original [OAB]</button><button type="button" class="action" data-toggle-oab aria-pressed="false">Spatial view</button></div>
-    </article>
-    <div class="mbse-oab-view"><div class="diagram-host" data-diagram="oab"></div><div class="spatial-host" data-spatial="oa" hidden><div class="spatial-window"><p class="spatial-status" role="status">Loading the V7 model…</p></div><div class="spatial-tools"><button type="button" data-pose="map">Physical scene</button><button type="button" data-pose="actors">Actor view</button><button type="button" data-pose="toggle">Pause motion</button></div></div></div>
+  <div class="idef-layout mbse-layout">
+    <header class="idef-heading"><h1>Medical Emergency on the NSR · OAB</h1></header>
+    <div class="mbse-figure"><div class="mbse-oab-view"><div class="diagram-host" data-diagram="oab"></div><div class="spatial-host" data-spatial="oa" hidden><div class="spatial-window"><p class="spatial-status" role="status">Loading the V7 model…</p></div><div class="spatial-tools"><button type="button" data-pose="map">Physical scene</button><button type="button" data-pose="actors">Actor view</button><button type="button" data-pose="toggle">Pause motion</button></div></div></div></div>
+    <div class="idef-tools">
+      <button type="button" class="action" data-capella="OAB">Inspect Original</button>
+      <button type="button" class="action" data-toggle-oab aria-pressed="false">Spatial view</button>
+    </div>
   </div>
-  <div class="notes">Use the selected icebreaker response to show the distribution of activities among participants. The original OAB also shows direct evacuation and supplies.</div>
+  <div class="notes">Who acts during the medical response. Opening exchange. Ship alerts MRCC. MRCC refers case data to the TMAS doctor. Icebreaker route. MRCC requests a rendezvous. The icebreaker provides care before aviation hands the patient over to Hospital. Use the selected icebreaker response to show the distribution of activities among participants. The original OAB also shows direct evacuation and supplies.</div>
 </section>
 <section class="slide cdr-slide mbse-slide" data-chapter="oaib" data-title="[OAIB] Operational Activity Interactions">
-  <div class="chapter split">
-    <article class="chapter-copy">
-      <p class="mbse-level">OPERATIONAL ANALYSIS / OAIB</p>
-      <h1>Operational Activity Interactions</h1>
-      <p class="lead">What passes between activities.</p>
-      <dl><div><dt>Assessment</dt><dd>Clinical data supports remote medical advice. The assessment informs treatment and destination advice.</dd></div><div><dt>Continuity of care</dt><dd>The stabilized patient moves from the icebreaker to aviation, then to Hospital with the medical record.</dd></div></dl>
-      <div class="actions"><button type="button" class="action" data-capella="OAIB">Inspect original [OAIB]</button></div>
-    </article>
-    <div class="diagram-host" data-diagram="oaib"></div>
+  <div class="idef-layout mbse-layout">
+    <header class="idef-heading"><h1>Operational Activity Interactions · OAIB</h1></header>
+    <div class="mbse-figure"><div class="diagram-host" data-diagram="oaib"></div></div>
+    <div class="idef-tools">
+      <button type="button" class="action" data-capella="OAIB">Inspect Original</button>
+    </div>
   </div>
-  <div class="notes">Highlight the distinction between information exchanges and physical transfers. The full model contains the rest of the interaction network.</div>
+  <div class="notes">What passes between activities. Assessment. Clinical data supports remote medical advice. The assessment informs treatment and destination advice. Continuity of care. The stabilized patient moves from the icebreaker to aviation, then to Hospital with the medical record. Highlight the distinction between information exchanges and physical transfers. The full model contains the rest of the interaction network.</div>
 </section>
 <section class="slide cdr-slide mbse-slide" data-chapter="csa" data-title="[CSA] System Context and Boundary">
-  <div class="chapter split">
-    <article class="chapter-copy">
-      <p class="mbse-level">SYSTEM ANALYSIS / CSA</p>
-      <h1>System Context and Boundary</h1>
-      <p class="lead">Where the Ambulance System’s responsibilities begin and end.</p>
-      <dl><div><dt>Inside</dt><dd>Remote medical advice, evacuation flight planning and transport, and air delivery of supplies.</dd></div><div><dt>Outside</dt><dd>Ship, MRCC, the nuclear icebreaker, Rosaviation, Roshydromet and Hospital.</dd></div></dl>
-      <div class="actions"><button type="button" class="action" data-capella="CSA">Inspect original [CSA]</button></div>
-    </article>
-    <div class="diagram-host" data-diagram="csa"></div>
+  <div class="idef-layout mbse-layout">
+    <header class="idef-heading"><h1>System Context and Boundary · CSA</h1></header>
+    <div class="mbse-figure"><div class="diagram-host" data-diagram="csa"></div></div>
+    <div class="idef-tools">
+      <button type="button" class="action" data-capella="CSA">Inspect Original</button>
+    </div>
   </div>
-  <div class="notes">Use the boundary to distinguish system functions from roles that interact with the system.</div>
+  <div class="notes">Where the Ambulance System’s responsibilities begin and end. Inside. Remote medical advice, evacuation flight planning and transport, and air delivery of supplies. Outside. Ship, MRCC, the nuclear icebreaker, Rosaviation, Roshydromet and Hospital. Use the boundary to distinguish system functions from roles that interact with the system.</div>
 </section>
 <section class="slide cdr-slide mbse-slide" data-chapter="mcb" data-title="[MCB] Missions and System Capabilities">
-  <div class="chapter split">
-    <article class="chapter-copy">
-      <p class="mbse-level">SYSTEM ANALYSIS / MCB</p>
-      <h1>Missions and System Capabilities</h1>
-      <p class="lead">Two missions organize four system capabilities.</p>
-      <dl><div><dt>M-1 · Bring care to the patient</dt><dd>Remote advice and medical supplies support people aboard the ship.</dd></div><div><dt>M-2 · Bring the patient to care</dt><dd>The model includes direct and icebreaker-assisted evacuation.</dd></div></dl>
-      <div class="actions"><button type="button" class="action" data-capella="MCB">Inspect original [MCB]</button></div>
-    </article>
-    <div class="diagram-host" data-diagram="mcb"></div>
+  <div class="idef-layout mbse-layout">
+    <header class="idef-heading"><h1>Missions and System Capabilities · MCB</h1></header>
+    <div class="mbse-figure"><div class="diagram-host" data-diagram="mcb"></div></div>
+    <div class="idef-tools">
+      <button type="button" class="action" data-capella="MCB">Inspect Original</button>
+    </div>
   </div>
-  <div class="notes">Explain the mission-to-capability relationships. ES-1, ES-2, and ES-3 are available from the ConOps evidence inspector.</div>
+  <div class="notes">Two missions organize four system capabilities. M-1 · Bring care to the patient. Remote advice and medical supplies support people aboard the ship. M-2 · Bring the patient to care. The model includes direct and icebreaker-assisted evacuation. Explain the mission-to-capability relationships. ES-1, ES-2, and ES-3 are available from the ConOps evidence inspector.</div>
 </section>
 <section class="slide cdr-slide mbse-slide" data-chapter="sab" data-title="[SAB] System Architecture">
-  <div class="chapter split">
-    <article class="chapter-copy">
-      <p class="mbse-level">SYSTEM ANALYSIS / SAB</p>
-      <h1>System Architecture</h1>
-      <p class="lead">How selected functions exchange information and hand over the patient.</p>
-      <dl><div><dt>Coordination</dt><dd>MRCC forwards case data, tasks flight planning and pre-alerts Hospital in the final ES-3.</dd></div><div><dt>Handover</dt><dd>Transport with medical escort sends the patient and medical record to the receiving Hospital.</dd></div></dl>
-      <div class="actions"><button type="button" class="action" data-capella="SAB">Inspect original [SAB]</button></div>
-    </article>
-    <div class="diagram-host" data-diagram="sab"></div>
+  <div class="idef-layout mbse-layout">
+    <header class="idef-heading"><h1>System Architecture · SAB</h1></header>
+    <div class="mbse-figure"><div class="diagram-host" data-diagram="sab"></div></div>
+    <div class="idef-tools">
+      <button type="button" class="action" data-capella="SAB">Inspect Original</button>
+    </div>
   </div>
-  <div class="notes">Point to the distinction between the outer actor boxes and the internal system functions. This view selects exchanges relevant to the icebreaker example.</div>
+  <div class="notes">How selected functions exchange information and hand over the patient. Coordination. MRCC forwards case data, tasks flight planning and pre-alerts Hospital in the final ES-3. Handover. Transport with medical escort sends the patient and medical record to the receiving Hospital. Point to the distinction between the outer actor boxes and the internal system functions. This view selects exchanges relevant to the icebreaker example.</div>
 </section>
 <section class="slide cdr-slide mbse-slide" data-chapter="lab" data-title="[LAB] Logical Architecture">
-  <div class="chapter split">
-    <article class="chapter-copy">
-      <p class="mbse-level">LOGICAL ARCHITECTURE / LAB</p>
-      <h1>Logical Architecture</h1>
-      <p class="lead">Which logical components implement the system’s responsibilities.</p>
-      <dl><div><dt>Medical and flight coordination</dt><dd>LC-01 provides telemedicine. LC-02 plans and tasks flights.</dd></div><div><dt>Operational delivery</dt><dd>LC-03 carries the patient. LC-04 delivers medical cargo by air.</dd></div></dl>
-      <div class="actions"><button type="button" class="action" data-capella="LAB">Inspect original [LAB]</button></div>
-    </article>
-    <div class="diagram-host" data-diagram="lab"></div>
+  <div class="idef-layout mbse-layout">
+    <header class="idef-heading"><h1>Logical Architecture · LAB</h1></header>
+    <div class="mbse-figure"><div class="diagram-host" data-diagram="lab"></div></div>
+    <div class="idef-tools">
+      <button type="button" class="action" data-capella="LAB">Inspect Original</button>
+    </div>
   </div>
-  <div class="notes">Open the original LAB for component allocations, interface endpoints, and distinctions between direct and subcomponent allocations.</div>
+  <div class="notes">Which logical components implement the system’s responsibilities. Medical and flight coordination. LC-01 provides telemedicine. LC-02 plans and tasks flights. Operational delivery. LC-03 carries the patient. LC-04 delivers medical cargo by air. Open the original LAB for component allocations, interface endpoints, and distinctions between direct and subcomponent allocations.</div>
 </section>
 <section class="slide cdr-slide" data-chapter="interfaces" data-title="Interface management"><div class="chapter split"><article class="chapter-copy"><h1>Interface management</h1><p class="lead">Specify each exchange at the point where responsibility crosses an interface.</p><dl><div><dt>Flight clearance</dt><dd>Medical aviation submits the flight plan. Rosaviation returns flight acceptance. Aviation reports ETA separately to MRCC.</dd></div><div><dt>Clinical handover</dt><dd>Medical aviation hands the patient and medical record to the receiving hospital.</dd></div><div><dt>Interface definition</dt><dd>Review endpoints, exchanged items and who owns format, timing, acknowledgement and change control.</dd></div></dl><div class="actions"><button type="button" class="action" data-lab="Flight acceptance">Inspect flight acceptance</button><button type="button" class="action" data-register="interfaces">ES-3 exchange register</button><button type="button" class="action" data-register="dsm">Design Structure Matrix</button></div></article><div class="diagram-host" data-diagram="interfaces"></div></div><div class="notes">Open the ES-3 register to inspect all 25 native exchanges and their directions. The exchange directions follow the model. The reviewed artifacts do not establish an approved ICD.</div></section>
 <section class="slide cdr-slide" data-chapter="risk" data-title="Risk and safety"><div class="chapter split"><article class="chapter-copy"><h1>Risk and safety</h1><p class="lead">The mission depends on report quality, viable transport and continuity of care through each transfer.</p><dl><div><dt><span class="engineering-id">R1</span> · Emergency report issues</dt><dd>PDR control: MRCC and shipmaster confirm receipt and exchange case details.</dd></div><div><dt><span class="engineering-id">R4</span> · Transport unavailable</dt><dd>The PDR ranks this as a high-priority risk. The prototype can exercise resource unavailability.</dd></div><div><dt>Clinical information</dt><dd>Apply the workbook’s data-protection requirement to case data, clinical data, treatment plans and handover records.</dd></div></dl><div class="actions"><button type="button" class="action" data-register="risk">Risk register</button><button type="button" class="action" data-register="actions">CDR evidence and open actions</button></div></article><div class="diagram-host" data-diagram="risk"></div></div><div class="notes">Distinguish PDR risk rankings from current residual risk. Invite review of owners, mitigations and verification evidence before claiming closure.</div></section>

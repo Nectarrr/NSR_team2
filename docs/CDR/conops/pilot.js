@@ -160,6 +160,7 @@ function render() {
   chooser.hidden = isOverview || Boolean(overlay) || (index !== 3 && !explore);
   for (const option of chooser.querySelectorAll("button")) option.setAttribute("aria-pressed", String(option.dataset.path === path));
   for (const button of cues.children) {
+    button.dataset.complete = String(Number(button.dataset.stageJump) < index);
     button.setAttribute("aria-current", Number(button.dataset.stageJump) === index ? "step" : "false");
     button.disabled = Boolean(overlay) && Number(button.dataset.stageJump) >= index;
   }

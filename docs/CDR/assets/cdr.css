@@ -28,6 +28,19 @@ button, select { font: inherit; }
 #fullscreen { display: flex; align-items: center; gap: .25em; flex: none; }
 #slide-number { font-family: var(--mono,monospace); color: var(--muted); white-space: nowrap; }
 .cdr-nav button:disabled { opacity: .45; }
+@media (hover: hover) {
+  :fullscreen :is(.cdr-top-actions,.cdr-nav button) { opacity: 0; transition: opacity .16s ease; }
+  :fullscreen .cdr-top-actions:hover,
+  :fullscreen .cdr-top-actions:has(:focus-visible,select:open),
+  :fullscreen .cdr-nav button:is(:hover,:focus-visible) { opacity: 1; }
+}
+:fullscreen .deck:is([data-intro-view="cover"],[data-intro-view="map"],[data-intro-view="objective"]) { overflow: visible; }
+:fullscreen .deck > .intro-world {
+  inset: 50% auto auto 50%;
+  width: calc(100vw / var(--deck-scale,1));
+  height: calc(100dvh / var(--deck-scale,1));
+  transform: translate(-50%,-50%);
+}
 button:not(:disabled) { cursor: pointer; }
 .action { display: inline-block; font: 21px var(--face); color: var(--blue); text-decoration: none; }
 .action:hover, .cdr-nav button:hover { border-color: var(--blue); }
@@ -91,7 +104,7 @@ html[data-preview] .cdr-overlay { display: none; }
 .graph-edge-label { font:17px var(--face); }
 .graph-route, .graph-association { stroke-width:2.4; stroke-linejoin:round; }
 .graph-association { stroke-dasharray:.02 .012; opacity:.75; }
-.is-active .graph-route { animation:draw-exchange .62s cubic-bezier(.27,.75,.3,1) both; }
+.is-active .graph-route { animation:draw-exchange .42s cubic-bezier(.27,.75,.3,1) both; }
 @keyframes draw-exchange { from {stroke-dasharray:0 1;opacity:0} to {stroke-dasharray:1 0;opacity:1} }
 .spatial-window { position:relative; overflow:hidden; }
 .spatial-status { position:absolute; inset:auto 24px 24px; color:var(--muted); }
@@ -148,3 +161,8 @@ html[data-preview] .cdr-overlay { display: none; }
 .mbse-slide .graph-association { stroke-dasharray:none; }
 .mbse-slide .graph-edge-label { font:18px var(--face); }
 .mbse-slide [hidden] { display:none !important; }
+.mbse-layout .mbse-figure { min-height: 0; }
+.mbse-layout :is(.diagram-host,.mbse-oab-view,.engineering-graph) { height: 100%; }
+.mbse-layout .engineering-graph { border: 0; }
+.mbse-layout .spatial-host { display: grid; height: 100%; grid-template-rows: minmax(0,1fr) auto; }
+.mbse-layout .spatial-window { aspect-ratio: auto; }
