@@ -1,0 +1,211 @@
+{
+  "simulationOnly": true,
+  "groups": [
+    {
+      "id": "MEDICAL",
+      "label": "Medical Facility",
+      "decisionTypes": [
+        "PATIENT_ACCEPTANCE",
+        "MEDICAL_HANDOVER"
+      ],
+      "feedTypes": [],
+      "visibility": "APPLICABLE_ONLY"
+    },
+    {
+      "id": "TRANSPORT",
+      "label": "Transport Operator",
+      "decisionTypes": [
+        "TRANSPORT_ACCEPTANCE",
+        "EXTRACTION_FEASIBILITY",
+        "LANDING_SITE",
+        "REFUELING",
+        "GROUND_AMBULANCE",
+        "PATIENT_TRANSFER"
+      ],
+      "feedTypes": [],
+      "visibility": "APPLICABLE_ONLY"
+    },
+    {
+      "id": "VESSEL",
+      "label": "Vessel Master",
+      "decisionTypes": [
+        "VESSEL_COORDINATION"
+      ],
+      "feedTypes": [],
+      "visibility": "APPLICABLE_ONLY"
+    },
+    {
+      "id": "AVIATION",
+      "label": "Aviation Coordination / ATS",
+      "decisionTypes": [
+        "AVIATION_COORDINATION"
+      ],
+      "feedTypes": [],
+      "visibility": "APPLICABLE_ONLY"
+    },
+    {
+      "id": "MARITIME",
+      "label": "Maritime Coordination",
+      "decisionTypes": [
+        "MARITIME_COORDINATION",
+        "ICEBREAKER_ASSISTANCE"
+      ],
+      "feedTypes": [],
+      "visibility": "APPLICABLE_ONLY"
+    },
+    {
+      "id": "HYDROMET",
+      "label": "Hydrometeorological Service",
+      "decisionTypes": [],
+      "feedTypes": [
+        "WEATHER",
+        "ICE"
+      ],
+      "visibility": "APPLICABLE_ONLY"
+    }
+  ],
+  "requestRules": [
+    {
+      "checkId": "PATIENT_ACCEPTANCE",
+      "recipientRole": "Receiving facility",
+      "requiredFields": [
+        "facilityId",
+        "medicalRequirements",
+        "eta"
+      ],
+      "prerequisiteDecisions": [],
+      "applicability": "Resolve using existing mission and compliance rules; unknown blocks readiness",
+      "blocking": "Resolve using existing compliance policy"
+    },
+    {
+      "checkId": "TRANSPORT_ACCEPTANCE",
+      "recipientRole": "Transport operator",
+      "requiredFields": [
+        "resourceId",
+        "patientTransportRequirements",
+        "extractionPoint",
+        "destination"
+      ],
+      "prerequisiteDecisions": [],
+      "applicability": "Resolve using existing mission and compliance rules; unknown blocks readiness",
+      "blocking": "Resolve using existing compliance policy"
+    },
+    {
+      "checkId": "VESSEL_COORDINATION",
+      "recipientRole": "Vessel master",
+      "requiredFields": [
+        "vesselId",
+        "extractionArrangement"
+      ],
+      "prerequisiteDecisions": [],
+      "applicability": "Resolve using existing mission and compliance rules; unknown blocks readiness",
+      "blocking": "Resolve using existing compliance policy"
+    },
+    {
+      "checkId": "AVIATION_COORDINATION",
+      "recipientRole": "Competent ATS participant via responsible operator",
+      "requiredFields": [
+        "aircraftId",
+        "flightRoute",
+        "schedule"
+      ],
+      "prerequisiteDecisions": [
+        "TRANSPORT_ACCEPTANCE"
+      ],
+      "applicability": "Resolve using existing mission and compliance rules; unknown blocks readiness",
+      "blocking": "Resolve using existing compliance policy"
+    },
+    {
+      "checkId": "LANDING_SITE",
+      "recipientRole": "Landing site operator",
+      "requiredFields": [
+        "aircraftType",
+        "landingSite",
+        "eta"
+      ],
+      "prerequisiteDecisions": [],
+      "applicability": "Resolve using existing mission and compliance rules; unknown blocks readiness",
+      "blocking": "Resolve using existing compliance policy"
+    },
+    {
+      "checkId": "REFUELING",
+      "recipientRole": "Fuel operator",
+      "requiredFields": [
+        "refuelingSite",
+        "fuelRequirements"
+      ],
+      "prerequisiteDecisions": [],
+      "applicability": "Resolve using existing mission and compliance rules; unknown blocks readiness",
+      "blocking": "Resolve using existing compliance policy"
+    },
+    {
+      "checkId": "EXTRACTION_FEASIBILITY",
+      "recipientRole": "Transport operator",
+      "requiredFields": [
+        "resourceId",
+        "vesselId",
+        "extractionMethod",
+        "environment"
+      ],
+      "prerequisiteDecisions": [],
+      "applicability": "Resolve using existing mission and compliance rules; unknown blocks readiness",
+      "blocking": "Resolve using existing compliance policy"
+    },
+    {
+      "checkId": "ICEBREAKER_ASSISTANCE",
+      "recipientRole": "Icebreaker operator",
+      "requiredFields": [
+        "icebreakerLeg"
+      ],
+      "prerequisiteDecisions": [],
+      "applicability": "Resolve using existing mission and compliance rules; unknown blocks readiness",
+      "blocking": "Resolve using existing compliance policy"
+    },
+    {
+      "checkId": "MARITIME_COORDINATION",
+      "recipientRole": "Competent maritime participant",
+      "requiredFields": [
+        "maritimeRoute",
+        "restrictions"
+      ],
+      "prerequisiteDecisions": [],
+      "applicability": "Resolve using existing mission and compliance rules; unknown blocks readiness",
+      "blocking": "Resolve using existing compliance policy"
+    },
+    {
+      "checkId": "GROUND_AMBULANCE",
+      "recipientRole": "Ambulance operator",
+      "requiredFields": [
+        "groundLeg",
+        "transferPoint",
+        "eta"
+      ],
+      "prerequisiteDecisions": [],
+      "applicability": "Resolve using existing mission and compliance rules; unknown blocks readiness",
+      "blocking": "Resolve using existing compliance policy"
+    },
+    {
+      "checkId": "PATIENT_TRANSFER",
+      "recipientRole": "Each responsible transfer participant",
+      "requiredFields": [
+        "consecutiveLegs",
+        "transferDetails"
+      ],
+      "prerequisiteDecisions": [],
+      "applicability": "Resolve using existing mission and compliance rules; unknown blocks readiness",
+      "blocking": "Resolve using existing compliance policy"
+    },
+    {
+      "checkId": "MEDICAL_HANDOVER",
+      "recipientRole": "Receiving facility",
+      "requiredFields": [
+        "handoverLocation",
+        "transportConfiguration",
+        "eta"
+      ],
+      "prerequisiteDecisions": [],
+      "applicability": "Resolve using existing mission and compliance rules; unknown blocks readiness",
+      "blocking": "Resolve using existing compliance policy"
+    }
+  ]
+}

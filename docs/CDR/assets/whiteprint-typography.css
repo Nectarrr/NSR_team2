@@ -15,8 +15,7 @@
 .modeldetail :is(.id,.kind),
 .register-tools output,
 .register-grid tbody td:first-child,
-.register-detail dd button,
-.risk-grid > * {
+.register-detail dd button {
   font-family: var(--mono);
 }
 .engineering-id { font-weight: 600; }

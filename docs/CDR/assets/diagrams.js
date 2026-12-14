@@ -28,32 +28,71 @@ function interfaces(host){
   caption(svg,36,631,"ES-3 · selected interfaces · full exchange register available");
 }
 function risk(host){
-  const grid=document.createElement("div");
-  grid.className="risk-grid";
-  grid.setAttribute("role","group");
-  grid.setAttribute("aria-label","PDR impact and probability matrix");
-  const add=(tag,text,className)=>{
-    const node=document.createElement(tag);node.textContent=text;node.className=className;grid.append(node);return node;
-  };
-  add("span","P ↓ / I →","risk-axis");
-  for(let impact=1;impact<=5;impact++) add("span",impact,"risk-axis");
-  for(let likelihood=5;likelihood>=1;likelihood--){
-    add("span",likelihood,"risk-axis");
-    for(let impact=1;impact<=5;impact++){
-      const items=risks.filter(row=>row[2]===impact && row[3]===likelihood);
-      const node=add(items.length?"button":"span",items.map(row=>row[0]).join(" · ") || "—","risk-cell"+(items.length?" occupied":""));
-      if(items.length){
-        node.dataset.register="risk";
-        node.dataset.filter=items.map(row=>row[0]).join(", ");
-        node.setAttribute("aria-label","Impact "+impact+", probability "+likelihood+": "+items.map(row=>row[0]).join(", "));
-      }
-    }
+  const scores = [
+    [2, 3, 6, 9, 12],
+    [2, 3, 5, 8, 11],
+    [1, 2, 4, 7, 10],
+    [1, 2, 3, 5, 8],
+    [1, 1, 2, 3, 5]
+  ];
+  const table = document.createElement("table");
+  table.className = "risk-matrix";
+  table.setAttribute("aria-label", "Risk scores by probability and impact");
+  const head = table.createTHead().insertRow();
+  for (const label of ["Impact →", 1, 2, 3, 4, 5]) {
+    const header = document.createElement("th");
+    header.scope = "col";
+    header.textContent = label;
+    head.append(header);
   }
-  host.append(grid);
-  const note=document.createElement("p");
-  note.className="graph-footnote";
-  note.textContent="P = Probability · I = Impact · PDR ratings";
-  host.append(note);
+  head.firstElementChild.append(document.createElement("br"), "Probability ↓");
+  const body = table.createTBody();
+  scores.forEach((row, index) => {
+    const probability = scores.length - index;
+    const tr = body.insertRow();
+    const header = document.createElement("th");
+    header.scope = "row";
+    header.textContent = probability;
+    tr.append(header);
+
+    row.forEach((score, column) => {
+      const impact = column + 1;
+      const ids = risks.filter(risk => risk[2] === impact && risk[3] === probability).map(risk => risk[0]);
+      const cell = tr.insertCell();
+      cell.dataset.score = score;
+      if (ids.length === 0) {
+        cell.textContent = score;
+        return;
+      }
+
+      const button = document.createElement("button");
+      const labels = document.createElement("span");
+      labels.textContent = ids.join(", ");
+      button.type = "button";
+      button.dataset.register = "risk";
+      button.dataset.filter = labels.textContent;
+      button.setAttribute("aria-label", `Probability ${probability}, impact ${impact}, score ${score}. Open ${labels.textContent}`);
+      button.append(String(score), labels);
+      cell.append(button);
+    });
+  });
+  host.append(table);
+}
+
+function riskTreatments(body){
+  const [first, last] = body.dataset.riskRange.split(" ").map(Number);
+  for (const [id, name, , , owner, control, treatment] of risks.slice(first - 1, last)) {
+    const row = body.insertRow();
+    const category = document.createElement("th");
+    category.scope = "row";
+    const code = document.createElement("span");
+    code.className = "engineering-id";
+    code.textContent = id;
+    category.append(code, name);
+    row.append(category);
+    for (const text of [treatment, owner, control]) row.insertCell().textContent = text;
+  }
 }
 const draw={...mbseViews,requirements:stakeholders,interfaces,risk};
 for(const host of document.querySelectorAll("[data-diagram]")) draw[host.dataset.diagram](host);
+for(const body of document.querySelectorAll("[data-risk-range]")) riskTreatments(body);

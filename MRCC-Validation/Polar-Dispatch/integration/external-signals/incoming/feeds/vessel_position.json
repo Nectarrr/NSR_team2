@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "simulation": true,
+  "issuedAt": "2026-12-03T10:00:00Z",
+  "messageType": "DATA_UPDATE",
+  "messageId": "FEED-2",
+  "sender": "DEMO-VESSEL_POSITION",
+  "feedType": "VESSEL_POSITION",
+  "observedAt": "2026-12-03T10:00:00Z",
+  "validUntil": "2026-12-03T11:00:00Z",
+  "coverage": {
+    "areaId": "DEMO-AREA"
+  },
+  "payload": {
+    "latitude": 73,
+    "longitude": 80,
+    "speedKnots": 8
+  }
+}

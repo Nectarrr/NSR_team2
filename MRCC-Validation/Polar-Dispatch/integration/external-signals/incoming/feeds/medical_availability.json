@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0",
+  "simulation": true,
+  "issuedAt": "2026-12-03T10:00:00Z",
+  "messageType": "DATA_UPDATE",
+  "messageId": "FEED-5",
+  "sender": "DEMO-MEDICAL_AVAILABILITY",
+  "feedType": "MEDICAL_AVAILABILITY",
+  "observedAt": "2026-12-03T10:00:00Z",
+  "validUntil": "2026-12-03T11:00:00Z",
+  "coverage": {
+    "areaId": "DEMO-AREA"
+  },
+  "payload": {
+    "facilityId": "DEMO-FACILITY",
+    "availableICUBeds": 1
+  }
+}

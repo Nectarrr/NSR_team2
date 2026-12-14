@@ -1,17 +1,17 @@
 import {exchanges} from "./capella/es3.js";
 
 export const risks = [
-  ["R1","Emergency report issues",3,4,"MRCC; ship master","Receipt confirmation and recurrent case-details communication"],
-  ["R2","Misinterpretation of the case",5,2,"TMAS; nurse; ship doctor","Recurrent case-details communication and clinician-reviewed scenarios"],
-  ["R3","Unavailability of the medical rescue crew",5,1,"Medical rescue staff providers","Qualification audit and backup mobilisation"],
-  ["R4","Unavailability of the evacuation transport",5,3,"Transport operator; transport coordinator","Availability records and concurrent-demand exercise"],
-  ["R5","Unavailability of first-aid equipment",3,2,"Ship master; medical crew","Pre-departure audit, replenishment drill and inventory-based advice"],
-  ["R6","On-vessel destabilization of the patient",3,3,"Ship master; ship doctor; nurse","Delayed-rescue exercise and equipment endurance evidence"],
-  ["R7","Worsening of the patient’s condition during the flight",3,2,"Flight operator; medical rescue crew","Simulated deterioration and power/oxygen interruption exercise"],
-  ["R8","Inability to reach the vessel or a medical hub",5,2,"Flight operator; ship master; response centre","Route coverage and extraction assessment; icebreaker rendezvous or diversion"],
-  ["R9","Unavailability of proper medical facilities",5,2,"Medical network coordinator","Check capability and acceptance; identify an alternate before commitment where practicable"],
-  ["R10","Non-compliance with regulations",4,1,"Compliance lead; authorized operators","Verify applicable approvals for the configuration"],
-  ["R11","Miscommunication between the vessel and MRCC",5,4,"MRCC; ship master","Position confirmation and exercises for wrong coordinates, lost links and language"]
+  ["R1","Emergency report issues",3,4,"MRCC, ship master","Confirm receipt and exchange updated case details.","Control + Accept"],
+  ["R2","Misinterpretation of the case",5,2,"TMAS, nurse, ship doctor","Exchange updated case details, use clinician-reviewed scenarios and analyse disagreements.","Control + Delegate"],
+  ["R3","Medical rescue crew unavailable",5,1,"Medical rescue staff providers","Audit qualifications and mobilise a backup crew.","Control + Delegate"],
+  ["R4","Evacuation transport unavailable",5,3,"Transport operator, transport coordinator","Review availability records and exercise simultaneous demand.","Control"],
+  ["R5","First-aid equipment unavailable",3,2,"Ship master, medical crew","Audit before departure, rehearse replenishment and base TMAS advice on the actual inventory.","Control + Delegate"],
+  ["R6","Patient deterioration on board",3,3,"Ship master, ship doctor, nurse","Exercise delayed rescue and verify equipment endurance.","Control + Delegate"],
+  ["R7","Patient deterioration during flight",3,2,"Flight operator, medical rescue crew","Simulate deterioration and rehearse power or oxygen interruption.","Control"],
+  ["R8","Vessel or medical hub unreachable",5,2,"Flight operator, ship master, response centre","Assess route coverage and extraction. Use an icebreaker rendezvous or divert the vessel.","Avoid + Control"],
+  ["R9","Suitable medical facility unavailable",5,2,"Medical network coordinator","Verify capability and acceptance during the exercise. Choose an alternate before committing transport where practicable.","Control + Delegate"],
+  ["R10","Regulatory non-compliance",4,1,"Compliance lead, authorised operators","Verify applicable approvals for the configuration.","Avoid"],
+  ["R11","Vessel–MRCC miscommunication",5,4,"MRCC, ship master","Exercise wrong coordinates, lost links and language barriers. Confirm position and switch channels under an agreed procedure.","Control"]
 ];
 export const a0 = [
   ["A1","Report the emergency","Patient data","Case data to A2"],
@@ -80,7 +80,7 @@ export const tables = {
     ["Participant",...dsmNames.map((name,i)=>(i+1)+" "+name)],dsmRows),
   interfaces: table("ES-3 exchange register","Capella NSR_Evacuation · final ES-3 sending order",["Event","Exchange","Direction","Sending → receiving function"],
     Object.entries(exchanges).map(([id,row])=>[id,...row])),
-  risk: table("Risk register","Ambulance System PDR · pp. 34, 39–40 · baseline controls",["ID","Risk","Impact","Probability","Owner","Control"],risks),
+  risk: table("Risk register","CDR risk matrix and treatment register",["ID","Risk","Impact","Probability","Operational owner","Control","Treatment"],risks),
   actions: table("Open CDR evidence","PDR Feedback and CDR Action Plan · pp. 18–20; Gate 7 review",["Area","Evidence to confirm"],[
     ["Configuration","Controlled manifest, version compatibility and change-control example"],
     ["Mission feasibility","Nominal and contingency budget; constraints and assumptions"],

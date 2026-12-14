@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "simulation": true,
+  "issuedAt": "2026-12-03T10:00:00Z",
+  "messageType": "NOTIFICATION_ACK",
+  "messageId": "MSG-NOTIFICATION_ACK",
+  "sender": "DEMO-GATEWAY",
+  "requestId": "REQ-001",
+  "missionId": "DEMO-048",
+  "missionRevision": 1,
+  "payload": {
+    "code": "RECEIVED"
+  }
+}

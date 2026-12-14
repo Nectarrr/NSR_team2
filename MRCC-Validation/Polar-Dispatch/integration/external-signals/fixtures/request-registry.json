@@ -1,0 +1,98 @@
+[
+  {
+    "requestId": "REQ-001",
+    "missionId": "DEMO-048",
+    "missionRevision": 1,
+    "checkId": "PATIENT_ACCEPTANCE",
+    "recipient": "FACILITY",
+    "scopeFingerprint": "demo-scope-1"
+  },
+  {
+    "requestId": "REQ-002",
+    "missionId": "DEMO-048",
+    "missionRevision": 1,
+    "checkId": "TRANSPORT_ACCEPTANCE",
+    "recipient": "TRANSPORT_OPERATOR",
+    "scopeFingerprint": "demo-scope-2"
+  },
+  {
+    "requestId": "REQ-003",
+    "missionId": "DEMO-048",
+    "missionRevision": 1,
+    "checkId": "VESSEL_COORDINATION",
+    "recipient": "VESSEL_MASTER",
+    "scopeFingerprint": "demo-scope-3"
+  },
+  {
+    "requestId": "REQ-004",
+    "missionId": "DEMO-048",
+    "missionRevision": 1,
+    "checkId": "AVIATION_COORDINATION",
+    "recipient": "ATS_PARTICIPANT",
+    "scopeFingerprint": "demo-scope-4"
+  },
+  {
+    "requestId": "REQ-005",
+    "missionId": "DEMO-048",
+    "missionRevision": 1,
+    "checkId": "LANDING_SITE",
+    "recipient": "SITE_OPERATOR",
+    "scopeFingerprint": "demo-scope-5"
+  },
+  {
+    "requestId": "REQ-006",
+    "missionId": "DEMO-048",
+    "missionRevision": 1,
+    "checkId": "REFUELING",
+    "recipient": "FUEL_OPERATOR",
+    "scopeFingerprint": "demo-scope-6"
+  },
+  {
+    "requestId": "REQ-007",
+    "missionId": "DEMO-048",
+    "missionRevision": 1,
+    "checkId": "EXTRACTION_FEASIBILITY",
+    "recipient": "TRANSPORT_OPERATOR",
+    "scopeFingerprint": "demo-scope-7"
+  },
+  {
+    "requestId": "REQ-008",
+    "missionId": "DEMO-048",
+    "missionRevision": 1,
+    "checkId": "ICEBREAKER_ASSISTANCE",
+    "recipient": "ICEBREAKER_OPERATOR",
+    "scopeFingerprint": "demo-scope-8"
+  },
+  {
+    "requestId": "REQ-009",
+    "missionId": "DEMO-048",
+    "missionRevision": 1,
+    "checkId": "MARITIME_COORDINATION",
+    "recipient": "MARITIME_PARTICIPANT",
+    "scopeFingerprint": "demo-scope-9"
+  },
+  {
+    "requestId": "REQ-010",
+    "missionId": "DEMO-048",
+    "missionRevision": 1,
+    "checkId": "GROUND_AMBULANCE",
+    "recipient": "AMBULANCE_OPERATOR",
+    "scopeFingerprint": "demo-scope-10"
+  },
+  {
+    "requestId": "REQ-011",
+    "missionId": "DEMO-048",
+    "missionRevision": 1,
+    "checkId": "PATIENT_TRANSFER",
+    "recipient": "TRANSFER_PARTICIPANT",
+    "scopeFingerprint": "demo-scope-11"
+  },
+  {
+    "requestId": "REQ-012",
+    "missionId": "DEMO-048",
+    "missionRevision": 1,
+    "checkId": "MEDICAL_HANDOVER",
+    "recipient": "FACILITY",
+    "scopeFingerprint": "demo-scope-12"
+  }
+]

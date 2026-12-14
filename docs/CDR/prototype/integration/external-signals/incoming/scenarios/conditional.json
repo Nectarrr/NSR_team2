@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0",
+  "simulation": true,
+  "issuedAt": "2026-12-03T10:00:00Z",
+  "messageType": "CONFIRMATION_RESPONSE",
+  "messageId": "MSG-COND",
+  "sender": "FACILITY",
+  "requestId": "REQ-001",
+  "missionId": "DEMO-048",
+  "missionRevision": 1,
+  "checkId": "PATIENT_ACCEPTANCE",
+  "scopeFingerprint": "demo-scope-1",
+  "issuerSequence": 1,
+  "decision": "CONDITIONAL",
+  "validUntil": "2026-12-03T16:00:00Z",
+  "conditions": [
+    {
+      "code": "ARRIVAL_WINDOW",
+      "requiredEvidence": "FACILITY_RECONFIRMATION"
+    }
+  ],
+  "reasonCode": null,
+  "evidenceReference": "DEMO-EVIDENCE-1"
+}

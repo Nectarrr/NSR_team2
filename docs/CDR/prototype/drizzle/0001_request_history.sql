@@ -1,0 +1,1 @@
+ALTER TABLE requests ADD COLUMN history TEXT NOT NULL DEFAULT '[]';

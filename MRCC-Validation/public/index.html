@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112834">
+  <title>MRCC Validation Workspace</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-inner">
+      <a href="/" class="brand"><span class="brand-mark" aria-hidden="true"></span><span>MRCC <strong>Validation</strong></span></a>
+      <nav aria-label="Facilitator"><a data-page="setup" href="/">Run setup</a><a data-page="results" href="/results">Results</a></nav>
+      <span class="simulation-mark">Exercise environment</span>
+    </div>
+  </header>
+  <main id="app" class="shell" aria-label="Exercise workspace"><p class="loading">Loading workspace…</p></main>
+  <dialog id="dialog"><div id="dialog-content"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "mission_id": "NSR-109",
+  "timestamp": "2026-12-13T22:10:00Z",
+  "vessel": {
+    "name": "MV Arctic Beacon",
+    "latitude": 72.28,
+    "longitude": 153.66
+  },
+  "patient": {
+    "patient_id": "EX-109",
+    "suspected_diagnosis": "Suspected stroke",
+    "required treatment": "Specialist stroke assessment",
+    "heart_rate_bpm": 102,
+    "blood_pressure_mmhg": "164/96",
+    "spo2_percent": 97,
+    "consciousness": "Responds to voice"
+  },
+  "evacuation": {
+    "clinical_urgency": "URGENT",
+    "stretcher_required": true
+  }
+}

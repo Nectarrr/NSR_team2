@@ -1,0 +1,24 @@
+{
+  "mission_id": "C-048",
+  "timestamp": "2026-11-26T10:00:00Z",
+  "vessel": {
+    "name": "MV Nord",
+    "latitude": 77.6,
+    "longitude": 104.2
+  },
+  "patient": {
+    "patient_id": "EX-048",
+    "suspected_diagnosis": "Acute appendicitis",
+    "required_treatment": "Surgery and intensive care"
+  },
+  "evacuation": {
+    "clinical_urgency": "URGENT",
+    "stretcher_required": true
+  },
+  "exercise": {
+    "scenario": "C-048",
+    "receiving_facility_id": "MED-010",
+    "transport_id": "POL-02",
+    "extraction_method": "Exercise hoist pickup"
+  }
+}

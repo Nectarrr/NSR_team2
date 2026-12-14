@@ -1,0 +1,16 @@
+{
+  "name": "mrcc-ultimate-service",
+  "version": "1.5.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "node server/local.mjs",
+    "start": "node server/local.mjs",
+    "build": "node server/generate-signals.mjs && node server/build.mjs && node server/portable.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "pretest": "npm run build"
+  }
+}

@@ -20,7 +20,6 @@
   .action { font-size: 14px; min-height: 36px; }
   .diagram-host { overflow-x: auto; }
   .engineering-graph { width: 650px; max-width: none; }
-  .risk-grid { min-width: 580px; grid-auto-rows: 54px; }
   #modal .modalbar { padding: 9px; }
   #modal .modalfoot { padding: 5px 9px; }
   #modal .modalbar button { flex-shrink: 0; }
