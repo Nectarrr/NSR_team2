@@ -9,7 +9,28 @@ const tabs = [
 const traceabilityTabs = [
   ...tabs, ["compliance","Compliance matrix"], ["complianceSources","Regulatory sources"],
   ["trace","Traceability matrix"], ["allocation","Functional allocation"], ["assessment","Verification & evidence"],
+  ["validation","Validation plan"],
 ];
+const validationPlanLink = "https://nectarrr.github.io/NSR_team2/CDR/evidence/Polar%20Dispatch%20-%20MRCC%20validation%20plan.docx";
+const validationPlan = {
+  title:"Planned stakeholder validation",
+  source:"MRCC MVP · simulated evacuation exercises",
+  columns:["Need ID","Stakeholder need","Scenario","Stakeholder review","Evidence to collect","Link"],
+  rows:[
+    ["SN-02","Suitable care in time","Direct evacuation",
+      "Review whether the receiving facility can provide the required care and whether the ETA fits the case window.",
+      "Record the chosen facility, ETA and stakeholder feedback."],
+    ["SN-05","MRCC coordination","Direct evacuation and hospital withdrawal",
+      "Review whether urgency, destination and current ETA support an actionable plan and a decision after withdrawal.",
+      "Compare coordination time, correct decisions and critical errors using the exercise records."],
+    ["SN-04","Continuity of care","Disputed transfer",
+      "Review whether the care record supports continuity from first physician contact to handover.",
+      "Record stakeholder feedback on the care record and transfer decisions."],
+    ["SN-08","Hospital pre-alert and handover","Disputed transfer and direct evacuation",
+      "Review whether the pre-alert and handover record give the receiving team what it needs.",
+      "Capture the message and record reviewed and the receiving team's feedback."],
+  ].map(row=>[...row,validationPlanLink]),
+};
 const define = (tag,text,parent,className) => {
   const node=document.createElement(tag);
   node.textContent=text;
@@ -28,7 +49,7 @@ export async function showRegister(key, initial="") {
     try {
       if (traceability) {
         const data = await requirementsData;
-        sources = {...data, assessment:assessmentTable(data)};
+        sources = {...data, assessment:assessmentTable(data), validation:validationPlan};
       } else {
         workbook ??= fetch("assets/workbook.json").then(response=>{
           if(!response.ok) throw new Error("Requirements workbook index could not be loaded.");

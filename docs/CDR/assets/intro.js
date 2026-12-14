@@ -3,7 +3,7 @@ import {openModal} from "./lab.js";
 const steppedSlides = new Map([
   ["project-overview", 5],
   ["project-objective", 4],
-  ["requirements", 7],
+  ["requirements", 8],
 ]);
 const activeSteppedSlide = ".cdr-intro.is-active, .requirements-slide.is-active";
 const forwardKeys = ["ArrowRight", "PageDown", " ", "Enter"];

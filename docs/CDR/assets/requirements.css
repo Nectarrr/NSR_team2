@@ -160,21 +160,20 @@
 .requirements-node[data-kind="system"] { font-size: 22px; }
 .requirements-node[data-kind="system"] strong { color: var(--blue); font-weight: 700; }
 .requirements-node .req-quantity { white-space: nowrap; color: var(--blue); font-weight: 700; }
-.cdr-slide[data-chapter="verification"] .engineering-id { color: var(--blue); }
 .requirements-node[data-kind="method"] {
   color: var(--blue);
   font-size: 29px;
 }
-.requirements-slide[data-step="7"] .requirements-node:is([data-kind="system"],[data-kind="method"],[data-kind="criterion"]) {
+.requirements-slide:is([data-step="7"],[data-step="8"]) .requirements-node:is([data-kind="system"],[data-kind="method"],[data-kind="criterion"]) {
   padding: 3px 0;
   border: 0;
   background: transparent;
   font-size: 29px;
   line-height: 1.14;
 }
-.requirements-slide[data-step="7"] .requirements-node[data-kind="heading"] { font-size: 31px; }
-.requirements-slide[data-step="7"] .requirements-node .req-id { font-size: 21px; }
-.requirements-slide[data-step="7"] .requirements-node[data-kind="system"] .req-values { display: none; }
+.requirements-slide:is([data-step="7"],[data-step="8"]) .requirements-node[data-kind="heading"] { font-size: 31px; }
+.requirements-slide:is([data-step="7"],[data-step="8"]) .requirements-node .req-id { font-size: 21px; }
+.requirements-slide:is([data-step="7"],[data-step="8"]) .requirements-node[data-kind="system"] .req-values { display: none; }
 .requirements-node[data-kind="method"] .req-copy { font-size: 26px; }
 .requirements-node[data-unfold][data-visible="true"] {
   animation: requirements-unfold .4s var(--enter,0s) cubic-bezier(.22,.7,.25,1) both;
@@ -183,6 +182,27 @@
   from { opacity: 0; translate: -38px 0; }
   to { opacity: 1; translate: 0 0; }
 }
+.requirements-validation {
+  display: none;
+  position: absolute;
+  inset: 692px 24px auto;
+  align-items: center;
+  grid-template-columns: max-content 1fr;
+  gap: 28px;
+  padding: 14px 20px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--blue);
+  border-radius: 7px;
+  background: var(--req-panel);
+}
+.requirements-validation[data-visible="true"] {
+  display: grid;
+  animation: requirements-unfold .4s cubic-bezier(.22,.7,.25,1) both;
+}
+.requirements-validation h2, .requirements-validation p { margin: 0; }
+.requirements-validation h2 { font: 600 26px/1.2 var(--sans); }
+.requirements-validation p { font: 400 24px/1.2 var(--sans); }
+.requirements-validation strong { color: var(--blue); font-weight: 600; }
 .requirements-register {
   position: absolute;
   right: 110px;
@@ -197,4 +217,5 @@
   .requirements-slide .requirements-node { transition: none; }
   .requirements-scene { transition: none; }
   .requirements-node[data-unfold][data-visible="true"] { animation: none; }
+  .requirements-validation[data-visible="true"] { animation: none; }
 }

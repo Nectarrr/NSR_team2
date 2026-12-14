@@ -14,6 +14,7 @@ const stages = [
   "Maritime compliance",
   "System Requirements Specification",
   "Verification",
+  "Verification & Validation",
 ];
 
 const needs = {
@@ -371,6 +372,7 @@ function setup(data) {
     verify.place(method,500,y,442,112,{delay:.25+i*.23,unfold:true});
     verify.place(criterion,982,y,694,112,{delay:.40+i*.23,unfold:true});
   }
+  flows.push(verify);
   const refresh = () => {
     const step = Number(slide.dataset.step);
     draw(flows[step-1],step);
