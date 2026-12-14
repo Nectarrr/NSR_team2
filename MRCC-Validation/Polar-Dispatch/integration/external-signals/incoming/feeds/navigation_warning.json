@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "simulation": true,
+  "issuedAt": "2026-12-03T10:00:00Z",
+  "messageType": "DATA_UPDATE",
+  "messageId": "FEED-3",
+  "sender": "DEMO-NAVIGATION_WARNING",
+  "feedType": "NAVIGATION_WARNING",
+  "observedAt": "2026-12-03T10:00:00Z",
+  "validUntil": "2026-12-03T11:00:00Z",
+  "coverage": {
+    "areaId": "DEMO-AREA"
+  },
+  "payload": {
+    "warnings": []
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "simulation",
+    "messageId",
+    "messageType",
+    "sender",
+    "issuedAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "messageId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sender": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "missionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "checkId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scopeFingerprint": {
+      "type": "string",
+      "minLength": 1
+    },
+    "feedType": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidenceReference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "simulation": {
+      "type": "boolean"
+    },
+    "missionRevision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "issuerSequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "messageType": {
+      "enum": [
+        "DATA_UPDATE",
+        "CONFIRMATION_RESPONSE",
+        "DELIVERY_ACK",
+        "NOTIFICATION_ACK",
+        "COMMUNICATION_ERROR"
+      ]
+    },
+    "decision": {
+      "enum": [
+        "APPROVED",
+        "REJECTED",
+        "CONDITIONAL",
+        "WITHDRAWN"
+      ]
+    },
+    "reasonCode": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "payload": {
+      "type": "object"
+    },
+    "coverage": {
+      "type": "object"
+    },
+    "issuedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "validUntil": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "observedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "messageType": {
+            "const": "CONFIRMATION_RESPONSE"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "requestId",
+          "missionId",
+          "missionRevision",
+          "checkId",
+          "scopeFingerprint",
+          "issuerSequence",
+          "decision",
+          "validUntil",
+          "conditions",
+          "reasonCode",
+          "evidenceReference"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "messageType": {
+            "const": "DATA_UPDATE"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "feedType",
+          "observedAt",
+          "validUntil",
+          "coverage",
+          "payload"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "messageType": {
+            "const": "DELIVERY_ACK"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "requestId",
+          "missionId",
+          "missionRevision",
+          "payload"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "messageType": {
+            "const": "NOTIFICATION_ACK"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "requestId",
+          "missionId",
+          "missionRevision",
+          "payload"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "messageType": {
+            "const": "COMMUNICATION_ERROR"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "requestId",
+          "missionId",
+          "missionRevision",
+          "payload"
+        ]
+      }
+    }
+  ]
+}

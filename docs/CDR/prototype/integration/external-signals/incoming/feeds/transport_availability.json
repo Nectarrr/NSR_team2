@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0",
+  "simulation": true,
+  "issuedAt": "2026-12-03T10:00:00Z",
+  "messageType": "DATA_UPDATE",
+  "messageId": "FEED-6",
+  "sender": "DEMO-TRANSPORT_AVAILABILITY",
+  "feedType": "TRANSPORT_AVAILABILITY",
+  "observedAt": "2026-12-03T10:00:00Z",
+  "validUntil": "2026-12-03T11:00:00Z",
+  "coverage": {
+    "areaId": "DEMO-AREA"
+  },
+  "payload": {
+    "resourceId": "DEMO-AIRCRAFT",
+    "availability": "AVAILABLE"
+  }
+}

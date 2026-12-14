@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "simulation": true,
+  "issuedAt": "2026-12-03T10:00:00Z",
+  "messageType": "CONFIRMATION_RESPONSE",
+  "messageId": "MSG-006",
+  "sender": "FUEL_OPERATOR",
+  "requestId": "REQ-006",
+  "missionId": "DEMO-048",
+  "missionRevision": 1,
+  "checkId": "REFUELING",
+  "scopeFingerprint": "demo-scope-6",
+  "issuerSequence": 1,
+  "decision": "APPROVED",
+  "validUntil": "2026-12-03T16:00:00Z",
+  "conditions": [],
+  "reasonCode": null,
+  "evidenceReference": "DEMO-EVIDENCE-6"
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "simulation": true,
+  "issuedAt": "2026-12-03T10:00:00Z",
+  "messageType": "DATA_UPDATE",
+  "messageId": "FEED-4",
+  "sender": "DEMO-AIRSPACE_RESTRICTIONS",
+  "feedType": "AIRSPACE_RESTRICTIONS",
+  "observedAt": "2026-12-03T10:00:00Z",
+  "validUntil": "2026-12-03T11:00:00Z",
+  "coverage": {
+    "areaId": "DEMO-AREA"
+  },
+  "payload": {
+    "restrictions": []
+  }
+}

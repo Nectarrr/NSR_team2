@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "simulation": true,
+  "issuedAt": "2026-12-03T10:00:00Z",
+  "messageType": "CONFIRMATION_RESPONSE",
+  "messageId": "MSG-003",
+  "sender": "VESSEL_MASTER",
+  "requestId": "REQ-003",
+  "missionId": "DEMO-048",
+  "missionRevision": 1,
+  "checkId": "VESSEL_COORDINATION",
+  "scopeFingerprint": "demo-scope-3",
+  "issuerSequence": 1,
+  "decision": "APPROVED",
+  "validUntil": "2026-12-03T16:00:00Z",
+  "conditions": [],
+  "reasonCode": null,
+  "evidenceReference": "DEMO-EVIDENCE-3"
+}

@@ -1,0 +1,27 @@
+{
+  "mission_id": "MEDEVAC-001",
+  "timestamp": "2026-11-26T10:30:00Z",
+  "vessel": {
+    "name": "Example Vessel",
+    "mmsi": "000000000",
+    "latitude": 76.45,
+    "longitude": 112.3
+  },
+  "patient": {
+    "patient_id": "P-001",
+    "suspected_diagnosis": "Acute abdominal pain",
+    "required treatment": "Take abdominal pills",
+    "heart_rate_bpm": 110,
+    "blood_pressure_mmhg": "100/65",
+    "spo2_percent": 96,
+    "consciousness": "Alert"
+  },
+  "evacuation": {
+    "clinical_urgency": "URGENT",
+    "stretcher_required": true
+  },
+  "attachments": [
+    "medical_report.pdf",
+    "ecg.pdf"
+  ]
+}

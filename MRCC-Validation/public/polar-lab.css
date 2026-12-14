@@ -1,0 +1,18 @@
+body.validation-copy > header .brand {font-size:1rem}
+.validation-copy .top {min-height:3rem;padding-block:.3rem}
+.validation-copy [data-act="import"],
+.validation-copy [data-act="prepare-clear"],
+.validation-copy [data-act="prepare-clear-case"],
+.validation-copy [data-act="mission-profile"],
+.validation-copy [data-act="coord-prepare-cancel"],
+.validation-copy [data-act="mission-deviation"],
+.validation-copy [data-act="mission-referral"] {display:none!important}
+.validation-copy #mission-updates {width:min(1420px,calc(100% - 2rem));margin:.8rem auto 0;border:1px solid #a6c8c3;border-radius:12px;padding:.8rem 1rem;background:#f0faf8;color:#103a37}
+.lab-update-heading {display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.lab-update-heading h2 {font-size:1.12rem;margin:.16rem 0}
+.lab-update-heading p,.lab-update-feed p {margin:.25rem 0 .1rem}
+.lab-kicker {font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.07em}
+.lab-update-feed {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-top:.66rem}
+.lab-update-feed > div {border-top:1px solid #c6dedb;padding:.45rem 0;font-size:.85rem}
+.lab-update-feed small {display:block;margin-top:.15rem}
+@media (max-width:680px) {.lab-update-feed{grid-template-columns:1fr}}
